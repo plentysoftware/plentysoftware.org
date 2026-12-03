@@ -20,7 +20,7 @@ serves the files in `public/` as static assets, and every push to `main` goes li
 - `wrangler.jsonc`: the Cloudflare Workers settings (static files only, no server code).
 
 Each app's full page, with its current version, stays on the
-[Plenty Apps F-Droid site](https://d-plenty.github.io/plenty-fdroid/) and [Restock's GitHub page](https://github.com/d-plenty/Restock),
+[Plenty Apps F-Droid site](https://apps.plentysoftware.org/) and [Restock's GitHub page](https://github.com/plentysoftware/Restock),
 so they're never out of date here.
 
 Contact: support@plentysoftware.org
