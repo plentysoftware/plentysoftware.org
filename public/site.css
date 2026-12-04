@@ -116,7 +116,7 @@ pre code{background:none;border:0;color:inherit;padding:0}
 /* Footer */
 .foot{background:var(--navy);color:#C9D4E0;padding:44px 0;font-size:15px}
 .foot a{color:#fff}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1fr;gap:24px}
 .foot-brand{display:flex;gap:10px;align-items:center;color:#fff;font-size:19px;font-weight:700;margin-bottom:8px}
 .foot-brand img{width:32px;height:32px;border-radius:9px}
 .foot ul{list-style:none;padding:0;margin:0}
