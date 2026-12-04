@@ -28,7 +28,7 @@
 <p class="eyebrow">Plenty Apps</p>
 <h1>Apps that stay yours.</h1>
 <p class="lede">Fifteen everyday apps for Android 8 and newer, with one calm look. Each works on its own, and together they sync through your household's own server. No accounts, no ads and no tracking.</p>
-<div class="cta"><a class="btn" href="intent://apps.plentysoftware.org/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87#Intent;scheme=fdroidrepos;S.browser_fallback_url=https%3A%2F%2Fapps.plentysoftware.org%2F%23install;end">Add the F-Droid repo</a><a class="btn on-dark" href="https://github.com/plentysoftware">GitHub</a></div>
+<div class="cta"><a class="btn" href="#fdroid" data-fdroid="intent://apps.plentysoftware.org/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87#Intent;scheme=fdroidrepos;S.browser_fallback_url=https%3A%2F%2Fapps.plentysoftware.org%2F%23install;end">Add the F-Droid repo</a><a class="btn on-dark" href="https://github.com/plentysoftware">GitHub</a></div>
 </div>
 </div></section>
 
@@ -58,9 +58,9 @@
 
 <section class="section"><div class="wrap">
 <div class="install">
-<div class="panel">
+<div class="panel" id="fdroid">
 <h2>Get them with F-Droid</h2>
-<p>One repo has every Plenty app, and keeps them all up to date. On your phone, tap <a href="intent://apps.plentysoftware.org/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87#Intent;scheme=fdroidrepos;S.browser_fallback_url=https%3A%2F%2Fapps.plentysoftware.org%2F%23install;end">Add the F-Droid repo</a>, or scan the code in F-Droid under Settings, then Repositories.</p>
+<p>One repo has every Plenty app, and keeps them all up to date. On your phone, tap <a href="#fdroid" data-fdroid="intent://apps.plentysoftware.org/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87#Intent;scheme=fdroidrepos;S.browser_fallback_url=https%3A%2F%2Fapps.plentysoftware.org%2F%23install;end">Add the F-Droid repo</a>, or scan the code in F-Droid under Settings, then Repositories.</p>
 <div class="qr"><img src="/img/plenty-fdroid-qr.svg" alt="QR code that adds the Plenty Apps F-Droid repo" width="150" height="150">
 <p class="fine">Repo address:<br><code class="wrapcode">https://apps.plentysoftware.org/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87</code></p></div>
 <p class="fine">Repo signing key (SHA-256): <code class="wrapcode">DA:44:D6:58:27:E4:71:D6:0B:62:37:02:1C:0D:F3:62:D2:08:F9:90:46:6E:1C:71:A3:60:FD:CD:46:9E:2A:87</code>. If F-Droid shows you a fingerprint, it should match.</p>
@@ -125,5 +125,6 @@
 </div>
 <p class="small">© 2026 Plenty Software. Every app is free and open source under the GPL-3.0 licence. This website uses no cookies, no analytics and no trackers.</p>
 </div></footer>
+<script src="/fdroid.js" defer></script>
 </body>
 </html>
