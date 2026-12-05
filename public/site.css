@@ -155,6 +155,8 @@ pre code{background:none;border:0;color:inherit;padding:0}
 .cards.four{grid-template-columns:repeat(4,1fr)}
 .cards.four .card{flex-direction:column;gap:10px}
 @media (max-width:960px){.cards.four{grid-template-columns:1fr 1fr}}
+/* five cards: one row on wide screens, then as four */
+@media (min-width:961px){.cards.four.five{grid-template-columns:repeat(5,1fr)}}
 @media (max-width:640px){.cards.four{grid-template-columns:1fr}.cards.four .card{flex-direction:row}}
 .panel-connect>div{min-width:0}
 @media (max-width:640px){.panel-connect{flex-direction:column}}
