@@ -53,10 +53,10 @@
 <section class="section"><div class="wrap">
 <h2>Made to work together</h2>
 <ul class="promises">
-<li><h3>One look</h3><p>The same design and the same settings, in the same order, in every app, light or dark to suit your phone.</p></li>
-<li><h3>Join once</h3><p>Join Plenty Connect in any Plenty app and tick the others on the phone: they all join with it.</p></li>
-<li><h3>Talk to each other</h3><p>Plenty Clock can wake you with Plenty Music, read out Plenty Weather&#39;s forecast and today&#39;s to-dos, and show your next calendar event, the household&#39;s family contacts show in Talk and Contacts, and a recycle bin is shared by Talk, Phone, Messages and Contacts.</p></li>
-<li><h3>Your data moves with you</h3><p>Choose what to export, move everything to a new phone, or keep two of your phones in step over Wi-Fi with no server at all. Nothing is locked in.</p></li>
+<li><h3>One look</h3><p>The same design, and the same settings in the same order, in every app. Light or dark to suit your phone.</p></li>
+<li><h3>Join once</h3><p>Join Plenty Connect in one app and the others on your phone join with it.</p></li>
+<li><h3>They help each other</h3><p>Clock can wake you with your music and read out the weather and today's to-dos. Family contacts show up in Talk.</p></li>
+<li><h3>Take it with you</h3><p>Export everything, move to a new phone, or keep two phones in step over Wi-Fi with no server at all.</p></li>
 </ul>
 </div></section>
 
@@ -64,17 +64,16 @@
 <div class="install">
 <div class="panel" id="fdroid">
 <h2>Get them with F-Droid</h2>
-<p>One repo has every Plenty app, and keeps them all up to date. On your phone, tap <a href="#fdroid" data-fdroid="intent://apps.plentysoftware.org/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87#Intent;scheme=fdroidrepos;S.browser_fallback_url=https%3A%2F%2Fapps.plentysoftware.org%2F%23install;end">Add the F-Droid repo</a>, or scan the code in F-Droid under Settings, then Repositories.</p>
+<p>One repo has every Plenty app, and keeps them all up to date. On your phone, tap <a href="#fdroid" data-fdroid="intent://apps.plentysoftware.org/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87#Intent;scheme=fdroidrepos;S.browser_fallback_url=https%3A%2F%2Fapps.plentysoftware.org%2F%23install;end">Add the Plenty Apps repo</a>, or scan the code in F-Droid under Settings › Repositories.</p>
 <p><b>No F-Droid yet?</b> <a href="https://f-droid.org/F-Droid.apk">Download F-Droid</a> (free, from f-droid.org), open it once, then come back and add the repo.</p>
 <div class="qr"><img src="/img/plenty-fdroid-qr.svg" alt="QR code that adds the Plenty Apps F-Droid repo" width="150" height="150">
 <p class="fine">Repo address:<br><code class="wrapcode">https://apps.plentysoftware.org/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87</code></p></div>
 <p class="fine">Repo signing key (SHA-256): <code class="wrapcode">DA:44:D6:58:27:E4:71:D6:0B:62:37:02:1C:0D:F3:62:D2:08:F9:90:46:6E:1C:71:A3:60:FD:CD:46:9E:2A:87</code>. If F-Droid shows you a fingerprint, it should match.</p>
 </div>
 <div class="panel">
-<h2>Other ways</h2>
-<p><b>Obtainium:</b> every app's page has an Add to Obtainium button, and Obtainium keeps the app up to date from GitHub. Use the buttons rather than the GitHub address: Phone, Messages and Contacts come from Plenty Talk's releases, and the Plenty Connect app from the Android releases among the server's, and the buttons know which to pick.</p>
-<p><b>GitHub:</b> every app's releases have the APK. They're the same files, signed with the same key, wherever you get them.</p>
-<p><b>Had the apps before December 2026?</b> The apps moved to Plenty Software, so each has a new app ID (org.plentysoftware) and installs as a new app. Install the new one, move your things across (Settings, Your data, or join Plenty Connect again), then uninstall the old one. In F-Droid, remove the old repo and add this one: the fingerprint is the same.</p>
+<h2>Rather install by hand?</h2>
+<p>Every app's releases on GitHub have the APK. It's the same app, signed with the same key, wherever you get it. F-Droid is still the easy way, because it keeps every app up to date for you.</p>
+<p><b>Had the apps before December 2026?</b> They moved to Plenty Software and have new app IDs (org.plentysoftware), so they install as new apps. Install the new one, move your things across (Settings, Your data, or join Plenty Connect again), then uninstall the old one. In F-Droid, remove the old repo and add this one.</p>
 <p><a href="https://github.com/plentysoftware">See every app on GitHub</a></p>
 </div>
 </div>
@@ -85,10 +84,26 @@
 <img src="/brand/icons/connect.svg" alt="" width="60" height="60">
 <div>
 <h2>Plenty Connect</h2>
-<p>Your household&#39;s own server. Run it with Docker on a NAS, mini PC or old laptop, and every Plenty app on every phone in the house syncs and backs up through it, at home and away. There&#39;s no account and no cloud: everything stays on your server, encrypted on its disk and on the way there.</p>
-<p><b>What it keeps in step:</b></p>
-<ul class="syncs"><li><b>Plenty Talk, Phone and Contacts:</b> contacts (and the household’s family contacts) and call history</li><li><b>Plenty Messages:</b> texts</li><li><b>Plenty Calendar:</b> calendars and events, household calendars, and Home Assistant’s calendars</li><li><b>Plenty Notes:</b> notes and household notes</li><li><b>Plenty To Do:</b> to-do lists, household lists, and Home Assistant to-do lists</li><li><b>Plenty Clock:</b> alarms, timers and world clocks, and Home Assistant scenes when an alarm rings</li><li><b>Plenty Voice Recorder:</b> voice recordings with their transcripts and markers</li><li><b>Plenty Wallet:</b> cards, passes and tickets</li><li><b>Plenty Files:</b> its settings and saved clouds (never your files or passwords), and files you send someone in the household, sealed so the server can&#39;t open them</li><li><b>Plenty Music:</b> song finds, music requests and speakers, and signing in to the household&#39;s Jellyfin without a password</li><li><b>Plenty Recipes:</b> recipes with their photos, and the meal plan</li><li><b>Plenty Maps:</b> saved places, lists and tracks</li><li><b>Plenty Weather:</b> your places and settings (never the weather itself)</li><li><b>Plenty Warranty:</b> warranties with their receipts and claims, and the household’s reminder settings</li><li><b>Plenty Plants:</b> homes, plants and their care journals with photos, plus soil sensors from Home Assistant</li><li><b>Plenty Gallery:</b> photos you send to family, at full quality (taken off the server once everyone has them; nothing is backed up by itself)</li><li><b>Plenty Mail:</b> a backup of its settings, locked with your passphrase on the phone (never your mail or passwords)</li></ul>
-<p>Each person has their own passphrase and space, you choose what&#39;s shared with whom, it backs up every night, and it works with Home Assistant. The Plenty Connect app lets admins look after the whole server from a phone.</p>
+<p>Your household's own server. Run it with Docker on a NAS, a mini PC or an old laptop, and every phone in the house stays in step through it, at home and away. No account and no cloud: everything stays on your server, encrypted on the way there and on its disk.</p>
+<p><b>What it keeps:</b> each app's settings, plus</p>
+<ul class="syncs">
+<li><b>Talk, Phone, Messages and Contacts:</b> contacts, calls (in, out and missed) and texts</li>
+<li><b>Calendar:</b> every calendar, including the family's</li>
+<li><b>Notes</b> and <b>To Do:</b> notes, folders and lists</li>
+<li><b>Budget:</b> accounts, spending, plans and receipt photos, private to you</li>
+<li><b>Clock:</b> alarms, timers and world clocks</li>
+<li><b>Voice Recorder:</b> recordings and transcripts</li>
+<li><b>Wallet:</b> cards, passes and their photos (ID cards stay private)</li>
+<li><b>Recipes:</b> recipes, books, the meal plan and shopping</li>
+<li><b>Maps:</b> saved places, lists and tracks</li>
+<li><b>Warranty:</b> warranties, receipts and claims</li>
+<li><b>Plants:</b> plants, homes, care journals and photos</li>
+<li><b>Weather</b> and <b>Music:</b> your places, sources and settings (never the weather or your music)</li>
+<li><b>Mail:</b> a locked backup of your settings (never your mail or passwords)</li>
+<li><b>Files</b> and <b>Gallery:</b> only what you send to someone in the house, sealed so the server can't open it</li>
+<li><b>Restock</b> and <b>Price Tracker:</b> your lists and the prices you watch</li>
+</ul>
+<p>Everyone has their own space, you choose what's shared with whom, it backs up every night, and it works with Home Assistant. Admins look after it from the Plenty Connect app or a web page.</p>
 <pre><code>ghcr.io/plentysoftware/plenty-connect</code></pre>
 <p><a href="https://apps.plentysoftware.org/connect/">How to set it up</a> · <a href="https://github.com/plentysoftware/plenty-connect">Source code</a></p>
 </div>
@@ -99,7 +114,7 @@
 <div class="thanks">
 <h2>Built on the work of others</h2>
 <p>Every Plenty app stands on open-source projects, from <a href="https://github.com/FossifyOrg">Fossify</a> to CoMaps and OpenStreetMap. Thank you to the teams who made the originals. See who made each app possible:</p>
-<p class="thanks-apps"><a href="https://apps.plentysoftware.org/talk/#credits">Talk</a><a href="https://apps.plentysoftware.org/phone/#credits">Phone</a><a href="https://apps.plentysoftware.org/messages/#credits">Messages</a><a href="https://apps.plentysoftware.org/contacts/#credits">Contacts</a><a href="https://apps.plentysoftware.org/calendar/#credits">Calendar</a><a href="https://apps.plentysoftware.org/notes/#credits">Notes</a><a href="https://apps.plentysoftware.org/to-do/#credits">To Do</a><a href="https://apps.plentysoftware.org/clock/#credits">Clock</a><a href="https://apps.plentysoftware.org/calculator/#credits">Calculator</a><a href="https://apps.plentysoftware.org/voice-recorder/#credits">Voice Recorder</a><a href="https://apps.plentysoftware.org/wallet/#credits">Wallet</a><a href="https://apps.plentysoftware.org/files/#credits">Files</a><a href="https://apps.plentysoftware.org/music/#credits">Music</a><a href="https://apps.plentysoftware.org/recipes/#credits">Recipes</a><a href="https://apps.plentysoftware.org/maps/#credits">Maps</a><a href="https://apps.plentysoftware.org/weather/#credits">Weather</a><a href="https://apps.plentysoftware.org/warranty/#credits">Warranty</a><a href="https://apps.plentysoftware.org/gallery/#credits">Gallery</a><a href="https://apps.plentysoftware.org/mail/#credits">Mail</a><a href="https://apps.plentysoftware.org/plants/#credits">Plants</a><a href="https://apps.plentysoftware.org/camera/#credits">Camera</a><a href="https://apps.plentysoftware.org/connect/#credits">Connect</a></p>
+<p class="thanks-apps"><a href="https://apps.plentysoftware.org/talk/#credits">Talk</a><a href="https://apps.plentysoftware.org/phone/#credits">Phone</a><a href="https://apps.plentysoftware.org/messages/#credits">Messages</a><a href="https://apps.plentysoftware.org/contacts/#credits">Contacts</a><a href="https://apps.plentysoftware.org/calendar/#credits">Calendar</a><a href="https://apps.plentysoftware.org/notes/#credits">Notes</a><a href="https://apps.plentysoftware.org/to-do/#credits">To Do</a><a href="https://apps.plentysoftware.org/budget/#credits">Budget</a><a href="https://apps.plentysoftware.org/clock/#credits">Clock</a><a href="https://apps.plentysoftware.org/calculator/#credits">Calculator</a><a href="https://apps.plentysoftware.org/voice-recorder/#credits">Voice Recorder</a><a href="https://apps.plentysoftware.org/wallet/#credits">Wallet</a><a href="https://apps.plentysoftware.org/files/#credits">Files</a><a href="https://apps.plentysoftware.org/music/#credits">Music</a><a href="https://apps.plentysoftware.org/recipes/#credits">Recipes</a><a href="https://apps.plentysoftware.org/maps/#credits">Maps</a><a href="https://apps.plentysoftware.org/weather/#credits">Weather</a><a href="https://apps.plentysoftware.org/warranty/#credits">Warranty</a><a href="https://apps.plentysoftware.org/gallery/#credits">Gallery</a><a href="https://apps.plentysoftware.org/mail/#credits">Mail</a><a href="https://apps.plentysoftware.org/plants/#credits">Plants</a><a href="https://apps.plentysoftware.org/camera/#credits">Camera</a><a href="https://apps.plentysoftware.org/connect/#credits">Connect</a></p>
 <p><a class="btn small-btn" href="https://apps.plentysoftware.org/credits/">See who made the originals</a></p>
 </div>
 </div></section>
