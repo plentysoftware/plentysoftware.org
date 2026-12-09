@@ -191,3 +191,7 @@ pre code{background:none;border:0;color:inherit;padding:0}
 .doors.after-band{margin-top:20px}
 @media (max-width:960px){.connect-band{grid-template-columns:auto 1fr}.connect-band .cta{grid-column:1/-1;justify-content:flex-start}}
 @media (max-width:640px){.connect-band{grid-template-columns:1fr;text-align:left}.connect-band h2{font-size:22px}}
+/* "No F-Droid yet?" under the hero buttons: readable on light and dark heroes */
+.get-fdroid{margin:12px 0 0;font-size:15px}
+.page-hero .get-fdroid{color:rgba(255,255,255,.88)}
+.get-fdroid a{color:inherit;text-decoration:underline;font-weight:700}
