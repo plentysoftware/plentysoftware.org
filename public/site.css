@@ -195,3 +195,5 @@ pre code{background:none;border:0;color:inherit;padding:0}
 .get-fdroid{margin:12px 0 0;font-size:15px}
 .page-hero .get-fdroid{color:rgba(255,255,255,.88)}
 .get-fdroid a{color:inherit;text-decoration:underline;font-weight:700}
+
+.btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
