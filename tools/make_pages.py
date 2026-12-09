@@ -337,21 +337,6 @@ def about():
 <div class="cta"><a class="btn big" href="/standard/">Read the Plenty Software Standard</a></div>
 </div></section>
 
-<section class="section" id="logo"><div class="wrap">
-<div class="logo-story">
-<img src="/brand/plenty-apps-icon.svg" alt="The Plenty logo: a green tree inside a navy shield" width="220" height="220">
-<div class="txt">
-<h2>The logo</h2>
-<p>The Plenty mark is a tree inside a shield. Each part stands for something in the standard above.</p>
-<div class="logo-parts">
-<div><h3>The branches</h3><p>Every branch grows from the same trunk and stays joined to it. The apps are built the same way: separate apps on one shared base, and a household's phones kept in step through one server of its own.</p></div>
-<div><h3>The green</h3><p>The tree stands on its own. Plenty apps do their work on your phone and keep working without anyone else's servers, so they can last for years. Restock is the one that needs outside data, because shop prices have to come from the shops.</p></div>
-<div><h3>The shield</h3><p>The shield is for the promises: your things stay private, they're locked when they leave your phone, and nothing is collected about you.</p></div>
-</div>
-<p class="fine">The same navy and green run through the apps and both websites, so the family is easy to recognise.</p>
-</div>
-</div>
-</div></section>
 
 <section class="section"><div class="wrap">
 <div class="band">
