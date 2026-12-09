@@ -8,8 +8,8 @@ import html
 import os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
-CSS = '/site.css?v=20261209r'
-JS = '/a11y.js?v=20261209r'
+CSS = '/site.css?v=20261209s'
+JS = '/a11y.js?v=20261209s'
 e = html.escape
 
 APPS_SITE = 'https://apps.plentysoftware.org/'
@@ -104,7 +104,7 @@ FOOT = f'''</main>
 <footer class="foot"><div class="wrap"><div>
 <a class="brand" href="/"><img src="/brand/plenty-apps-icon.svg" alt="" width="28" height="28">Plenty Software</a>
 <nav aria-label="More"><a href="{APPS_SITE}">Plenty Apps</a><a href="/restock/">Restock</a><a href="/price-tracker/">Price Tracker</a><a href="/little-joey/">Little Joey</a><a href="/about/">About</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a href="{GH}">GitHub</a><a href="mailto:support@plentysoftware.org">Contact</a></nav>
-</div></div></footer>
+</div><p class="copy">© 2026 Plenty Software · Free software under the GPL-3.0</p></div></footer>
 </body>
 </html>
 '''
@@ -334,7 +334,23 @@ def about():
 <div class="card"><h3>Our promises</h3><ol><li>It works on your phone by itself.</li><li>Nothing leaves your phone unless you send it.</li><li>No ads, no analytics, no tracking.</li><li>You can always take your things with you.</li><li>It's all open source, and the code does what we say.</li></ol></div>
 <div class="card"><h3>How it looks and reads</h3><p>One look and one Settings layout across the family, with the everyday things a tap away. Plain Australian English, no jargon and no error codes. Big text, high contrast and screen readers are supported throughout.</p></div>
 </div>
-<div class="cta"><a class="btn" href="/standard/">Read the Plenty Software Standard</a></div>
+<div class="cta"><a class="btn big" href="/standard/">Read the Plenty Software Standard</a></div>
+</div></section>
+
+<section class="section" id="logo"><div class="wrap">
+<div class="logo-story">
+<img src="/brand/plenty-apps-icon.svg" alt="The Plenty logo: a green tree inside a navy shield" width="220" height="220">
+<div class="txt">
+<h2>The logo</h2>
+<p>The Plenty mark is a tree inside a shield. Each part stands for something in the standard above.</p>
+<div class="logo-parts">
+<div><h3>The branches</h3><p>Every branch grows from the same trunk and stays joined to it. The apps are built the same way: separate apps on one shared base, and a household's phones kept in step through one server of its own.</p></div>
+<div><h3>The green</h3><p>The tree stands on its own. Plenty apps do their work on your phone and keep working without anyone else's servers, so they can last for years. Restock is the one that needs outside data, because shop prices have to come from the shops.</p></div>
+<div><h3>The shield</h3><p>The shield is for the promises: your things stay private, they're locked when they leave your phone, and nothing is collected about you.</p></div>
+</div>
+<p class="fine">The same navy and green run through the apps and both websites, so the family is easy to recognise.</p>
+</div>
+</div>
 </div></section>
 
 <section class="section"><div class="wrap">
