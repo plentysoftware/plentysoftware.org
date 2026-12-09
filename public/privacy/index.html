@@ -4,36 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy: Plenty Software</title>
-<meta name="description" content="How plentysoftware.org and the Plenty apps handle your privacy: no cookies, no analytics, no tracking.">
+<meta name="description" content="This website doesn’t track you, and neither do the apps.">
 <link rel="canonical" href="https://plentysoftware.org/privacy/">
 <link rel="icon" href="/brand/plenty-apps-icon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0F1F3A">
+<meta name="theme-color" content="#08142A">
 <meta property="og:title" content="Privacy: Plenty Software">
-<meta property="og:description" content="How plentysoftware.org and the Plenty apps handle your privacy: no cookies, no analytics, no tracking.">
+<meta property="og:description" content="This website doesn’t track you, and neither do the apps.">
 <meta property="og:url" content="https://plentysoftware.org/privacy/">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="/site.css?v=20261209d">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20261209r">
+<script src="/a11y.js?v=20261209r"></script>
+<script src="/fdroid.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
 <a class="brand" href="/"><img src="/brand/plenty-apps-icon.svg" alt="" width="36" height="36">Plenty Software</a>
-<nav aria-label="Main"><a href="/apps/">Plenty Apps</a><a href="https://apps.plentysoftware.org/connect/">Plenty Connect</a><a href="/restock/">Restock</a><a href="/price-tracker/">Price Tracker</a><a href="/privacy/" aria-current="page">Privacy</a><a href="mailto:support@plentysoftware.org">Contact</a></nav>
-</div></header>
+<nav class="nav" id="nav" aria-label="Main">
+<div class="prod"><a href="https://apps.plentysoftware.org/">Plenty Apps</a><a href="/restock/">Restock</a><a href="/price-tracker/">Price Tracker</a><a href="/little-joey/">Little Joey</a><a href="https://apps.plentysoftware.org/connect/">Plenty Connect</a></div>
+<span class="sep" aria-hidden="true"></span>
+<a class="about" href="/about/">About</a>
+<a class="dl" href="/download/">Download</a>
+</nav>
+<div class="top-tools">
+<button class="iconbtn" id="a11y-btn" type="button" aria-label="Accessibility options" aria-expanded="false" aria-controls="a11y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5v5M12 14.5l-3 6M12 14.5l3 6"/></svg></button>
+<button class="iconbtn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+<section class="a11y" id="a11y" role="dialog" aria-label="Accessibility options" hidden>
+<div class="a11y-head"><h2>Accessibility</h2><button class="reset" type="button">Reset</button></div>
+<p class="label">Text size</p>
+<div class="sizes" role="radiogroup" aria-label="Text size"><button type="button" role="radio" data-size="0" aria-checked="true">Standard</button><button type="button" role="radio" data-size="1" aria-checked="false">Large</button><button type="button" role="radio" data-size="2" aria-checked="false">Larger</button></div>
+<div class="switch-row"><div><b>High contrast</b><span>Stronger colours and clearer edges.</span></div><button class="switch" type="button" role="switch" data-key="hc" aria-checked="false" aria-label="High contrast"></button></div>
+<div class="switch-row"><div><b>Reduce motion</b><span>No sliding or moving pictures.</span></div><button class="switch" type="button" role="switch" data-key="rm" aria-checked="false" aria-label="Reduce motion"></button></div>
+<div class="switch-row"><div><b>Underline links</b><span>Makes every link easy to spot.</span></div><button class="switch" type="button" role="switch" data-key="ul" aria-checked="false" aria-label="Underline links"></button></div>
+<div class="switch-row"><div><b>More space between lines</b><span>Easier to follow long text.</span></div><button class="switch" type="button" role="switch" data-key="ls" aria-checked="false" aria-label="More space between lines"></button></div>
+<p class="note">Remembered on this device only. Your own browser and phone text settings are followed too.</p>
+</section>
+</header>
 <main id="main">
 
 <section class="section"><div class="wrap narrow prose">
 <h1>Privacy</h1>
-<p class="lede muted">The short version: this website doesn't track you, and neither do the apps.</p>
-
+<p class="lede">The short version: this website doesn't track you, and neither do the apps.</p>
 <h2>This website</h2>
 <ul>
-<li>No cookies, no analytics, no ads, no trackers and no third-party scripts.</li>
-<li>Every picture and file comes from plentysoftware.org itself. The page doesn't contact any other website until you tap a link.</li>
+<li>No cookies, no analytics, no ads, no trackers and no outside scripts.</li>
+<li>Every picture, font and file comes from plentysoftware.org itself. The page doesn't contact any other website until you tap a link.</li>
+<li>The Accessibility options you choose are kept in your own browser, on that device. They're never sent anywhere.</li>
 <li>The site is hosted on Cloudflare. Like any web host, Cloudflare handles your IP address and browser details to deliver the page and protect it from attacks. We don't use these to identify you, and we don't add any tracking on top.</li>
 <li>Links to GitHub and F-Droid take you to those services, under their own privacy policies.</li>
 </ul>
-
 <h2>The apps</h2>
 <p>Each app has its own privacy policy, and the same promises: no accounts, no ads, no tracking, and nothing about you sent to the people who make it, unless you choose to send it (feedback, for example).</p>
 <p>Plenty Connect and the Restock server are servers you run yourself. What your phones sync goes to your server, and nowhere else. Nobody at Plenty Software can see it.</p>
@@ -42,53 +64,18 @@
 <li><a href="https://github.com/plentysoftware/Restock/blob/main/PRIVACY.md">Restock privacy policy</a></li>
 <li><a href="https://github.com/plentysoftware/plenty-price-tracker#privacy">Price Tracker privacy</a></li>
 <li><a href="https://github.com/plentysoftware/plenty-apps/blob/main/SECURITY.md">How the Plenty apps keep your data private (security and privacy)</a></li>
+<li><a href="/standard/">The Plenty Software Standard</a>, the promises every app keeps</li>
 </ul>
-
 <h2>Email</h2>
-<p>If you email <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a>, we use your message only to reply to you. We never share it or add you to a mailing list. When you use Send feedback in a Plenty app, the app&#39;s version, your phone&#39;s model and its Android version go in only if you tick the box, and the email shows exactly what&#39;s added before you send it.</p>
-
+<p>If you email <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a>, we use your message only to reply to you. We never share it or add you to a mailing list. When you use Send feedback in a Plenty app, the app's version, your phone's model and its Android version go in only if you tick the box, and the email shows exactly what's added before you send it.</p>
 <h2>Questions</h2>
 <p>Email <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a>. To report a security problem, see <a href="/.well-known/security.txt">security.txt</a>.</p>
 <p class="fine">Last updated 9 December 2026.</p>
 </div></section>
-
 </main>
-<footer class="foot"><div class="wrap">
-<div class="foot-grid">
-<div>
-<div class="foot-brand"><img src="/brand/plenty-apps-icon.svg" alt="" width="32" height="32">Plenty Software</div>
-<p>Free, open-source apps that stay yours.</p>
-<p><a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a></p>
-</div>
-<div><h3>Apps</h3><ul>
-<li><a href="/apps/">Plenty Apps</a></li>
-<li><a href="/apps/#connect">Plenty Connect</a></li>
-<li><a href="/restock/">Restock</a></li>
-<li><a href="https://github.com/plentysoftware/restock-server">Restock server</a></li>
-<li><a href="/price-tracker/">Price Tracker</a></li>
-</ul></div>
-<div><h3>Get them</h3><ul>
-<li><a href="https://apps.plentysoftware.org/">Plenty Apps F-Droid repo</a></li>
-<li><a href="https://restock.plentysoftware.org/">Restock F-Droid repo</a></li>
-<li><a href="https://pricetracker.plentysoftware.org/">Price Tracker F-Droid repo</a></li>
-<li><a href="https://github.com/plentysoftware">Releases on GitHub</a></li>
-</ul></div>
-<div><h3>Help</h3><ul>
-<li><a href="https://apps.plentysoftware.org/help/">Plenty Apps questions</a></li>
-<li><a href="https://github.com/plentysoftware/plenty-connect/blob/main/docs/guide.md">Plenty Connect guide</a></li>
-<li><a href="https://github.com/plentysoftware/Restock#readme">Restock help</a></li>
-<li><a href="https://github.com/plentysoftware/restock-server#readme">Restock server guide</a></li>
-<li><a href="https://github.com/plentysoftware/plenty-price-tracker#help">Price Tracker help</a></li>
-<li><a href="mailto:support@plentysoftware.org">Email us</a></li>
-</ul></div>
-<div><h3>About</h3><ul>
-<li><a href="/privacy/">Privacy</a></li>
-<li><a href="/.well-known/security.txt">Security</a></li>
-<li><a href="https://github.com/plentysoftware">GitHub</a></li>
-<li><a href="https://github.com/plentysoftware/plentysoftware.org">This website's code</a></li>
-</ul></div>
-</div>
-<p class="small">© 2026 Plenty Software. Every app is free and open source under the GPL-3.0 licence. This website uses no cookies, no analytics and no trackers.</p>
-</div></footer>
+<footer class="foot"><div class="wrap"><div>
+<a class="brand" href="/"><img src="/brand/plenty-apps-icon.svg" alt="" width="28" height="28">Plenty Software</a>
+<nav aria-label="More"><a href="https://apps.plentysoftware.org/">Plenty Apps</a><a href="/restock/">Restock</a><a href="/price-tracker/">Price Tracker</a><a href="/little-joey/">Little Joey</a><a href="/about/">About</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a href="https://github.com/plentysoftware">GitHub</a><a href="mailto:support@plentysoftware.org">Contact</a></nav>
+</div></div></footer>
 </body>
 </html>

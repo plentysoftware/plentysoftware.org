@@ -4,131 +4,115 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plenty Software: free, open-source apps that stay yours</title>
-<meta name="description" content="Plenty Apps (everyday Android apps and Plenty Connect), Restock (grocery prices at Coles, Woolworths and Aldi) and Price Tracker (any price, at any shop): free, open-source, local-first apps with no accounts, ads or tracking.">
+<meta name="description" content="Plenty Apps, Restock, Price Tracker and Little Joey: free, open-source apps with no accounts, ads or tracking. Your things stay on your phone, or your own server at home.">
 <link rel="canonical" href="https://plentysoftware.org/">
 <link rel="icon" href="/brand/plenty-apps-icon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0F1F3A">
+<meta name="theme-color" content="#08142A">
 <meta property="og:title" content="Plenty Software: free, open-source apps that stay yours">
-<meta property="og:description" content="Plenty Apps (everyday Android apps and Plenty Connect), Restock (grocery prices at Coles, Woolworths and Aldi) and Price Tracker (any price, at any shop): free, open-source, local-first apps with no accounts, ads or tracking.">
+<meta property="og:description" content="Plenty Apps, Restock, Price Tracker and Little Joey: free, open-source apps with no accounts, ads or tracking. Your things stay on your phone, or your own server at home.">
 <meta property="og:url" content="https://plentysoftware.org/">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="/site.css?v=20261209d">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20261209r">
+<script src="/a11y.js?v=20261209r"></script>
+<script src="/fdroid.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
 <a class="brand" href="/"><img src="/brand/plenty-apps-icon.svg" alt="" width="36" height="36">Plenty Software</a>
-<nav aria-label="Main"><a href="/apps/">Plenty Apps</a><a href="https://apps.plentysoftware.org/connect/">Plenty Connect</a><a href="/restock/">Restock</a><a href="/price-tracker/">Price Tracker</a><a href="/privacy/">Privacy</a><a href="mailto:support@plentysoftware.org">Contact</a></nav>
-</div></header>
+<nav class="nav" id="nav" aria-label="Main">
+<div class="prod"><a href="https://apps.plentysoftware.org/">Plenty Apps</a><a href="/restock/">Restock</a><a href="/price-tracker/">Price Tracker</a><a href="/little-joey/">Little Joey</a><a href="https://apps.plentysoftware.org/connect/">Plenty Connect</a></div>
+<span class="sep" aria-hidden="true"></span>
+<a class="about" href="/about/">About</a>
+<a class="dl" href="/download/">Download</a>
+</nav>
+<div class="top-tools">
+<button class="iconbtn" id="a11y-btn" type="button" aria-label="Accessibility options" aria-expanded="false" aria-controls="a11y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5v5M12 14.5l-3 6M12 14.5l3 6"/></svg></button>
+<button class="iconbtn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+<section class="a11y" id="a11y" role="dialog" aria-label="Accessibility options" hidden>
+<div class="a11y-head"><h2>Accessibility</h2><button class="reset" type="button">Reset</button></div>
+<p class="label">Text size</p>
+<div class="sizes" role="radiogroup" aria-label="Text size"><button type="button" role="radio" data-size="0" aria-checked="true">Standard</button><button type="button" role="radio" data-size="1" aria-checked="false">Large</button><button type="button" role="radio" data-size="2" aria-checked="false">Larger</button></div>
+<div class="switch-row"><div><b>High contrast</b><span>Stronger colours and clearer edges.</span></div><button class="switch" type="button" role="switch" data-key="hc" aria-checked="false" aria-label="High contrast"></button></div>
+<div class="switch-row"><div><b>Reduce motion</b><span>No sliding or moving pictures.</span></div><button class="switch" type="button" role="switch" data-key="rm" aria-checked="false" aria-label="Reduce motion"></button></div>
+<div class="switch-row"><div><b>Underline links</b><span>Makes every link easy to spot.</span></div><button class="switch" type="button" role="switch" data-key="ul" aria-checked="false" aria-label="Underline links"></button></div>
+<div class="switch-row"><div><b>More space between lines</b><span>Easier to follow long text.</span></div><button class="switch" type="button" role="switch" data-key="ls" aria-checked="false" aria-label="More space between lines"></button></div>
+<p class="note">Remembered on this device only. Your own browser and phone text settings are followed too.</p>
+</section>
+</header>
 <main id="main">
 
 <section class="hero"><div class="wrap">
-<h1>Free, open-source apps that stay yours.</h1>
+<div class="hero-text">
+<h1>Free, open-source apps that stay <span class="mint">yours.</span></h1>
 <p class="lede">No accounts, no ads and no tracking. Your things live on your phone, and on your own server at home if you want one.</p>
+<div class="cta"><a class="btn" href="/download/">Get the apps on F-Droid</a><a class="btn ghost" href="https://apps.plentysoftware.org/">Browse the apps</a></div>
+<p class="fine get-fdroid">No F-Droid yet? <a href="https://f-droid.org/F-Droid.apk">Download F-Droid</a> first.</p>
+</div>
+<div class="wall-box" aria-hidden="true"><div class="wall"><img class="dim1" src="/brand/icons/talk.svg" alt="" width="72" height="72"><img class="dim2" src="/brand/icons/calendar.svg" alt="" width="72" height="72"><img class="dim3" src="/brand/icons/notes.svg" alt="" width="72" height="72"><img class="dim1" src="/brand/icons/to-do.svg" alt="" width="72" height="72"><img class="dim2" src="/brand/icons/clock.svg" alt="" width="72" height="72"><img class="dim3" src="/brand/icons/weather.svg" alt="" width="72" height="72"><img class="dim1" src="/brand/icons/mail.svg" alt="" width="72" height="72"><img class="dim2" src="/brand/icons/maps.svg" alt="" width="72" height="72"><img class="dim3" src="/brand/icons/camera.svg" alt="" width="72" height="72"><img class="dim1" src="/brand/icons/gallery.svg" alt="" width="72" height="72"><img class="dim2" src="/brand/icons/music.svg" alt="" width="72" height="72"><img class="dim3" src="/brand/icons/files.svg" alt="" width="72" height="72"><img class="hub" src="/brand/icons/connect.svg" alt="" width="72" height="72"><img class="dim2" src="/brand/icons/calculator.svg" alt="" width="72" height="72"><img class="dim3" src="/brand/icons/wallet.svg" alt="" width="72" height="72"><img class="dim1" src="/brand/icons/budget.svg" alt="" width="72" height="72"><img class="dim2" src="/brand/icons/recipes.svg" alt="" width="72" height="72"><img class="dim3" src="/brand/icons/plants.svg" alt="" width="72" height="72"><img class="dim1" src="/brand/icons/warranty.svg" alt="" width="72" height="72"><img class="dim2" src="/brand/icons/voice-recorder.svg" alt="" width="72" height="72"><img class="dim3" src="/brand/icons/phone.svg" alt="" width="72" height="72"><img class="dim1" src="/brand/icons/messages.svg" alt="" width="72" height="72"><img class="dim2" src="/brand/icons/contacts.svg" alt="" width="72" height="72"><img class="dim3" src="/brand/icons/../restock.svg" alt="" width="72" height="72"><img class="dim1" src="/brand/icons/../price-tracker.svg" alt="" width="72" height="72"></div></div>
 </div></section>
 
 <div class="wrap">
 <section class="connect-band" aria-labelledby="band-connect">
-<img class="icon" src="/brand/icons/connect.svg" alt="" width="72" height="72">
-<div>
-<p class="band-eyebrow">Plenty Connect Server</p>
-<h2 id="band-connect">Connecting your household and all your favourite apps.</h2>
-<p>One small server at home keeps every phone in the house in step: Plenty Apps, Restock and Price Tracker.</p>
+<img src="/brand/icons/connect.svg" alt="" width="84" height="84">
+<div class="txt">
+<p class="eyebrow">Plenty Connect Server</p>
+<h2 id="band-connect">Connecting your household and all your favourite apps</h2>
+<p class="body">One small server at home keeps every phone in the house in step: Plenty Apps, Restock, Price Tracker and soon Little Joey. It runs on a NAS or any spare computer, and your family's things never leave it.</p>
 </div>
-<div class="cta"><a class="btn mint" href="https://apps.plentysoftware.org/connect/">See Plenty Connect</a><a class="btn on-dark" href="https://github.com/plentysoftware/plenty-connect/blob/main/docs/guide.md">Set it up</a></div>
-</section>
-<div class="doors after-band">
-<section class="door apps" aria-labelledby="door-apps">
-<img class="icon" src="/brand/plenty-apps-icon.svg" alt="" width="88" height="88">
-<h2 id="door-apps">Plenty Apps</h2>
-<p class="tagline">Everyday apps, one look.</p>
-<p>Calls, calendar, notes, maps, music and more. Pick the ones you want. Each one works on its own.</p>
-<div class="minis" aria-hidden="true"><img src="/brand/icons/talk.svg" alt="" width="40" height="40"><img src="/brand/icons/phone.svg" alt="" width="40" height="40"><img src="/brand/icons/messages.svg" alt="" width="40" height="40"><img src="/brand/icons/contacts.svg" alt="" width="40" height="40"><img src="/brand/icons/calendar.svg" alt="" width="40" height="40"><img src="/brand/icons/notes.svg" alt="" width="40" height="40"><img src="/brand/icons/to-do.svg" alt="" width="40" height="40"><img src="/brand/icons/budget.svg" alt="" width="40" height="40"><img src="/brand/icons/clock.svg" alt="" width="40" height="40"><img src="/brand/icons/calculator.svg" alt="" width="40" height="40"><img src="/brand/icons/voice-recorder.svg" alt="" width="40" height="40"><img src="/brand/icons/wallet.svg" alt="" width="40" height="40"><img src="/brand/icons/files.svg" alt="" width="40" height="40"><img src="/brand/icons/music.svg" alt="" width="40" height="40"><img src="/brand/icons/recipes.svg" alt="" width="40" height="40"><img src="/brand/icons/maps.svg" alt="" width="40" height="40"><img src="/brand/icons/weather.svg" alt="" width="40" height="40"><img src="/brand/icons/warranty.svg" alt="" width="40" height="40"><img src="/brand/icons/gallery.svg" alt="" width="40" height="40"><img src="/brand/icons/mail.svg" alt="" width="40" height="40"><img src="/brand/icons/plants.svg" alt="" width="40" height="40"><img src="/brand/icons/camera.svg" alt="" width="40" height="40"><img src="/brand/icons/connect.svg" alt="" width="40" height="40"></div>
-<ul>
-<li>One F-Droid repo for all of them</li>
-<li>Settings in the same place in every app</li>
-<li>Still in beta (0.x)</li>
-</ul>
-<div class="cta"><a class="btn" href="/apps/">See the apps</a><a class="btn navy" href="/apps/#fdroid">Get them on F-Droid</a></div>
+<div class="cta"><a class="btn small" href="https://apps.plentysoftware.org/connect/">See Plenty Connect</a><a class="btn ghost small" href="https://github.com/plentysoftware/plenty-connect/blob/main/docs/guide.md">Set it up</a></div>
 </section>
 
-<section class="door restock" aria-labelledby="door-restock">
-<img class="icon" src="/brand/restock.svg" alt="" width="88" height="88">
-<h2 id="door-restock">Restock</h2>
-<p class="tagline">Half price? Prove it.</p>
-<p>Watches Coles, Woolworths and Aldi, and tells you when a special is real, when to wait, and when to swap.</p>
-<ul>
-<li>Pantry, shopping list and price history in one app</li>
-<li>Works without signal, on Android, iPhone and iPad</li>
-<li>Syncs through Plenty Connect, or its own Restock server</li>
-</ul>
-<div class="cta"><a class="btn gold" href="/restock/">See Restock</a><a class="btn on-dark" href="/restock/#fdroid">Get it on F-Droid</a></div>
-</section>
-
-<section class="door tracker" aria-labelledby="door-tracker">
-<img class="icon" src="/brand/price-tracker.svg" alt="" width="88" height="88">
-<h2 id="door-tracker">Price Tracker</h2>
-<p class="tagline">Watch a price at every shop.</p>
-<p>Add a link from each shop that sells it. It checks every day and tells you when a price moves.</p>
-<ul>
-<li>Different shops' prices, side by side</li>
-<li>Tells you when it drops, goes on sale or hits your price</li>
-<li>Your phone does the checking, with no account</li>
-<li>Its own F-Droid repo, or straight from GitHub</li>
-</ul>
-<p class="soon-note">New: first Android beta</p>
-<div class="cta"><a class="btn yellow" href="/price-tracker/">See Price Tracker</a><a class="btn on-dark" href="/price-tracker/#fdroid">Get it on F-Droid</a></div>
-</section>
+<div class="doors">
+<a class="door apps" href="https://apps.plentysoftware.org/">
+<img class="logo" src="/brand/plenty-apps-icon.svg" alt="" width="64" height="64">
+<h2>Plenty Apps</h2>
+<p class="tag">Everyday apps, one look.</p>
+<p class="body">Apps for the everyday things on your phone. They look and work the same, back up the same way, and can share one server at home. Take one or take them all.</p>
+<span class="strip"><img src="/brand/icons/talk.svg" alt="" width="34" height="34"><img src="/brand/icons/calendar.svg" alt="" width="34" height="34"><img src="/brand/icons/notes.svg" alt="" width="34" height="34"><img src="/brand/icons/to-do.svg" alt="" width="34" height="34"><img src="/brand/icons/clock.svg" alt="" width="34" height="34"><img src="/brand/icons/weather.svg" alt="" width="34" height="34"><img src="/brand/icons/mail.svg" alt="" width="34" height="34"><img src="/brand/icons/maps.svg" alt="" width="34" height="34"><img src="/brand/icons/camera.svg" alt="" width="34" height="34"><img src="/brand/icons/gallery.svg" alt="" width="34" height="34"></span>
+<span class="go">See all 22 apps →</span>
+</a>
+<a class="door restock" href="/restock/">
+<img class="logo" src="/brand/restock.svg" alt="" width="64" height="64">
+<h2>Restock</h2>
+<p class="tag">Half price? Prove it.</p>
+<p class="body">Watches Coles, Woolworths and Aldi, and tells you when a special is real, when to wait, and when to swap.</p>
+<span class="go">See Restock →</span>
+</a>
+<a class="door tracker" href="/price-tracker/">
+<img class="logo" src="/brand/price-tracker.svg" alt="" width="64" height="64">
+<h2>Price Tracker</h2>
+<p class="tag">Watch a price at every shop.</p>
+<p class="body">Add a link from each shop that sells it. It checks every day and tells you when a price moves.</p>
+<span class="go">See Price Tracker →</span>
+</a>
+<a class="door joey" href="/little-joey/">
+<div class="top-row"><img class="logo" src="/brand/little-joey.svg" alt="" width="64" height="64"><span class="chip">Coming soon</span></div>
+<h2>Little Joey</h2>
+<p class="tag">A baby tracker that stays with your family.</p>
+<p class="body">Feeds, sleeps and nappies in a tap, made for 3am. Both parents see it live, and it never leaves the family.</p>
+<span class="go">See Little Joey →</span>
+</a>
 </div>
 </div>
 
 <section class="section"><div class="wrap">
 <h2>What you can count on</h2>
-<ul class="promises">
-<li><h3>Nothing to sign up for</h3><p>No accounts and no ads. We don't collect anything, so there's nothing to sell.</p></li>
-<li><h3>Works without signal</h3><p>Your things are kept on your phone, so the apps work anywhere, with or without the internet.</p></li>
-<li><h3>Your own server, if you like</h3><p>Plenty Connect keeps the house in step on a box you own. Nothing goes to anyone else's cloud.</p></li>
-<li><h3>Open for anyone to check</h3><p>Every line of code is on GitHub. Read it, build it yourself, or tell us what's wrong.</p></li>
+<ul class="cards">
+<li class="card"><div class="num">01</div><h3>Private by design</h3><p>No accounts, no ads, no analytics. What you put in stays on your phone, or on your own server.</p></li>
+<li class="card"><div class="num">02</div><h3>Open source</h3><p>Every line is on GitHub under the GPL-3.0, so anyone can check what the apps do.</p></li>
+<li class="card"><div class="num">03</div><h3>Secure</h3><p>Signed releases, locked backups and an encrypted link to your server.</p></li>
+<li class="card"><div class="num">04</div><h3>Built to last</h3><p>Everything works offline. No company server to shut down, no subscription to lapse.</p></li>
 </ul>
+<p class="fine">How we make sure of it: <a href="/standard/">the Plenty Software Standard</a>.</p>
 </div></section>
-
 </main>
-<footer class="foot"><div class="wrap">
-<div class="foot-grid">
-<div>
-<div class="foot-brand"><img src="/brand/plenty-apps-icon.svg" alt="" width="32" height="32">Plenty Software</div>
-<p>Free, open-source apps that stay yours.</p>
-<p><a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a></p>
-</div>
-<div><h3>Apps</h3><ul>
-<li><a href="/apps/">Plenty Apps</a></li>
-<li><a href="/apps/#connect">Plenty Connect</a></li>
-<li><a href="/restock/">Restock</a></li>
-<li><a href="https://github.com/plentysoftware/restock-server">Restock server</a></li>
-<li><a href="/price-tracker/">Price Tracker</a></li>
-</ul></div>
-<div><h3>Get them</h3><ul>
-<li><a href="https://apps.plentysoftware.org/">Plenty Apps F-Droid repo</a></li>
-<li><a href="https://restock.plentysoftware.org/">Restock F-Droid repo</a></li>
-<li><a href="https://pricetracker.plentysoftware.org/">Price Tracker F-Droid repo</a></li>
-<li><a href="https://github.com/plentysoftware">Releases on GitHub</a></li>
-</ul></div>
-<div><h3>Help</h3><ul>
-<li><a href="https://apps.plentysoftware.org/help/">Plenty Apps questions</a></li>
-<li><a href="https://github.com/plentysoftware/plenty-connect/blob/main/docs/guide.md">Plenty Connect guide</a></li>
-<li><a href="https://github.com/plentysoftware/Restock#readme">Restock help</a></li>
-<li><a href="https://github.com/plentysoftware/restock-server#readme">Restock server guide</a></li>
-<li><a href="https://github.com/plentysoftware/plenty-price-tracker#help">Price Tracker help</a></li>
-<li><a href="mailto:support@plentysoftware.org">Email us</a></li>
-</ul></div>
-<div><h3>About</h3><ul>
-<li><a href="/privacy/">Privacy</a></li>
-<li><a href="/.well-known/security.txt">Security</a></li>
-<li><a href="https://github.com/plentysoftware">GitHub</a></li>
-<li><a href="https://github.com/plentysoftware/plentysoftware.org">This website's code</a></li>
-</ul></div>
-</div>
-<p class="small">© 2026 Plenty Software. Every app is free and open source under the GPL-3.0 licence. This website uses no cookies, no analytics and no trackers.</p>
-</div></footer>
+<footer class="foot"><div class="wrap"><div>
+<a class="brand" href="/"><img src="/brand/plenty-apps-icon.svg" alt="" width="28" height="28">Plenty Software</a>
+<nav aria-label="More"><a href="https://apps.plentysoftware.org/">Plenty Apps</a><a href="/restock/">Restock</a><a href="/price-tracker/">Price Tracker</a><a href="/little-joey/">Little Joey</a><a href="/about/">About</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a href="https://github.com/plentysoftware">GitHub</a><a href="mailto:support@plentysoftware.org">Contact</a></nav>
+</div></div></footer>
 </body>
 </html>

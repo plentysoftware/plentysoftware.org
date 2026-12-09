@@ -3,127 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Price Tracker: Watch a price at every shop</title>
-<meta name="description" content="Price Tracker is a free, open-source Android app that checks the price of what you want at every shop you add, every day, and tells you when it moves.">
+<title>Price Tracker: watch a price at every shop</title>
+<meta name="description" content="Price Tracker checks the price of anything, at every shop you add, and tells you when it moves. Free and open source.">
 <link rel="canonical" href="https://plentysoftware.org/price-tracker/">
 <link rel="icon" href="/brand/plenty-apps-icon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0F1F3A">
-<meta property="og:title" content="Price Tracker: Watch a price at every shop">
-<meta property="og:description" content="Price Tracker is a free, open-source Android app that checks the price of what you want at every shop you add, every day, and tells you when it moves.">
+<meta name="theme-color" content="#08142A">
+<meta property="og:title" content="Price Tracker: watch a price at every shop">
+<meta property="og:description" content="Price Tracker checks the price of anything, at every shop you add, and tells you when it moves. Free and open source.">
 <meta property="og:url" content="https://plentysoftware.org/price-tracker/">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="/site.css?v=20261209d">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20261209r">
+<script src="/a11y.js?v=20261209r"></script>
+<script src="/fdroid.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
 <a class="brand" href="/"><img src="/brand/plenty-apps-icon.svg" alt="" width="36" height="36">Plenty Software</a>
-<nav aria-label="Main"><a href="/apps/">Plenty Apps</a><a href="https://apps.plentysoftware.org/connect/">Plenty Connect</a><a href="/restock/">Restock</a><a href="/price-tracker/" aria-current="page">Price Tracker</a><a href="/privacy/">Privacy</a><a href="mailto:support@plentysoftware.org">Contact</a></nav>
-</div></header>
+<nav class="nav" id="nav" aria-label="Main">
+<div class="prod"><a href="https://apps.plentysoftware.org/">Plenty Apps</a><a href="/restock/">Restock</a><a href="/price-tracker/" aria-current="page">Price Tracker</a><a href="/little-joey/">Little Joey</a><a href="https://apps.plentysoftware.org/connect/">Plenty Connect</a></div>
+<span class="sep" aria-hidden="true"></span>
+<a class="about" href="/about/">About</a>
+<a class="dl" href="/download/">Download</a>
+</nav>
+<div class="top-tools">
+<button class="iconbtn" id="a11y-btn" type="button" aria-label="Accessibility options" aria-expanded="false" aria-controls="a11y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5v5M12 14.5l-3 6M12 14.5l3 6"/></svg></button>
+<button class="iconbtn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+<section class="a11y" id="a11y" role="dialog" aria-label="Accessibility options" hidden>
+<div class="a11y-head"><h2>Accessibility</h2><button class="reset" type="button">Reset</button></div>
+<p class="label">Text size</p>
+<div class="sizes" role="radiogroup" aria-label="Text size"><button type="button" role="radio" data-size="0" aria-checked="true">Standard</button><button type="button" role="radio" data-size="1" aria-checked="false">Large</button><button type="button" role="radio" data-size="2" aria-checked="false">Larger</button></div>
+<div class="switch-row"><div><b>High contrast</b><span>Stronger colours and clearer edges.</span></div><button class="switch" type="button" role="switch" data-key="hc" aria-checked="false" aria-label="High contrast"></button></div>
+<div class="switch-row"><div><b>Reduce motion</b><span>No sliding or moving pictures.</span></div><button class="switch" type="button" role="switch" data-key="rm" aria-checked="false" aria-label="Reduce motion"></button></div>
+<div class="switch-row"><div><b>Underline links</b><span>Makes every link easy to spot.</span></div><button class="switch" type="button" role="switch" data-key="ul" aria-checked="false" aria-label="Underline links"></button></div>
+<div class="switch-row"><div><b>More space between lines</b><span>Easier to follow long text.</span></div><button class="switch" type="button" role="switch" data-key="ls" aria-checked="false" aria-label="More space between lines"></button></div>
+<p class="note">Remembered on this device only. Your own browser and phone text settings are followed too.</p>
+</section>
+</header>
 <main id="main">
 
-<section class="page-hero tracker"><div class="wrap page-hero-in">
-<img class="logo" src="/brand/price-tracker.svg" alt="Price Tracker icon" width="160" height="160">
-<div>
-<p class="eyebrow">Price Tracker</p>
-<h1>Watch a price at every shop. Buy when it's right.</h1>
+<section class="page-hero tracker"><div class="wrap">
+<div class="text">
+<img class="logo" src="/brand/price-tracker.svg" alt="Price Tracker logo" width="96" height="96">
+<h1>Price Tracker</h1>
+<p class="tagline">Watch a price at every shop. Buy when it's right.</p>
 <p class="lede">A free, open-source app for Android. Add a link from each shop that has what you want. It checks the prices every day and tells you when one moves.</p>
-<p class="soon-note">New: first Android beta, 0.1.0</p>
-<div class="cta"><a class="btn yellow" href="#fdroid" data-fdroid="intent://pricetracker.plentysoftware.org/repo?fingerprint=59d36e24b49da45ad41ea24835889503bb16fb0a5156b93d4db8a71ef4d3e2bc#Intent;scheme=fdroidrepos;S.browser_fallback_url=https%3A%2F%2Fpricetracker.plentysoftware.org%2F;end">Get it on F-Droid</a><a class="btn on-dark" href="https://github.com/plentysoftware/plenty-price-tracker">GitHub</a></div>
-<p class="fine get-fdroid">No F-Droid yet? <a href="https://f-droid.org/F-Droid.apk">Download F-Droid</a> from f-droid.org first.</p>
+<div class="cta"><a class="btn yellow" href="/download/#repo-tracker" data-fdroid="intent://pricetracker.plentysoftware.org/repo?fingerprint=59d36e24b49da45ad41ea24835889503bb16fb0a5156b93d4db8a71ef4d3e2bc#Intent;scheme=fdroidrepos;S.browser_fallback_url=https%3A%2F%2Fpricetracker.plentysoftware.org%2F;end">Get it on F-Droid</a><a class="btn ghost" href="https://github.com/plentysoftware/plenty-price-tracker">GitHub</a></div>
+<p class="fine">No F-Droid yet? <a href="https://f-droid.org/F-Droid.apk">Download F-Droid</a> first.</p>
 </div>
 </div></section>
 
-<section class="showcase tracker"><div class="wrap">
+<section class="showcase"><div class="wrap">
 <img src="/img/price-tracker-showcase.webp" alt="Price Tracker on three phones: the things being watched with their best prices, a laptop's price history at three shops, and the archive of things bought" width="1600" height="900" loading="lazy">
 <p class="fine">Example things and prices.</p>
 </div></section>
 
 <section class="section"><div class="wrap">
 <h2>How it works</h2>
-<ul class="promises three">
-<li><h3>1. Add the links</h3><p>Found a laptop at three shops? Paste the three links, or share each page from your browser.</p></li>
-<li><h3>2. It checks every day</h3><p>Your phone looks at each shop's page and keeps the price.</p></li>
-<li><h3>3. It tells you</h3><p>You get a notification when the price changes, with the cheapest shop.</p></li>
+<ul class="cards">
+<li class="card"><div class="num">1</div><h3>Add the links</h3><p>Found a laptop at three shops? Paste the three links, or share each page from your browser.</p></li>
+<li class="card"><div class="num">2</div><h3>It checks every day</h3><p>Your phone looks at each shop's page and keeps the price.</p></li>
+<li class="card"><div class="num">3</div><h3>It tells you</h3><p>You get a notification when the price changes, with the cheapest shop.</p></li>
 </ul>
 </div></section>
 
 <section class="section"><div class="wrap">
 <h2>What's in it</h2>
-<ul class="promises">
-<li><h3>The best price now</h3><p>Each thing you're watching, its lowest price, which shop has it and what changed.</p></li>
-<li><h3>Alerts you choose</h3><p>Any change, your price, on sale, the lowest yet, or back in stock.</p></li>
-<li><h3>Price history</h3><p>One chart with a line for each shop, over 30 days, 3 months or all of it.</p></li>
-<li><h3>Not just one shop</h3><p>Works from a shop's own web page, so you're not stuck with a set list.</p></li>
-<li><h3>Archive</h3><p>What you bought, what you paid and what you saved.</p></li>
-<li><h3>Sync, if you want it</h3><p>Your own Plenty Connect server, your other phone over Wi-Fi, or a folder.</p></li>
-<li><h3>Yours to take</h3><p>Backups, a spreadsheet of every price, and an easy move to a new phone.</p></li>
-<li><h3>No ads, no account</h3><p>No sponsored results and no shopping links that earn us money.</p></li>
+<ul class="cards">
+<li class="card"><h3>The best price now</h3><p>Each thing you're watching, its lowest price, which shop has it and what changed.</p></li>
+<li class="card"><h3>Alerts you choose</h3><p>Any change, your price, on sale, the lowest yet, or back in stock.</p></li>
+<li class="card"><h3>Price history</h3><p>One chart with a line for each shop, over 30 days, 3 months or all of it.</p></li>
+<li class="card"><h3>Not just one shop</h3><p>Works from a shop's own web page, so you're not stuck with a set list.</p></li>
+<li class="card"><h3>Archive</h3><p>What you bought, what you paid and what you saved.</p></li>
+<li class="card"><h3>Sync, if you want it</h3><p>Your own Plenty Connect server, your other phone over Wi-Fi, or a folder.</p></li>
+<li class="card"><h3>Yours to take</h3><p>Backups, a spreadsheet of every price, and an easy move to a new phone.</p></li>
+<li class="card"><h3>No ads, no account</h3><p>No sponsored results and no shopping links that earn us money.</p></li>
 </ul>
 <p class="fine">Some shops turn apps away. For those, you can open the shop's page in the app and read the price with it, or type the price in yourself.</p>
 </div></section>
 
 <section class="section"><div class="wrap narrow">
-<p class="quote tracker"><b>What you're watching is your business.</b> Your phone visits the shops you add, the way a browser does. Nothing goes to Plenty Software. <a href="https://github.com/plentysoftware/plenty-price-tracker#privacy">More about privacy</a>.</p>
+<p class="quote"><b>What you're watching is your business.</b> Your phone visits the shops you add, the way a browser does. Nothing goes to Plenty Software. <a href="https://github.com/plentysoftware/plenty-price-tracker#privacy">More about privacy</a>.</p>
 </div></section>
 
 <section class="section"><div class="wrap">
-<div class="install">
-<div class="panel" id="fdroid">
-<h2>Get it on Android</h2>
-<p>Free, for Android 8.0 or newer. It's a beta (versions 0.x), so back up anything important.</p>
-<p><b>F-Droid:</b> Price Tracker has <a href="https://pricetracker.plentysoftware.org/">its own F-Droid repo</a>, which keeps it up to date. On your phone, tap <a href="#fdroid" data-fdroid="intent://pricetracker.plentysoftware.org/repo?fingerprint=59d36e24b49da45ad41ea24835889503bb16fb0a5156b93d4db8a71ef4d3e2bc#Intent;scheme=fdroidrepos;S.browser_fallback_url=https%3A%2F%2Fpricetracker.plentysoftware.org%2F;end">Add to F-Droid</a>, or scan the code.</p>
-<div class="qr"><img src="/img/price-tracker-fdroid-qr.svg" alt="QR code that adds Price Tracker's F-Droid repo" width="150" height="150">
-<p class="fine">Or in F-Droid, go to Settings › Repositories, tap + and paste:<br><code class="wrapcode">https://pricetracker.plentysoftware.org/repo?fingerprint=59d36e24b49da45ad41ea24835889503bb16fb0a5156b93d4db8a71ef4d3e2bc</code></p></div>
-<p>Rather install by hand? Every release on <a href="https://github.com/plentysoftware/plenty-price-tracker/releases">GitHub</a> has the APK.</p>
-<p class="fine">F-Droid and GitHub have the same app, signed with the same key.</p>
-</div>
-<div class="panel">
-<h2>iPhone and iPad</h2>
-<p>Planned for later, after Android.</p>
-</div>
+<div class="cards two">
+<div class="card"><h3>Android</h3><p>It's a beta (versions 0.x), so back up anything important. Price Tracker has its own F-Droid repo: <a href="/download/#repo-tracker">add it to F-Droid</a>. Every release is on <a href="https://github.com/plentysoftware/plenty-price-tracker/releases">GitHub</a> too, signed with the same key.</p></div>
+<div class="card"><h3>iPhone and iPad</h3><p>Planned for later, after Android.</p></div>
 </div>
 <p class="fine">Buying groceries? <a href="/restock/">Restock</a> is made for Coles, Woolworths and Aldi. Price Tracker isn't connected to, or endorsed by, any shop.</p>
 </div></section>
-
 </main>
-<footer class="foot"><div class="wrap">
-<div class="foot-grid">
-<div>
-<div class="foot-brand"><img src="/brand/plenty-apps-icon.svg" alt="" width="32" height="32">Plenty Software</div>
-<p>Free, open-source apps that stay yours.</p>
-<p><a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a></p>
-</div>
-<div><h3>Apps</h3><ul>
-<li><a href="/apps/">Plenty Apps</a></li>
-<li><a href="/apps/#connect">Plenty Connect</a></li>
-<li><a href="/restock/">Restock</a></li>
-<li><a href="https://github.com/plentysoftware/restock-server">Restock server</a></li>
-<li><a href="/price-tracker/">Price Tracker</a></li>
-</ul></div>
-<div><h3>Get them</h3><ul>
-<li><a href="https://apps.plentysoftware.org/">Plenty Apps F-Droid repo</a></li>
-<li><a href="https://restock.plentysoftware.org/">Restock F-Droid repo</a></li>
-<li><a href="https://pricetracker.plentysoftware.org/">Price Tracker F-Droid repo</a></li>
-<li><a href="https://github.com/plentysoftware">Releases on GitHub</a></li>
-</ul></div>
-<div><h3>Help</h3><ul>
-<li><a href="https://apps.plentysoftware.org/help/">Plenty Apps questions</a></li>
-<li><a href="https://github.com/plentysoftware/plenty-connect/blob/main/docs/guide.md">Plenty Connect guide</a></li>
-<li><a href="https://github.com/plentysoftware/Restock#readme">Restock help</a></li>
-<li><a href="https://github.com/plentysoftware/restock-server#readme">Restock server guide</a></li>
-<li><a href="https://github.com/plentysoftware/plenty-price-tracker#help">Price Tracker help</a></li>
-<li><a href="mailto:support@plentysoftware.org">Email us</a></li>
-</ul></div>
-<div><h3>About</h3><ul>
-<li><a href="/privacy/">Privacy</a></li>
-<li><a href="/.well-known/security.txt">Security</a></li>
-<li><a href="https://github.com/plentysoftware">GitHub</a></li>
-<li><a href="https://github.com/plentysoftware/plentysoftware.org">This website's code</a></li>
-</ul></div>
-</div>
-<p class="small">© 2026 Plenty Software. Every app is free and open source under the GPL-3.0 licence. This website uses no cookies, no analytics and no trackers.</p>
-</div></footer>
-<script src="/fdroid.js" defer></script>
+<footer class="foot"><div class="wrap"><div>
+<a class="brand" href="/"><img src="/brand/plenty-apps-icon.svg" alt="" width="28" height="28">Plenty Software</a>
+<nav aria-label="More"><a href="https://apps.plentysoftware.org/">Plenty Apps</a><a href="/restock/">Restock</a><a href="/price-tracker/">Price Tracker</a><a href="/little-joey/">Little Joey</a><a href="/about/">About</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a href="https://github.com/plentysoftware">GitHub</a><a href="mailto:support@plentysoftware.org">Contact</a></nav>
+</div></div></footer>
 </body>
 </html>
