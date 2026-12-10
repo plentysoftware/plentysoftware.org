@@ -12,8 +12,8 @@ CSS = '/site.css?v=20261210t2'
 JS = '/a11y.js?v=20261209t'
 e = html.escape
 
-APPS_SITE = 'https://apps.plentysoftware.org/'
-CONNECT = 'https://apps.plentysoftware.org/connect/'
+APPS_SITE = '/apps/'
+CONNECT = '/apps/connect/'
 CONNECT_GUIDE = 'https://github.com/plentysoftware/plenty-connect/blob/main/docs/guide.md'
 FDROID_APK = 'https://f-droid.org/F-Droid.apk'
 GH = 'https://github.com/plentysoftware'
@@ -21,7 +21,10 @@ GH = 'https://github.com/plentysoftware'
 
 def intent(host, fp):
     return (f'intent://{host}/repo?fingerprint={fp}#Intent;scheme=fdroidrepos;'
-            f'S.browser_fallback_url=https%3A%2F%2F{host}%2F;end')
+            f'S.browser_fallback_url={FALLBACK.get(host, "https%3A%2F%2F" + host + "%2F")};end')
+
+
+FALLBACK = {'apps.plentysoftware.org': 'https%3A%2F%2Fplentysoftware.org%2Fapps%2F%23install'}
 
 
 REPOS = {
@@ -655,7 +658,7 @@ def privacy():
 <p>Each app has its own privacy policy, and the same promises: no accounts, no ads, no tracking, and nothing about you sent to the people who make it, unless you choose to send it (feedback, for example).</p>
 <p>Plenty Connect and the Restock server are servers you run yourself. What your phones sync goes to your server, and nowhere else. Nobody at Plenty Software can see it.</p>
 <ul>
-<li><a href="https://apps.plentysoftware.org/privacy/">Plenty Apps privacy policy</a></li>
+<li><a href="/apps/privacy/">Plenty Apps privacy policy</a></li>
 <li><a href="{GH}/Restock/blob/main/PRIVACY.md">Restock privacy policy</a></li>
 <li><a href="{GH}/plenty-price-tracker#privacy">Price Tracker privacy</a></li>
 <li><a href="{GH}/plenty-apps/blob/main/SECURITY.md">How the Plenty apps keep your data private (security and privacy)</a></li>
@@ -680,17 +683,6 @@ def not_found():
 </div></div></section>
 '''
     page('/404', 'Page not found: Plenty Software', 'That page isn’t here.', '', body)
-
-
-def apps_moved():
-    """The old /apps/ page now lives on apps.plentysoftware.org."""
-    os.makedirs(os.path.join(ROOT, 'apps'), exist_ok=True)
-    with open(os.path.join(ROOT, 'apps', 'index.html'), 'w') as f:
-        f.write(f'''<!doctype html>
-<html lang="en-AU"><head><meta charset="utf-8"><title>Plenty Apps</title>
-<meta http-equiv="refresh" content="0; url={APPS_SITE}"><link rel="canonical" href="{APPS_SITE}"></head>
-<body><p>Plenty Apps has moved to <a href="{APPS_SITE}">apps.plentysoftware.org</a>.</p></body></html>
-''')
 
 
 # ---------------------------------------------------------------- Protect
@@ -1636,5 +1628,5 @@ def protect_pages():
 
 
 if __name__ == '__main__':
-    home(); download(); about(); standard(); joey(); restock(); tracker(); privacy(); protect_pages(); not_found(); apps_moved()
+    home(); download(); about(); standard(); joey(); restock(); tracker(); privacy(); protect_pages(); not_found()
     print('done')

@@ -3,9 +3,13 @@ name: Deploy
 # Uses a Cloudflare API token, not a Git connection, so moving or renaming the repo never breaks it.
 # Needs secrets CLOUDFLARE_API_TOKEN (template "Edit Cloudflare Workers") and CLOUDFLARE_ACCOUNT_ID.
 # To go back to an older version of the site, re-run that commit's Deploy run.
+# The Plenty Apps pages (/apps/) are built here from the plenty-fdroid repo, with each app's newest version from the
+# F-Droid repo, so it also runs every hour (after the F-Droid repo's own hourly build) to pick up new releases.
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '45 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,6 +25,22 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: plentysoftware/plenty-fdroid
+          path: plenty-fdroid
+          sparse-checkout: |
+            tools
+            site
+            brand
+          persist-credentials: false
+      - name: Build the Plenty Apps pages
+        run: |
+          pip install --break-system-packages --quiet qrcode
+          curl -fsSL --retry 3 https://apps.plentysoftware.org/repo/index-v1.json -o /tmp/index-v1.json
+          connect=$(git ls-remote --tags --sort=-v:refname https://github.com/plentysoftware/plenty-connect 'v*' | grep -v '\^{}' | head -1 | sed 's#.*refs/tags/##')
+          python3 tools/make_apps.py plenty-fdroid /tmp/index-v1.json "$connect"
+          rm -rf plenty-fdroid
       - name: Check every page's links point at files that exist
         run: |
           missing=0

@@ -15,15 +15,17 @@ serves the files in `public/` as static assets, and every push to `main` goes li
 | Price Tracker | `public/price-tracker/index.html` |
 | Privacy Tools (privacy and security help: overview, help, guides, recommended apps) | `public/protect/` |
 | Privacy | `public/privacy/index.html` |
+| Plenty Apps (the app list, every app's page, Plenty Connect, Help, Credits, their privacy policy) | `public/apps/`, built by `tools/make_apps.py` |
 | Not found | `public/404.html` |
 
 - `public/_headers`: security headers (a strict Content-Security-Policy, HSTS, no referrer, no framing).
 - `public/.well-known/security.txt`: where to report security problems. Renew `Expires` each year.
 - `wrangler.jsonc`: the Cloudflare Workers settings (static files only, no server code).
 
-Each app's full page, with its current version, stays on the
-[Plenty Apps F-Droid site](https://apps.plentysoftware.org/) and [Restock's GitHub page](https://github.com/plentysoftware/Restock),
-so they're never out of date here.
+The Plenty Apps pages (`/apps/`) aren't kept in this repo: the Deploy workflow builds them every hour from the
+[plenty-fdroid](https://github.com/plentysoftware/plenty-fdroid) repo's app list and pictures, with each app's newest
+version from the F-Droid repo (which stays at apps.plentysoftware.org/repo). To see them locally, clone plenty-fdroid
+next to this repo and run `python3 tools/make_apps.py ../plenty-fdroid` (needs `pip install qrcode`).
 
 Contact: support@plentysoftware.org
 
