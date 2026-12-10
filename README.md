@@ -18,6 +18,10 @@ serves the files in `public/` as static assets, and every push to `main` goes li
 | Plenty Apps (the app list, every app's page, Plenty Connect, Help, Credits, their privacy policy) | `public/apps/`, built by `tools/make_apps.py` |
 | Not found | `public/404.html` |
 
+- `public/img/share/`: the link preview pictures (the card that shows when a link is shared in Messages, Signal,
+  Facebook and so on), one per part of the site, plus `public/apple-touch-icon.png`, `public/favicon.ico` and
+  `public/brand/icon-*.png`. Made by `python3 tools/make_share.py` (needs Playwright); run it again after changing a
+  logo or the card wording, then `python3 tools/make_pages.py`.
 - `public/_headers`: security headers (a strict Content-Security-Policy, HSTS, no referrer, no framing).
 - `public/.well-known/security.txt`: where to report security problems. Renew `Expires` each year.
 - `wrangler.jsonc`: the Cloudflare Workers settings (static files only, no server code).

@@ -40,8 +40,25 @@ MENU_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
              'aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>')
 
 
+# The link preview picture for each part of the site (made by tools/make_share.py): the first match wins.
+SHARE = [('/apps/connect/', 'plenty-connect', 'Plenty Connect'), ('/apps/', 'plenty-apps', 'Plenty Apps'),
+         ('/restock/', 'restock', 'Restock'), ('/price-tracker/', 'price-tracker', 'Price Tracker'),
+         ('/little-joey/', 'little-joey', 'Little Joey'), ('/protect/', 'privacy-tools', 'Privacy Tools'),
+         ('/', 'plenty-software', 'Plenty Software')]
+
+
+def share_image(path):
+    """The full address of the page's link preview picture, with ?v= so apps fetch a changed picture again."""
+    import hashlib
+    name, label = next((n, l) for start, n, l in SHARE if path.startswith(start))
+    f = os.path.join(ROOT, 'img', 'share', name + '.jpg')
+    v = hashlib.sha256(open(f, 'rb').read()).hexdigest()[:8]
+    return f'https://plentysoftware.org/img/share/{name}.jpg?v={v}', f'{label} by Plenty Software'
+
+
 def head(title, desc, path, body_class=''):
     url = 'https://plentysoftware.org' + path
+    img, img_alt = share_image(path)
     return f'''<!doctype html>
 <html lang="en-AU">
 <head>
@@ -51,11 +68,22 @@ def head(title, desc, path, body_class=''):
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="/brand/plenty-apps-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/brand/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#08142A">
+<meta property="og:site_name" content="Plenty Software">
+<meta property="og:locale" content="en_AU">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="website">
+<meta property="og:image" content="{img}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(img_alt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{img}">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{CSS}">
 <script src="{JS}"></script>
