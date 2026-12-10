@@ -8,7 +8,7 @@ import html
 import os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
-CSS = '/site.css?v=20261210p'
+CSS = '/site.css?v=20261210q'
 JS = '/a11y.js?v=20261209t'
 e = html.escape
 
@@ -159,7 +159,7 @@ def home():
 <span class="shield" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
 <div class="txt">
 <p class="eyebrow">Protect · For all Australians</p>
-<h2 id="band-protect">Protect yourself in the new digital age</h2>
+<h2 id="band-protect">Stay safe online</h2>
 <p class="body">{PROTECT_LINE}</p>
 </div>
 <div class="cta"><a class="btn small" href="/protect/">Learn more</a><a class="btn ghost small" href="/protect/#help">I need help now</a></div>
@@ -688,31 +688,36 @@ def apps_moved():
 
 # ---------------------------------------------------------------- Protect
 # Plain-English privacy and security help for Australians. Keep the words simple: most readers have never
-# thought about this before. Re-check every phone number, link and fact before changing them (see CHECKED).
+# thought about this before. Only link to official or Australian sources, and re-check every phone number,
+# link and fact before changing them (see CHECKED).
 CHECKED = 'December 2026'
 SHIELD = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
           'stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/>'
           '<path d="M9 12l2 2 4-4"/></svg>')
 HOTLINE = '<a class="big-num" href="tel:1300292371">1300 CYBER1</a>'
 IDCARE = '<a class="big-num" href="tel:1800595160">1800 595 160</a>'
+IDCARE_HOURS = 'Weekdays 7am to 7pm AEST (8am to 8pm in Sydney, Melbourne and Canberra during daylight saving)'
+TAGLINE = 'Most of us were never taught how. Here’s how, in plain English.'
 L = {
     'reportcyber': 'https://www.cyber.gov.au/report',
     'scamwatch': 'https://www.scamwatch.gov.au/',
     'esafety': 'https://www.esafety.gov.au/',
+    'esafety_report': 'https://www.esafety.gov.au/report',
+    'esafety_guide': 'https://www.esafety.gov.au/key-topics/esafety-guide',
     'acma': 'https://www.acma.gov.au/',
     'dnc': 'https://www.donotcall.gov.au/',
     'oaic': 'https://www.oaic.gov.au/',
     'oaic_complain': 'https://www.oaic.gov.au/privacy/privacy-complaints',
+    'accc_loyalty': 'https://www.accc.gov.au/consumers/advertising-and-promotions/customer-loyalty-schemes',
     'hibp': 'https://haveibeenpwned.com/',
     'jdm': 'https://justdeleteme.xyz/',
     'takeout': 'https://takeout.google.com/',
     'equifax': 'https://www.equifax.com.au/',
     'experian_ban': 'https://www.experian.com.au/consumer/request-a-ban',
-    'experian_report': 'https://www.experian.com.au/consumer/order-credit-report',
     'abn': 'https://abr.business.gov.au/',
     'moneysmart': 'https://moneysmart.gov.au/',
     'acsc': 'https://www.cyber.gov.au/',
-    'idcare': 'https://www.idcare.org/contact-us',
+    'idcare': 'https://www.idcare.org/',
     'lifeline': 'https://www.lifeline.org.au/',
     'ssd': 'https://ssd.eff.org/',
     'pg': 'https://www.privacyguides.org/',
@@ -726,21 +731,76 @@ L = {
     'risky': 'https://risky.biz/',
     'efa': 'https://efa.org.au/',
     'drw': 'https://digitalrightswatch.org.au/',
-    'bitwarden': 'https://bitwarden.com/',
-    'bw_auth': 'https://bitwarden.com/products/authenticator/',
-    'ente': 'https://ente.io/auth',
-    'keepassxc': 'https://keepassxc.org/',
-    'simplelogin': 'https://simplelogin.io/',
-    'addy': 'https://addy.io/',
     '2fa': 'https://2fa.directory/',
     'telstra': 'https://www.telstra.com.au/cyber-security-and-safety/scams/fraud-prevention',
     'optus': 'https://www.optus.com.au/',
     'vodafone': 'https://www.vodafone.com.au/',
+    'bankwest_vc': 'https://www.bankwest.com.au/virtual-cards',
+    'applepay': 'https://www.apple.com/au/apple-pay/',
+    'gwallet': 'https://wallet.google/',
+    'paypal_privacy': 'https://www.paypal.com/au/legalhub/paypal/privacy-full',
+    # Social media: each platform's own privacy help, and eSafety's guide to it
+    'fb_help': 'https://www.facebook.com/help/325807937506242/',
+    'es_fb': 'https://www.esafety.gov.au/key-issues/esafety-guide/facebook',
+    'es_messenger': 'https://www.esafety.gov.au/key-topics/esafety-guide/facebook-messenger',
+    'ig_help': 'https://help.instagram.com/196883487377501',
+    'es_ig': 'https://www.esafety.gov.au/key-topics/esafety-guide/instagram',
+    'snap_help': 'https://support.snapchat.com/en-GB/a/privacy-settings2',
+    'es_snap': 'https://www.esafety.gov.au/key-topics/esafety-guide/snapchat',
+    'tt_help': 'https://www.tiktok.com/safety/en/tools-and-guides/privacy-and-security-on-tiktok',
+    'es_tt': 'https://www.esafety.gov.au/key-topics/esafety-guide/tiktok',
+    'yt_help': 'https://support.google.com/youtube/topic/2803240',
+    'x_help': 'https://help.twitter.com/en/safety-and-security/how-to-make-twitter-private-and-public',
+    'wa_help': 'https://www.whatsapp.com/security',
+    'es_wa': 'https://www.esafety.gov.au/key-topics/esafety-guide/whatsapp',
+    'li_help': 'https://www.linkedin.com/help/linkedin/answer/66',
+    'es_li': 'https://www.esafety.gov.au/key-topics/esafety-guide/linkedin',
 }
+
+# Recommended apps: shown the same way everywhere (logo, name, line, web address, Our pick).
+APPS = {
+    'bitwarden': ('Bitwarden', 'bitwarden.svg', 'https://bitwarden.com/', 'bitwarden.com',
+                  'Free password manager for your phone, computer and browser. Open source, and you can even run it on your own server.'),
+    'protonpass': ('Proton Pass', 'proton-pass.svg', 'https://proton.me/pass', 'proton.me/pass',
+                   'Password manager from Proton, the Swiss privacy company. Free plan, open source, and it can make email aliases too.'),
+    'keepassxc': ('KeePassXC', 'keepassxc.svg', 'https://keepassxc.org/', 'keepassxc.org',
+                  'Keeps your passwords in one locked file on your computer, with nothing online. Doesn’t sync between devices by itself, so it’s not for most people.'),
+    'ente': ('Ente Auth', 'ente-auth.png', 'https://ente.io/auth', 'ente.io/auth',
+             'Free, open-source authenticator app. Backs up your codes, locked so only you can read them, on every device.'),
+    'protonauth': ('Proton Authenticator', 'proton-authenticator.png', 'https://proton.me/authenticator', 'proton.me/authenticator',
+                   'Free, open-source authenticator from Proton. Works without a Proton account, with backups if you sign in.'),
+    'bwauth': ('Bitwarden Authenticator', 'bitwarden.svg', 'https://bitwarden.com/products/authenticator/', 'bitwarden.com',
+               'Free, open-source authenticator from the Bitwarden team. No account needed.'),
+    'simplelogin': ('SimpleLogin', 'simplelogin.svg', 'https://simplelogin.io/', 'simplelogin.io',
+                    'Make a different email address for every shop, all landing in your normal inbox. Free plan.'),
+    'addy': ('addy.io', 'addy.svg', 'https://addy.io/', 'addy.io',
+             'Another trusted alias service with a free plan. Pick whichever you find easier.'),
+    'signal': ('Signal', 'signal.svg', 'https://signal.org/', 'signal.org',
+               'Free private messages and calls. Nobody, not even Signal, can read them. The easiest one to get your family on.'),
+}
+PICKS = {'bitwarden', 'ente', 'signal'}
+
+
+def app_row(key, pick=None):
+    name, logo, url, domain, text = APPS[key]
+    is_pick = key in PICKS if pick is None else pick
+    badge = '<span class="pick">Our pick</span>' if is_pick else ''
+    return (f'<a class="approw" href="{url}"><img src="/img/apps/{logo}" alt="" width="48" height="48">'
+            f'<span class="txt"><b>{e(name)}{badge}</b><span>{e(text)}</span></span>'
+            f'<span class="site">{e(domain)} ↗</span></a>')
+
+
+def app_rows(*keys):
+    return '<div class="approws">' + ''.join(app_row(k) for k in keys) + '</div>'
 
 
 def a(key, text):
     return f'<a href="{L[key]}">{text}</a>'
+
+
+def more(*links):
+    """A 'Find out more' line: pairs of (key, text)."""
+    return '<p class="more"><b>Find out more:</b> ' + ' · '.join(a(k, t) for k, t in links) + '</p>'
 
 
 DOS = [
@@ -750,6 +810,7 @@ DOS = [
     ('online-payments', 'Use a separate card for online shopping', 'If it’s stolen, your pay and bills are safe.'),
     ('email-aliases', 'Sign up with email aliases', 'Give each shop its own address, not your real one.'),
     ('less-online', 'Shrink your online footprint', 'Delete old accounts and skip rewards programs.'),
+    ('social-media', 'Lock down your social media', 'Stop strangers piecing your life together.'),
 ]
 GUIDES = [
     ('scammed', 'I’ve been scammed: what now', 'What to do in the first hour, and who to tell.'),
@@ -757,21 +818,25 @@ GUIDES = [
     ('sim-swap', 'Lock your phone number', 'Stop someone moving your number to their phone.'),
     ('your-rights', 'Your privacy rights in Australia', 'What companies must do, and how to complain.'),
 ]
+OTHER = [('apps', 'Recommended apps', '')]
 NEXT = '<span class="go">Read more →</span>'
+CHECKED_NOTE = (f'<p class="fine checked">Checked {CHECKED}. Services change, so if something’s out of date, tell us at '
+                '<a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a>. This is general information, '
+                'not legal or financial advice.</p>')
 
 
 def gpage(slug, title, lede, body, desc, related=()):
-    links = ''.join(f'<li><a href="/protect/{s}/">{e(t)} →</a></li>' for s, t, _ in DOS + GUIDES if s in related)
+    links = ''.join(f'<li><a href="/protect/{s}/">{e(t)} →</a></li>' for s, t, _ in DOS + GUIDES + OTHER if s in related)
     side = f'<div class="card"><h3>Read next</h3><ul class="next">{links}</ul></div>' if links else ''
     html_ = f'''
 <section class="ghero"><div class="wrap">
-<p class="crumbs"><a href="/protect/">Protect</a> › {e(title)}</p>
+<p class="crumbs"><a href="/protect/">Stay safe online</a> › {e(title)}</p>
 <h1>{e(title)}</h1>
 <p class="lede">{lede}</p>
 </div></section>
 <div class="wrap gwrap">
 <article class="gmain prose">{body}
-<p class="fine">Checked {CHECKED}. General information only, not legal or financial advice. Something out of date? Email <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a>.</p>
+{CHECKED_NOTE}
 </article>
 <aside class="gside">
 <div class="card urgent"><h3>Something wrong right now?</h3><p>Scammed or hacked: Australian Cyber Security Hotline, 24/7</p>{HOTLINE}<p>ID stolen: IDCARE, free, weekdays</p>{IDCARE}<p><a href="/protect/#help">More help →</a></p></div>
@@ -779,11 +844,15 @@ def gpage(slug, title, lede, body, desc, related=()):
 </aside>
 </div>
 '''
-    page(f'/protect/{slug}/', f'{title}: Protect', desc, 'protect', html_)
+    page(f'/protect/{slug}/', f'{title}: Stay safe online', desc, 'protect', html_)
 
 
 def steps(items):
     return '<ol class="gsteps">' + ''.join(f'<li><h3>{t}</h3><p>{b}</p></li>' for t, b in items) + '</ol>'
+
+
+def webbtn(key, text):
+    return f'<a class="webbtn" href="{L[key]}">{text} ↗</a>'
 
 
 def protect_home():
@@ -792,16 +861,6 @@ def protect_home():
     guides = ''.join(f'<a class="card linkcard" href="/protect/{s}/"><h3>{e(t)}</h3><p>{e(d)}</p>{NEXT}</a>'
                      for s, t, d in GUIDES)
 
-    def rec(kind, name, key, text, tag=''):
-        t = f'<span class="pick">{tag}</span>' if tag else ''
-        return f'<a class="card rec" href="{L[key]}"><p class="kind">{kind}{t}</p><h3>{name}</h3><p>{text}</p></a>'
-    recs = ''.join([
-        rec('Passwords', 'Bitwarden', 'bitwarden', 'Free password manager for your phone, computer and browser. Open source, and you can even run it on your own server.', 'Our pick'),
-        rec('Two-step codes', 'Ente Auth', 'ente', 'Free, open-source authenticator app. Backs up your codes, locked so only you can read them, and works on every device.', 'Our pick'),
-        rec('Two-step codes', 'Bitwarden Authenticator', 'bw_auth', 'Free, open-source authenticator from the Bitwarden team. No account needed.'),
-        f'<a class="card rec" href="/protect/email-aliases/"><p class="kind">Email aliases</p><h3>SimpleLogin or addy.io</h3><p>A different email address for every shop, all landing in your normal inbox. Both have free plans.</p></a>',
-    ])
-
     def item(key, name, where, text):
         return f'<li><a href="{L[key]}">{name}</a> <span class="where">{where}</span><p>{text}</p></li>'
     body = f'''
@@ -809,7 +868,8 @@ def protect_home():
 <div class="hero-text">
 <span class="shield big" aria-hidden="true">{SHIELD}</span>
 <p class="eyebrow">Protect · For all Australians</p>
-<h1>Protect yourself in the new digital age</h1>
+<h1>Stay safe online</h1>
+<p class="tagline-p">{TAGLINE}</p>
 <p class="lede">{PROTECT_LINE}</p>
 </div>
 <nav class="card toc" aria-label="On this page"><h2>On this page</h2><ul>
@@ -824,11 +884,11 @@ def protect_home():
 <p class="sub">Do these first. You can read the guides once you’re safe.</p>
 <div class="help-grid">
 <div class="hcard"><h3>Money gone, or you gave out bank or card details</h3><p>Call your bank straight away. Only use the number on the back of your card, in your bank’s own app, or on its official website.</p><p><b>Never</b> use a number or link from a phone call, text or email, even if it looks real.</p></div>
-<div class="hcard"><h3>Scammed, hacked, or something just feels wrong</h3><p>Call the Australian Cyber Security Hotline. They’ll tell you what to do next.</p>{HOTLINE}<p class="small">1300 292 371 · free · 24 hours, 7 days</p></div>
-<div class="hcard"><h3>Someone has your licence, passport, Medicare or other ID details</h3><p>Call IDCARE. They’ll make a plan with you, for free.</p>{IDCARE}<p class="small">Weekdays, 7am to 7pm AEST (Queensland time)</p></div>
-<div class="hcard"><h3>Ban your credit file</h3><p>If your ID details got out, a ban stops anyone getting a loan or credit card in your name. It’s free and lasts 21 days, and you can make it longer.</p><p>Ask both: {a('experian_ban', 'Experian')} and {a('equifax', 'Equifax')}.</p></div>
-<div class="hcard"><h3>Someone is sharing, or threatening to share, images of you</h3><p>Report it to the {a('esafety', 'eSafety Commissioner')}. They can help get it taken down.</p></div>
-<div class="hcard"><h3>In danger right now?</h3><p>Call <b>000</b>.</p><p>Struggling after a scam? Lifeline is there any time on <a href="tel:131114">13 11 14</a>.</p></div>
+<div class="hcard"><h3>Scammed, hacked, or something just feels wrong</h3><p>Call the Australian Cyber Security Hotline. They’ll tell you what to do next.</p>{HOTLINE}<p class="small">1300 292 371 · free · 24 hours, 7 days</p>{webbtn('acsc', 'cyber.gov.au')}</div>
+<div class="hcard"><h3>Someone has your licence, passport, Medicare or other ID details</h3><p>Call IDCARE. They’ll make a plan with you, for free.</p>{IDCARE}<p class="small">{IDCARE_HOURS}</p>{webbtn('idcare', 'idcare.org')}</div>
+<div class="hcard"><h3>Ban your credit file</h3><p>If your ID details got out, a ban stops anyone getting a loan or credit card in your name. It’s free and lasts 21 days, and you can make it longer. Ask both.</p><div class="btnrow">{webbtn('experian_ban', 'Experian')}{webbtn('equifax', 'Equifax')}</div></div>
+<div class="hcard"><h3>Someone is sharing, or threatening to share, images of you</h3><p>Report it to the eSafety Commissioner. They can help get it taken down.</p>{webbtn('esafety_report', 'esafety.gov.au/report')}</div>
+<div class="hcard"><h3>In danger right now?</h3><p>Call <b>000</b>.</p><p>Struggling after a scam? Lifeline is there any time on <a href="tel:131114">13 11 14</a>.</p>{webbtn('lifeline', 'lifeline.org.au')}</div>
 </div>
 </section>
 
@@ -844,7 +904,8 @@ def protect_home():
 
 <section class="section" id="apps"><h2>Apps we recommend</h2>
 <p class="intro">Free apps we use ourselves. Nobody pays us to list them, and we don’t earn anything if you sign up.</p>
-<div class="cards recs">{recs}</div>
+{app_rows('bitwarden', 'ente', 'simplelogin', 'signal')}
+<div class="cta"><a class="btn" href="/protect/apps/">See all recommended apps</a></div>
 </section>
 
 <section class="section" id="contacts"><h2>Who to contact</h2>
@@ -853,13 +914,13 @@ def protect_home():
 <div class="card"><h3>Report it</h3><ul class="links">
 {item('reportcyber', 'ReportCyber', 'cyber.gov.au', 'Report online crime to police: hacking, online fraud, threats.')}
 {item('scamwatch', 'Scamwatch', 'scamwatch.gov.au', 'Report a scam so others get warned, and see the latest scams.')}
-{item('esafety', 'eSafety Commissioner', 'esafety.gov.au', 'Image-based abuse, cyberbullying and other online harm.')}
+{item('esafety_report', 'eSafety Commissioner', 'esafety.gov.au', 'Image-based abuse, cyberbullying and other online harm.')}
 {item('acma', 'ACMA', 'acma.gov.au', 'Complain about spam texts, emails and calls.')}
 {item('dnc', 'Do Not Call Register', 'donotcall.gov.au', 'Stop most telemarketing calls to your number. Free.')}
 </ul></div>
 <div class="card"><h3>Your details and your rights</h3><ul class="links">
 {item('oaic', 'OAIC', 'oaic.gov.au', 'The privacy watchdog: complaints, your rights, and data breach notices.')}
-{item('hibp', 'Have I Been Pwned', 'haveibeenpwned.com', 'Check if your email was in a data breach, and get told about the next one.')}
+{item('hibp', 'Have I Been Pwned', 'haveibeenpwned.com', 'Check if your email was in a data breach, and get told about the next one. Run by an Australian.')}
 {item('jdm', 'JustDeleteMe', 'justdeleteme.xyz', 'How to delete your account on most websites.')}
 {item('takeout', 'Google Takeout', 'takeout.google.com', 'See everything Google keeps on you. Facebook and Instagram have the same, under Accounts Centre in Settings.')}
 </ul></div>
@@ -880,6 +941,7 @@ def protect_home():
 <div class="cards two">
 <div class="card"><h3>Guides and courses</h3><ul class="plain">
 <li>{a('acsc', 'cyber.gov.au')}, guides from the Australian Signals Directorate</li>
+<li>{a('esafety_guide', 'The eSafety Guide')}, privacy settings for every common app</li>
 <li>{a('ssd', 'Surveillance Self-Defense')}, from the Electronic Frontier Foundation</li>
 <li>{a('pg', 'Privacy Guides')}</li>
 <li>{a('techlore', 'Techlore')}, videos and the free Go Incognito course</li>
@@ -890,17 +952,43 @@ def protect_home():
 <li>{a('risky', 'Risky Business')}, an Australian security podcast</li>
 <li>{a('efa', 'Electronic Frontiers Australia')} and {a('drw', 'Digital Rights Watch')}</li></ul></div>
 </div>
-<p class="fine">Checked {CHECKED}. Services change, so if something’s out of date, tell us at <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a>. This is general information, not legal or financial advice.</p>
+{CHECKED_NOTE}
 </section>
 </div>
 '''
-    page('/protect/', 'Protect yourself in the new digital age: Plenty Software',
+    page('/protect/', 'Stay safe online: Plenty Software',
          'Plain-English privacy and security help for all Australians: where to start, who to call, where to report, '
          'and what to do after a data breach, scam or hack.', 'protect', body)
 
 
+EGGS = '''<h2>Don’t keep all your eggs in one basket</h2>
+<p>Keep your two-step codes in a <b>different app, from a different company</b>, to your password manager. For example: Bitwarden for passwords, and Ente Auth or Proton Authenticator for codes.</p>
+<p>Some password managers can hold your codes too, and that’s still far better than no codes at all. But if one company ever has a problem, it can’t expose both your passwords and your codes at once.</p>
+<p>Your <b>email account</b> matters most, because it can reset every other password. Give it its own long password and the strongest two-step sign-in it offers.</p>'''
+
+
 def protect_pages():
     protect_home()
+
+    gpage('apps', 'Recommended apps',
+          'Free apps we use and trust. Nobody pays us to list them, and we don’t earn anything if you sign up.',
+          f'''
+<h2>Passwords</h2>
+<p>One app remembers every password, so every account gets its own. <a href="/protect/passwords/">How to use a password manager</a>.</p>
+{app_rows('bitwarden', 'protonpass', 'keepassxc')}
+<h2>Two-step codes</h2>
+<p>An app that makes the 6-digit codes for two-step sign-in. <a href="/protect/two-factor/">How two-step sign-in works</a>.</p>
+{app_rows('ente', 'protonauth', 'bwauth')}
+{EGGS}
+<h2>Email aliases</h2>
+<p>A different email address for every shop, all landing in your normal inbox. <a href="/protect/email-aliases/">How email aliases work</a>.</p>
+{app_rows('simplelogin', 'addy')}
+<p>Using Proton Pass? It can make aliases too, so you may not need a separate one.</p>
+<h2>Messages and calls</h2>
+<p>For chatting with family and friends without a social media company reading along. <a href="/protect/social-media/">More about social media</a>.</p>
+{app_rows('signal')}
+''', 'The free privacy and security apps we recommend: password managers, authenticator apps, email aliases and messaging.',
+          ('passwords', 'two-factor', 'email-aliases'))
 
     gpage('passwords', 'Use a password manager',
           'A password manager is an app that remembers all your passwords for you. Every account gets its own long, '
@@ -918,12 +1006,12 @@ def protect_pages():
     ('Do the rest bit by bit', 'Each time you sign in somewhere, swap the old password for a new one from the app.'),
 ])}
 <h2>What we recommend</h2>
-<div class="pickbox"><p class="kind">Our pick for everyone</p><h3>{a('bitwarden', 'Bitwarden')}</h3><p>Free for everyday use. Works on Android, iPhone, Windows, Mac, Linux and in every main web browser, and keeps your passwords in step across all of them. It’s open source, so experts can check how it works. If you’re technical, you can even run it on your own server at home.</p></div>
-<div class="pickbox quiet"><p class="kind">For the more technical</p><h3>{a('keepassxc', 'KeePassXC')}</h3><p>Keeps your passwords in one locked file on your computer, with nothing online. <b>Not recommended for most people:</b> it doesn’t sync between your devices by itself, so you’d have to copy the file around yourself.</p></div>
+{app_rows('bitwarden', 'protonpass', 'keepassxc')}
 <h2>Good to know</h2>
 <ul><li>Your browser’s built-in password saving is better than nothing, but a password manager works across every browser and device.</li>
-<li>Turn on <a href="/protect/two-factor/">two-step sign-in</a> for the password manager itself.</li></ul>
-''', 'How a password manager keeps you safe, and the free one we recommend.', ('two-factor', 'email-aliases'))
+<li>Turn on <a href="/protect/two-factor/">two-step sign-in</a> for the password manager itself, using a code app from a different company.</li></ul>
+{more(('acsc', 'cyber.gov.au: passphrases and password managers'))}
+''', 'How a password manager keeps you safe, and the free ones we recommend.', ('two-factor', 'apps'))
 
     gpage('two-factor', 'Turn on two-step sign-in',
           'Two-step sign-in (also called two-factor or 2FA) means your password alone isn’t enough to get into your '
@@ -949,15 +1037,16 @@ def protect_pages():
 ])}
 <p>Not sure if a site has it? {a('2fa', '2fa.directory')} lists which sites offer two-step sign-in.</p>
 <h2>What we recommend</h2>
-<div class="pickbox"><p class="kind">Our pick for everyone</p><h3>{a('ente', 'Ente Auth')}</h3><p>Free and open source, on Android, iPhone, Windows, Mac and Linux. It can back up your codes, locked so only you can read them, so losing your phone doesn’t lock you out of everything.</p></div>
-<div class="pickbox quiet"><p class="kind">Also good</p><h3>{a('bw_auth', 'Bitwarden Authenticator')}</h3><p>Free and open source, from the makers of Bitwarden. Works on its own, with no account needed.</p></div>
-''', 'What two-step sign-in is, why text codes are the weakest, and the free authenticator app we recommend.',
-          ('passwords', 'sim-swap'))
+{app_rows('ente', 'protonauth', 'bwauth')}
+{EGGS}
+{more(('acsc', 'cyber.gov.au: turn on multi-factor authentication'))}
+''', 'What two-step sign-in is, why text codes are the weakest, and the free authenticator apps we recommend.',
+          ('passwords', 'sim-swap', 'apps'))
 
     gpage('updates', 'Keep your phone, computer and apps updated',
           'Updates fix security holes that criminals already know about. Turn on automatic updates once and you’ll '
           'rarely have to think about it.',
-          '''
+          f'''
 <h2>Android phones</h2>
 <ul><li><b>The phone:</b> Settings, then System, then Software update (on Samsung: Settings, then Software update). Names change a little between brands.</li>
 <li><b>Apps:</b> open the Play Store, tap your picture in the top corner, then Manage apps and device, then Update all.</li>
@@ -976,11 +1065,12 @@ def protect_pages():
 <ul><li>Your web browser updates itself when you close it and open it again. Don’t leave it open for weeks.</li>
 <li>If your phone no longer gets updates, it’s time to think about a new one, especially if you bank on it.</li>
 <li>Only update from the app store or the phone’s own settings. A pop-up on a website saying you need an update is a scam.</li></ul>
+{more(('acsc', 'cyber.gov.au: update your devices'))}
 ''', 'How to keep Android, iPhone, Windows, Mac and Linux up to date, step by step.', ('passwords', 'two-factor'))
 
     gpage('online-payments', 'Use a separate card for online shopping',
-          'Don’t shop online with the card your pay goes into. Use a separate card with little or no money on it, '
-          'or pay through a service that keeps your card number hidden from the shop.',
+          'Don’t shop online with the card your pay goes into. Use a card with little or no money on it, or one '
+          'that hides your real card number from the shop.',
           f'''
 <h2>Why it matters</h2>
 <p>Shops get hacked, and card details get stolen. If that happens to the card your pay, bills and savings run through, it can be a mess to sort out. If it happens to a card with nothing on it, there’s nothing to take.</p>
@@ -991,13 +1081,20 @@ def protect_pages():
     ('Top it up when you buy', 'Move just enough across from your main account in your banking app, then pay.'),
     ('If it’s ever stolen', 'Lock or cancel it in your banking app. Your main account was never exposed.'),
 ])}
-<h2>Option 2: pay through PayPal</h2>
-<p>When you pay with PayPal, the shop gets paid by PayPal and never sees your card number. Turn on <a href="/protect/two-factor/">two-step sign-in</a> for your PayPal account.</p>
+<h2>Option 2: your bank’s virtual or single-use cards</h2>
+<p>Some Australian banks can make a separate card number in their app just for online shopping. Some are single-use: they stop working after one purchase, so a stolen number is useless. Bankwest is one example ({a('bankwest_vc', 'Bankwest virtual cards')}). Ask your own bank, or look in its app, for “virtual card”.</p>
+<h2>Option 3: Apple Pay or Google Pay at the checkout</h2>
+<p>Where a shop offers them, Apple Pay and Google Pay pay with a stand-in number instead of your real card number. Set them up in your phone’s wallet app.</p>
+<h2>Option 4: PayPal, if you’d rather a known name</h2>
+<p>With PayPal, the shop never sees your card number. But PayPal itself collects a lot about you. Its own {a('paypal_privacy', 'privacy statement')} says it may work out things like your income, shopping habits and creditworthiness, can get information about you from data brokers, and shares information with advertising and marketing partners. It works, but it isn’t private.</p>
+<h2>Avoid buy now, pay later</h2>
+<p>Buy now, pay later services are another company holding your details and your spending habits, and late fees add up. Use a card instead.</p>
 <h2>Good to know</h2>
 <ul><li>Never type card details into a page you opened from a link in an email or text. Go to the shop’s website yourself.</li>
 <li>Don’t let websites save your card unless you really need them to.</li>
 <li>Check your bank statements every month. Call your bank on the number on your card about anything you don’t recognise.</li></ul>
-''', 'Why you should shop online with a separate, empty card or PayPal, and how to set it up.',
+{more(('moneysmart', 'Moneysmart'), ('scamwatch', 'Scamwatch: online shopping scams'))}
+''', 'Why you should shop online with a separate card, virtual card or wallet, and why PayPal isn’t private.',
           ('email-aliases', 'scammed'))
 
     gpage('email-aliases', 'Sign up with email aliases',
@@ -1011,42 +1108,131 @@ def protect_pages():
 <h2>How it works</h2>
 {steps([
     ('Sign up to an alias service', 'Use your real email, just this once.'),
-    ('Make a new alias for each site', 'Something like <i>shop-name.something@the-alias-service</i>. Most services have a browser add-on that makes one when you sign up somewhere.'),
+    ('Make a new alias for each site', 'Most services have a browser add-on that makes one for you when you sign up somewhere.'),
     ('Emails arrive as normal', 'They land in your usual inbox. Most services let you reply from the alias too.'),
     ('Turn off an alias any time', 'One switch, and that site can’t reach you again.'),
 ])}
 <p>Keep your real address for people you know, your bank and the government.</p>
 <h2>What we recommend</h2>
-<div class="pickbox"><p class="kind">Our picks</p><h3>{a('simplelogin', 'SimpleLogin')} or {a('addy', 'addy.io')}</h3><p>Both are trusted, both have free plans, and both work on your phone and computer. Pick whichever you find easier.</p></div>
+{app_rows('simplelogin', 'addy')}
+<p>Using Proton Pass? It can make aliases too, so you may not need a separate one.</p>
+{more(('hibp', 'Have I Been Pwned: see which of your emails have leaked'))}
 ''', 'What email aliases are, why they protect you, and the free services we recommend.',
-          ('less-online', 'passwords'))
+          ('less-online', 'passwords', 'apps'))
 
     gpage('less-online', 'Shrink your online footprint',
-          'Every account you make is another copy of your name, email, phone number and address, sitting on '
-          'someone else’s computer. The fewer places that hold your details, the less there is to leak.',
+          'Companies want your details because your details make them money. Then they lose them, send you a '
+          'sorry email, and move on. The less you hand over, the less they can lose.',
           f'''
+<h2>Here’s how it usually goes</h2>
+<p>You sign up for a discount, a rewards card or a newsletter. The company keeps your name, email, phone number, address, birthday and everything you buy, for years. Then it gets hacked, and your details end up for sale. You get an apology email. You deal with the scam calls, the fake texts and the risk of someone using your name.</p>
+<p>Millions of Australians have been caught up in data breaches at big, well-known companies. The fines rarely touch the people whose details were taken. <b>The only real protection is not handing your details over in the first place.</b></p>
+<h2>Stop signing up for everything</h2>
+<ul class="nolist">
+<li><b>No rewards programs.</b> The points are usually worth very little. Your shopping habits are what they’re really after.</li>
+<li><b>No newsletters.</b> “10% off your first order” is them buying your email address cheap.</li>
+<li><b>No online competitions.</b> Most exist to collect names, numbers and addresses.</li>
+<li><b>No account with every shop.</b> Check out as a guest.</li>
+<li><b>No optional details.</b> If they don’t need your birthday, phone number or address, leave it out.</li>
+</ul>
+<h2>The truth about rewards programs</h2>
+<p>The ACCC, Australia’s consumer watchdog, looked into Australian loyalty programs. It found they collect far more about members than most people realise, can share it with other businesses, and can cut what your points are worth.</p>
+<p>If you’re in one, ask yourself what you’ve actually got back. Then delete your membership. Don’t just stop using it.</p>
+{more(('accc_loyalty', 'ACCC: customer loyalty schemes'))}
 <h2>Unsubscribing isn’t enough</h2>
-<p>Unsubscribing is great for cleaning up your inbox, but it only stops the emails. The company still keeps your account, your details and your shopping history. If they get hacked, your details go with it.</p>
-<p><b>Delete accounts you don’t use.</b></p>
+<p>Unsubscribing cleans up your inbox, but it only stops the emails. The company still keeps your account, your details and your history. If they get hacked, your details go with it. <b>Delete accounts you don’t use.</b></p>
 {steps([
     ('Find your old accounts', 'Search your email for words like <i>welcome</i>, <i>verify your account</i> or <i>your order</i>. Each one is a company that has your details.'),
     ('Delete each account', f'Look in the account’s settings for <i>Delete account</i> or <i>Close account</i>. {a("jdm", "JustDeleteMe")} shows how for most websites.'),
     ('Ask them to delete your details too', 'Some companies keep your details after you close the account. Email their privacy officer (the address is in their privacy policy) and ask them to delete your account and personal information.'),
 ])}
-<h2>Think twice about rewards programs</h2>
-<p>Supermarket, petrol, airline and fashion rewards programs give you a little back. In return, they record everything you buy, when and where. The points are usually worth very little. Your shopping habits are what they’re really after.</p>
-<p>The ACCC (the consumer watchdog) looked into Australian loyalty programs. It found they collect far more about members than most people realise, can share it with other businesses, and can cut what your points are worth.</p>
-<p>If you’re not getting much out of one, delete your membership. Don’t just stop using it.</p>
+{more(('jdm', 'JustDeleteMe'))}
 <h2>What the law says about deleting your details</h2>
 <p>In Australia, there’s no general right to make a company delete your details just because you asked. The law says companies must destroy your information once they no longer need it, but they decide what they need. Many small businesses (under $3 million a year) don’t have to follow the Privacy Act at all.</p>
 <p><b>Ask anyway.</b> Many companies will do it when asked. More about <a href="/protect/your-rights/">your privacy rights</a>.</p>
-<h2>Every day</h2>
-<ul><li>Check out as a guest instead of making an account.</li>
-<li>Leave out anything optional when you sign up: your birthday, phone number or address if they don’t need it.</li>
-<li>Don’t sign up for newsletters, competitions or “10% off your first order” deals. They’re usually a way to collect your details.</li>
-<li>Use an <a href="/protect/email-aliases/">email alias</a> when you really do need an account.</li></ul>
-''', 'Why you should delete old accounts and skip rewards programs, and how to ask companies to delete your details.',
-          ('email-aliases', 'your-rights'))
+{more(('oaic', 'OAIC: your privacy rights'))}
+<h2>And your social media</h2>
+<p>Social media is the biggest footprint most people have. <a href="/protect/social-media/">Lock down your social media</a>.</p>
+''', 'Why you should stop signing up for rewards programs, newsletters and store accounts, and how to delete what’s already out there.',
+          ('social-media', 'email-aliases', 'your-rights'))
+
+    def plat(name, steps_, help_key, es_key):
+        lis = ''.join(f'<li>{s}</li>' for s in steps_)
+        es = f' · {a(es_key, "eSafety Guide")}' if es_key else ''
+        return (f'<div class="card plat"><h3>{name}</h3><ol>{lis}</ol>'
+                f'<p class="more"><b>Find out more:</b> {a(help_key, name + " privacy help")}{es}</p></div>')
+    plats = ''.join([
+        plat('Facebook and Messenger', [
+            'Open Settings and privacy, then <b>Privacy Checkup</b>, and work through every part.',
+            'Set “Who can see your future posts?” to <b>Friends</b>, and use <b>Limit past posts</b>.',
+            'Turn off letting search engines outside Facebook link to your profile.',
+            'Hide your friends list, birthday, phone number and email from everyone but you.',
+        ], 'fb_help', 'es_fb'),
+        plat('Instagram', [
+            'Settings, then Account privacy: turn on <b>Private account</b>.',
+            'Don’t add a location to posts, and don’t share your location on the Instagram map.',
+            'Turn off activity status, so people can’t see when you’re online.',
+        ], 'ig_help', 'es_ig'),
+        plat('Snapchat', [
+            'On the Snap Map, turn on <b>Ghost Mode</b> so nobody can see where you are.',
+            'Set <b>Contact me</b> and <b>View my story</b> to friends only.',
+            'Only add people you know in real life.',
+        ], 'snap_help', 'es_snap'),
+        plat('TikTok', [
+            'Settings and privacy, then Privacy: turn on <b>Private account</b>.',
+            'Turn off <b>Suggest your account to others</b>.',
+            'Limit who can comment, message and mention you.',
+        ], 'tt_help', 'es_tt'),
+        plat('YouTube', [
+            'Post videos as <b>Private</b> or <b>Unlisted</b> unless you want the world to see them.',
+            'Keep your subscriptions and saved playlists private.',
+            'Check videos for anything that shows your house, street, car rego or school uniforms.',
+        ], 'yt_help', None),
+        plat('X (Twitter)', [
+            'Settings and privacy, then Privacy and safety, then Audience: turn on <b>Protect your posts</b>.',
+            'Turn off precise location and photo tagging.',
+        ], 'x_help', None),
+        plat('WhatsApp', [
+            'Settings, then Privacy: set Last seen, Profile photo and About to <b>My contacts</b>.',
+            'Set who can add you to groups to <b>My contacts</b>.',
+            'Settings, then Account: turn on <b>Two-step verification</b>.',
+        ], 'wa_help', 'es_wa'),
+        plat('LinkedIn', [
+            'Leave your birthday, phone number and home suburb off your profile.',
+            'Be wary of “recruiters” you don’t know who ask for documents or money.',
+            'Only connect with people you’ve actually worked with.',
+        ], 'li_help', 'es_li'),
+    ])
+    gpage('social-media', 'Lock down your social media',
+          'Social media makes it easy for strangers, scammers and stalkers to piece your life together: where you '
+          'live, where you work, who your kids are and when you’re away. The less you share, the safer you are.',
+          f'''
+<h2>The safest option: use less of it</h2>
+<p>Every account and every post adds to what a stranger can find. Think about which accounts you actually need, and delete the rest. You don’t have to be on everything.</p>
+<p>For keeping in touch with family and friends, a private messaging app is safer than any social network. We recommend Signal: it’s free, nobody can read your messages, and it’s easy to get the family on.</p>
+{app_rows('signal')}
+<h2>Rules for every platform</h2>
+<ul class="nolist">
+<li><b>Go private.</b> Only people you approve should see your posts.</li>
+<li><b>Only accept people you know in real life.</b> Fake profiles are how scammers get close.</li>
+<li><b>Don’t share where you are.</b> No check-ins, no location on posts, and post holiday photos after you’re home.</li>
+<li><b>Don’t share where you work.</b> It tells people where to find you every day.</li>
+<li><b>Keep your home, car and kids private.</b> Watch for street signs, house numbers, rego plates and school uniforms in photos.</li>
+<li><b>Skip the quizzes.</b> “Your first pet” and “the street you grew up on” are common bank security questions.</li>
+<li><b>Hide your birthday, phone number and email.</b> They’re what criminals use to pretend to be you.</li>
+<li><b>Turn on <a href="/protect/two-factor/">two-step sign-in</a>.</b> Hacked accounts get used to scam your friends.</li>
+<li><b>Running a business?</b> Keep the business page separate from your personal profile, and don’t share staff names, rosters or your home address.</li>
+</ul>
+<h2>Stop photos giving away where you are</h2>
+<p>Photos can hold the exact spot they were taken. Turn that off in the camera:</p>
+<ul><li><b>iPhone:</b> Settings, then Privacy and Security, then Location Services, then Camera: choose <b>Never</b>.</li>
+<li><b>Android:</b> open the Camera app’s settings and turn off <b>Location tags</b> (sometimes called Save location).</li></ul>
+<h2>Platform by platform</h2>
+<p>Settings move around, so each one links to the platform’s own help page and to the eSafety Commissioner’s guide.</p>
+<div class="plats">{plats}</div>
+{more(('esafety_guide', 'The eSafety Guide: every common app'), ('esafety_report', 'eSafety: report online harm'))}
+''', 'How to stop strangers piecing your life together on Facebook, Instagram, Snapchat, TikTok and more, in plain English.',
+          ('less-online', 'two-factor', 'apps'))
 
     gpage('scammed', 'I’ve been scammed: what now',
           'It happens to careful people every day, and acting fast makes a real difference. Work through these in order.',
@@ -1055,10 +1241,11 @@ def protect_pages():
     ('Stop all contact, and don’t pay any more', 'Hang up, stop replying and block them. Be wary of anyone who then offers to get your money back for a fee. That’s often the same scammers coming back.'),
     ('Call your bank now', 'Use the number on the back of your card, in your bank’s app, or on its official website. Never a number from a call, text or email. Ask them to stop or recall any payments, and to lock your cards. The sooner you call, the better the chance of getting money back.'),
     ('Lock down your accounts', 'Change your email password first, since it can reset everything else. Then change any account you used with the scammer, and turn on <a href="/protect/two-factor/">two-step sign-in</a>. If they had remote access to your computer, get it checked before you bank on it again.'),
-    ('Gave out ID details? Protect your identity', f'Call IDCARE on <a href="tel:1800595160">1800 595 160</a> for a free plan, and ban your credit file with {a("experian_ban", "Experian")} and {a("equifax", "Equifax")} so nobody can get credit in your name. For a licence, passport or Medicare card, ask whoever issued it about a replacement.'),
+    ('Gave out ID details? Protect your identity', f'Call IDCARE on <a href="tel:1800595160">1800 595 160</a> ({a("idcare", "idcare.org")}) for a free plan, and ban your credit file with {a("experian_ban", "Experian")} and {a("equifax", "Equifax")} so nobody can get credit in your name. For a licence, passport or Medicare card, ask whoever issued it about a replacement.'),
     ('Report it', f'Report it to police through {a("reportcyber", "ReportCyber")}, and to {a("scamwatch", "Scamwatch")} so others get warned. Report the scammer’s account to the website or app they used. Keep screenshots, messages and receipts.'),
-    ('Look after yourself', 'Being scammed is stressful, and it isn’t your fault. Talk to someone you trust. If it’s getting on top of you, Lifeline is there any time on <a href="tel:131114">13 11 14</a>.'),
+    ('Look after yourself', f'Being scammed is stressful, and it isn’t your fault. Talk to someone you trust. If it’s getting on top of you, Lifeline is there any time on <a href="tel:131114">13 11 14</a> ({a("lifeline", "lifeline.org.au")}).'),
 ])}
+{more(('scamwatch', 'Scamwatch'), ('acsc', 'cyber.gov.au'))}
 ''', 'What to do in the first hour after a scam, and who to tell, in plain English.',
           ('data-breach', 'online-payments', 'two-factor'))
 
@@ -1074,6 +1261,7 @@ def protect_pages():
     ('Check what else is out there', f'Put your email into {a("hibp", "Have I Been Pwned")} to see other breaches you’re in, and sign up to hear about the next one.'),
 ])}
 <p>Companies covered by the Privacy Act must tell you about a serious data breach. You can complain to the {a("oaic_complain", "OAIC")} if you think they didn’t handle it properly.</p>
+{more(('oaic', 'OAIC: data breaches'), ('idcare', 'IDCARE'))}
 ''', 'What to do after a company leaks your details in a data breach, step by step.',
           ('scammed', 'your-rights', 'passwords'))
 
@@ -1086,7 +1274,7 @@ def protect_pages():
     ('Put a PIN or password on your phone account', 'Call your phone company, or use its app, and ask for a PIN or password that must be given before any SIM change or number move.'),
     ('Turn on extra sign-in protection in your phone company’s app', f'Telstra: turn on a Telstra PIN and fingerprint or face sign-in in the My Telstra app ({a("telstra", "Telstra’s guide")}). {a("optus", "Optus")} and {a("vodafone", "Vodafone")}: set an account PIN and keep your account details up to date in their apps. On another provider, call and ask what they offer.'),
     ('Move important accounts off text message codes', 'Use an <a href="/protect/two-factor/">authenticator app</a> for your email, bank and password manager wherever they let you.'),
-    ('Keep your details off social media', 'Your birthday, address and phone number are what criminals use to pretend to be you.'),
+    ('Keep your details off social media', 'Your birthday, address and phone number are what criminals use to pretend to be you. <a href="/protect/social-media/">Lock down your social media</a>.'),
 ])}
 <h2>Signs it’s happening</h2>
 <ul><li>Your phone suddenly says <b>SOS only</b> or <b>No service</b> where it normally works.</li>
@@ -1097,6 +1285,7 @@ def protect_pages():
     ('Call your bank', 'Use the number on the back of your card. Tell them your number was stolen, so they can watch for codes being used.'),
     ('Get help and report it', f'IDCARE (<a href="tel:1800595160">1800 595 160</a>) can walk you through it, for free. Report any fraud to police through {a("reportcyber", "ReportCyber")}.'),
 ])}
+{more(('idcare', 'IDCARE'), ('telstra', 'Telstra: fraud and scam prevention'))}
 ''', 'How to stop criminals stealing your phone number (SIM swaps), and what to do if it happens.',
           ('two-factor', 'scammed'))
 
@@ -1121,6 +1310,7 @@ def protect_pages():
     ('Give them time to reply', 'Keep a copy of everything you send and get back.'),
     ('Then go to the OAIC', f'If they don’t reply, or you’re not happy with the answer, complain to the {a("oaic_complain", "OAIC")}, the privacy watchdog. It’s free.'),
 ])}
+{more(('oaic', 'OAIC'), ('oaic_complain', 'OAIC: privacy complaints'))}
 ''', 'Your rights under Australia’s Privacy Act, in plain English, and how to complain.',
           ('less-online', 'data-breach'))
 
