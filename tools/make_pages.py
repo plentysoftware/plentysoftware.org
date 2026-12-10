@@ -170,7 +170,7 @@ def home():
 
 <div class="doors">
 <a class="door apps" href="{APPS_SITE}">
-<div class="top-row"><img class="logo" src="/brand/plenty-apps-icon.svg" alt="" width="64" height="64"><span class="chip beta">Beta</span></div>
+<div class="top-row"><img class="logo" src="/brand/plenty-apps.svg" alt="" width="64" height="64"><span class="chip beta">Beta</span></div>
 <h2>Plenty Apps</h2>
 <p class="tag">Everyday apps, one look.</p>
 <p class="warn">{WARN_ICON}<span><b>Beta releases.</b> These haven't been fully tested yet and aren't recommended for daily use.</span></p>
@@ -271,7 +271,7 @@ def download():
 <div class="step"><span class="stepno">2</span><h2>Add the ones you want</h2></div>
 <p class="intro">On your phone, tap <b>Add to F-Droid</b>. On a computer, scan the code with your phone's camera. You can also paste the address into F-Droid under Settings, Repositories, +.</p>
 <div class="repos">
-{repo_card('apps', 'Plenty Apps', '22 apps and Plenty Connect', 'Calls, calendar, notes, maps, music and the rest of the family, all from one repo.', '/brand/plenty-apps-icon.svg', 'apps', '/img/plenty-fdroid-qr.svg')}
+{repo_card('apps', 'Plenty Apps', '22 apps and Plenty Connect', 'Calls, calendar, notes, maps, music and the rest of the family, all from one repo.', '/brand/plenty-apps.svg', 'apps', '/img/plenty-fdroid-qr.svg')}
 {repo_card('restock', 'Restock', 'Groceries', 'Watches Coles, Woolworths and Aldi, and tells you when a special is real.', '/brand/restock.svg', 'restock', '/img/restock-fdroid-qr.svg')}
 {repo_card('tracker', 'Price Tracker', 'Prices anywhere', 'Add a link from each shop that sells it, and hear when a price moves.', '/brand/price-tracker.svg', 'tracker', '/img/price-tracker-fdroid-qr.svg')}
 </div>

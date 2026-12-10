@@ -139,14 +139,14 @@ def page(title, desc, body, depth=0, path=''):
     links = ''.join(f'<a href="/apps/{h}"{" aria-current=\"page\"" if h == path else ""}>{t}</a>' for h, t in SUB)
     links += f'<a href="{ms.GH}">GitHub</a>'
     sub = (f'<nav class="subnav" aria-label="Plenty Apps"><div class="wrap"><a class="sn-title" href="/apps/">'
-           f'<img src="/brand/plenty-apps-icon.svg" alt="" width="24" height="24">Plenty Apps</a>'
+           f'<img src="/brand/plenty-apps.svg" alt="" width="24" height="24">Plenty Apps</a>'
            f'<div class="sn-links">{links}</div></div></nav>')
     head = mp.head(title, desc, '/apps/' + path, 'pa')
     return head + mp.top('connect' if path == 'connect/' else 'apps') + sub + BETA + '\n' + body + mp.FOOT
 
 
 # The Plenty Connect logo on the website is this site's own (public/brand/icons/connect.svg), new in December 2026;
-# the apps keep theirs until they're updated. The same goes for the Plenty Software logo (brand/plenty-apps-icon.svg).
+# the apps keep theirs until they're updated. The same goes for the Plenty Software logo (brand/plenty-apps-icon.svg) and the Plenty Apps one (brand/plenty-apps.svg).
 CONNECT_LOGO = open(os.path.join(mp.ROOT, 'brand', 'icons', 'connect.svg')).read().strip()
 _icon_svg = ms.icon_svg
 
@@ -215,7 +215,8 @@ def main():
     ms.page, ms.write, ms.icon_svg = page, write, icon_svg
     os.makedirs(os.path.join(OUT, 'brand', 'icons'))
     shutil.copy(os.path.join(mp.ROOT, 'brand', 'icons', 'connect.svg'), os.path.join(OUT, 'brand', 'icons', 'connect.svg'))
-    shutil.copy(os.path.join(mp.ROOT, 'brand', 'plenty-apps-icon.svg'), os.path.join(OUT, 'brand', 'plenty-apps-icon.svg'))
+    # the Privacy and Credits headers here show the Plenty Apps logo
+    shutil.copy(os.path.join(mp.ROOT, 'brand', 'plenty-apps.svg'), os.path.join(OUT, 'brand', 'plenty-apps-icon.svg'))
     # the stylesheet's address changes whenever it does; the inline-style rules are added once the pages exist
     ms.make_index()
     for a in ms.APPS:
