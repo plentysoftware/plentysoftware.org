@@ -146,7 +146,7 @@ def page(title, desc, body, depth=0, path=''):
 
 
 # The Plenty Connect logo on the website is this site's own (public/brand/icons/connect.svg), new in December 2026;
-# the apps keep theirs until they're updated.
+# the apps keep theirs until they're updated. The same goes for the Plenty Software logo (brand/plenty-apps-icon.svg).
 CONNECT_LOGO = open(os.path.join(mp.ROOT, 'brand', 'icons', 'connect.svg')).read().strip()
 _icon_svg = ms.icon_svg
 
@@ -215,6 +215,7 @@ def main():
     ms.page, ms.write, ms.icon_svg = page, write, icon_svg
     os.makedirs(os.path.join(OUT, 'brand', 'icons'))
     shutil.copy(os.path.join(mp.ROOT, 'brand', 'icons', 'connect.svg'), os.path.join(OUT, 'brand', 'icons', 'connect.svg'))
+    shutil.copy(os.path.join(mp.ROOT, 'brand', 'plenty-apps-icon.svg'), os.path.join(OUT, 'brand', 'plenty-apps-icon.svg'))
     # the stylesheet's address changes whenever it does; the inline-style rules are added once the pages exist
     ms.make_index()
     for a in ms.APPS:
