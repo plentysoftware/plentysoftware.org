@@ -8,7 +8,7 @@ import html
 import os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
-CSS = '/site.css?v=20261210w3'
+CSS = '/site.css?v=20261210w5'
 JS = '/a11y.js?v=20261209t'
 e = html.escape
 
@@ -376,15 +376,16 @@ def about():
 <div class="logo-story">
 <div class="mark">
 <img src="/brand/plenty-apps-icon.svg" alt="The Plenty logo: a white tree on a green canopy, inside a navy shield" width="300" height="300">
-<div class="swatches"><span><i class="sw navy"></i>Navy #0F1F3A</span><span><i class="sw green"></i>Green #0B6E4F</span></div>
+<div class="swatches"><span><i class="sw navy"></i>Navy #0F1F3A</span><span><i class="sw green"></i>Green #0B6E4F</span><span><i class="sw gold"></i>Gold #F5C451</span></div>
 </div>
 <div class="logo-parts">
 <div class="card"><h3>A tree drawn like a network</h3><p>Look closely and the tree is drawn as connections: one trunk, with branches that end in round points. That's how Plenty is put together. Every app grows from the same shared code, and a household's phones join back to one server of its own. Like a family tree, each branch goes its own way and stays attached.</p></div>
 <div class="card"><h3>Rooted at home</h3><p>The trunk runs down into the shield and stops there. Nothing reaches outside it. The apps keep your things on your phone and do their work there, so they don't stop working when a company changes its plans. Restock is the one exception: shop prices can only come from the shops.</p></div>
 <div class="card"><h3>The shield comes first</h3><p>The shield isn't a badge stuck on the side. It's the outline of the whole mark, and everything else sits inside it. That's the order things are built in: privacy and security set the boundary, and the features fit within it.</p></div>
-<div class="card"><h3>Two colours, used everywhere</h3><p>Navy for the shield, and green for the canopy, which ends in a soft, uneven edge like a treeline. The same navy and green run through both websites and Plenty Connect, and the logo's rounded corners and even line weights match the app icons, so it sits naturally beside them.</p></div>
+<div class="card"><h3>Navy, green and a touch of gold</h3><p>Navy for the shield, and green for the canopy, which ends in a soft, uneven edge like a treeline. A white edge keeps the shield clear on the navy tile. Gold is kept for the extra piece each part of the family adds, like Plenty Connect's server or the keyhole in Privacy Tools. The rounded corners and even line weights match the app icons, so it sits naturally beside them.</p></div>
 </div>
 </div>
+<div class="logo-family"><figure><img src="/brand/plenty-apps-icon.svg" alt="" width="96" height="96"><figcaption><b>Plenty Software</b>The shield on its own.</figcaption></figure><figure><img src="/brand/plenty-apps.svg" alt="" width="96" height="96"><figcaption><b>Plenty Apps</b>The shield in a wall of apps.</figcaption></figure><figure><img src="/brand/icons/connect.svg" alt="" width="96" height="96"><figcaption><b>Plenty Connect</b>Kept in sync, with a server at home.</figcaption></figure><figure><img src="/brand/plenty-protect.svg" alt="" width="96" height="96"><figcaption><b>Privacy Tools</b>The shield, locked.</figcaption></figure></div>
 <div class="std-band">
 <p>The logo is the standard in one picture: connected apps, kept at home, inside a promise to keep your things private.</p>
 <a class="btn big" href="/standard/">Read the Plenty Software Standard</a>

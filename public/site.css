@@ -519,3 +519,10 @@ h1,h2,h3{color:#F3F6F4}
   .prose .nolist{columns:2;column-gap:2.5rem}
   .prose .nolist li{break-inside:avoid}
 }
+.sw.gold{background:#F5C451}
+.logo-family{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1rem;margin-top:2.5rem}
+.logo-family figure{margin:0;display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border-radius:20px;background:var(--panel);border:1px solid var(--edge)}
+.logo-family img{flex:none;width:64px;height:64px;border-radius:15px}
+.logo-family figcaption{font-size:.9rem;color:var(--soft);line-height:1.45}
+.logo-family b{display:block;color:#fff;font-size:1rem}
+.logo-parts{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
