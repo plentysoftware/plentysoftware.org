@@ -428,7 +428,7 @@ html.hc .do,html.hc .hcard,html.hc .pickbox{border:2px solid #fff}
 .plat .more{margin-top:auto;padding-top:.9rem}
 .card.plat{display:flex;flex-direction:column}
 @media (max-width:640px){.approw{flex-wrap:wrap}.approw .site{width:100%;padding-left:calc(48px + 1rem)}}
-.approw img[src$="signal.svg"]{background:#3A76F0;padding:8px}
+.approw img[src*="/signal.svg"]{background:#3A76F0;padding:8px}
 
 /* Dark colour pass: no bright white panels. Navy #0F1F3A, green #0B6E4F, stone #F3F6F4. */
 h1,h2,h3{color:#F3F6F4}

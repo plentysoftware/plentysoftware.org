@@ -240,6 +240,13 @@ def main():
                 open(p, 'w').write(t)
     qr()
     missing = copy_assets()
+    for d, _, files in os.walk(OUT):   # logos and pictures get ?v=<hash>, so a new one shows at once
+        for name in files:
+            if name.endswith('.html'):
+                p = os.path.join(d, name)
+                here = '/' + os.path.relpath(d, mp.ROOT).replace(os.sep, '/') + '/'
+                t = open(p).read()
+                open(p, 'w').write(mp.bust(t, here))
     if INDEX:
         subprocess.run([sys.executable, os.path.join(FD, 'tools', 'fill_versions.py'), INDEX, OUT, CONNECT_V], check=True)
     if missing:

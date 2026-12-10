@@ -8,7 +8,7 @@ import html
 import os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
-CSS = '/site.css?v=20261210w5'
+CSS = '/site.css?v=20261210w6'
 JS = '/a11y.js?v=20261209t'
 e = html.escape
 
@@ -115,11 +115,32 @@ FOOT = f'''</main>
 '''
 
 
+def bust(text, here='/'):
+    """Adds ?v=<a hash of the file> to every logo and picture, so a changed one shows at once instead of a day later
+    (browsers keep /brand/ and /img/ files for a day). Works for /brand/... and for addresses relative to the page."""
+    import hashlib
+    import posixpath
+    import re
+
+    def tag(m):
+        ref = m.group(2)
+        url = ref if ref.startswith('/') else posixpath.normpath(posixpath.join(here, ref))
+        if not (url.startswith('/brand/') or url.startswith('/img/') or '/brand/' in url) or not url.endswith(('.svg', '.png', '.jpg', '.webp')):
+            return m.group(0)
+        f = os.path.join(ROOT, url.lstrip('/'))
+        if not os.path.isfile(f):
+            return m.group(0)
+        v = hashlib.sha256(open(f, 'rb').read()).hexdigest()[:8]
+        return f'{m.group(1)}="{ref}?v={v}"'
+    return re.sub(r'\b(src|href)="((?:/|\.\./|brand/)[^"?#]*)"', tag, text)
+
+
 def page(path, title, desc, current, body, body_class=''):
     out = os.path.join(ROOT, path.strip('/'), 'index.html') if path != '/404' else os.path.join(ROOT, '404.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, 'w') as f:
-        f.write(head(title, desc, path if path != '/404' else '/', body_class) + top(current) + body + FOOT)
+        f.write(bust(head(title, desc, path if path != '/404' else '/', body_class) + top(current) + body + FOOT,
+                     path.rstrip('/') + '/'))
 
 
 # ---------------------------------------------------------------- Home
