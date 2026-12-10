@@ -145,6 +145,18 @@ def page(title, desc, body, depth=0, path=''):
     return head + mp.top('connect' if path == 'connect/' else 'apps') + sub + BETA + '\n' + body + mp.FOOT
 
 
+# The Plenty Connect logo on the website is this site's own (public/brand/icons/connect.svg), new in December 2026;
+# the apps keep theirs until they're updated.
+CONNECT_LOGO = open(os.path.join(mp.ROOT, 'brand', 'icons', 'connect.svg')).read().strip()
+_icon_svg = ms.icon_svg
+
+
+def icon_svg(slug, size=None):
+    if slug != 'connect':
+        return _icon_svg(slug, size)
+    return CONNECT_LOGO if size is None else CONNECT_LOGO.replace('width="512" height="512"', f'width="{size}" height="{size}"', 1)
+
+
 def write(path, text, mode='w'):
     assert path.startswith('site/'), path
     out = os.path.join(OUT, path[len('site/'):])
@@ -200,7 +212,9 @@ def main():
     shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(OUT)
     css = scope_css(ms.CSS)
-    ms.page, ms.write = page, write
+    ms.page, ms.write, ms.icon_svg = page, write, icon_svg
+    os.makedirs(os.path.join(OUT, 'brand', 'icons'))
+    shutil.copy(os.path.join(mp.ROOT, 'brand', 'icons', 'connect.svg'), os.path.join(OUT, 'brand', 'icons', 'connect.svg'))
     # the stylesheet's address changes whenever it does; the inline-style rules are added once the pages exist
     ms.make_index()
     for a in ms.APPS:
