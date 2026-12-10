@@ -429,3 +429,70 @@ html.hc .do,html.hc .hcard,html.hc .pickbox{border:2px solid #fff}
 .card.plat{display:flex;flex-direction:column}
 @media (max-width:640px){.approw{flex-wrap:wrap}.approw .site{width:100%;padding-left:calc(48px + 1rem)}}
 .approw img[src$="signal.svg"]{background:#3A76F0;padding:8px}
+
+/* Dark colour pass: no bright white panels. Navy #0F1F3A, green #0B6E4F, stone #F3F6F4. */
+h1,h2,h3{color:#F3F6F4}
+.a11y{background:#0E1E3B;color:#E8EEF6;border:1px solid rgba(255,255,255,.12)}
+.a11y h2{color:#F3F6F4}
+.a11y .reset{background:transparent;border-color:rgba(255,255,255,.25);color:#3DDC97}
+.sizes{background:#08142A}
+.sizes button{color:#E8EEF6}
+.sizes button[aria-checked=true]{background:#0B6E4F;color:#F3F6F4}
+.switch-row{border-top-color:rgba(255,255,255,.1)}
+.switch-row span,.a11y .note{color:#A9B8CC}
+.switch{background:#3A4A63}
+.switch::after{background:#F3F6F4}
+.switch[aria-checked=true]{background:#0B6E4F}
+.door.apps{background:#0B6E4F;color:#F3F6F4}
+.door.apps .tag,.door.apps .go{color:#BFF2D9}
+.door.apps p.body{color:#D5EBDF}
+.door .chip.full{background:#F3F6F4;color:#0B6E4F}
+.door .warn{background:#4A1416;border-color:#C5221F;color:#FBE0DD}
+.door .warn svg{color:#FF8A80}
+.door .warn b{color:#fff}
+.repo.apps{background:#0B6E4F;color:#F3F6F4}
+.repo.apps .sub{color:#BFF2D9}
+.repo .get .qr{border:3px solid #0B6E4F}
+.do{background:var(--panel);border:1px solid var(--edge);color:var(--ink)}
+.do:hover{border-color:rgba(61,220,151,.45)}
+.do b{color:#F3F6F4}
+.do b+span{color:#A9B8CC}
+.pickbox{background:#0B3B2E;color:var(--ink);border:1px solid rgba(61,220,151,.3)}
+.pickbox h3,.prose .pickbox h3 a{color:#F3F6F4}
+.prose .pickbox p{color:#C9D5E4}
+.pickbox .kind{color:#3DDC97}
+.approw img{background:#DCE3DE}
+.approw .tile{flex:none;width:48px;height:48px;border-radius:12px;background:#0B6E4F;color:#F3F6F4;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:700;font-size:1.3rem}
+.group-note{margin-top:.9rem;padding:1rem 1.2rem;border-radius:16px;background:#0B3B2E;border:1px solid rgba(61,220,151,.25)}
+.prose .group-note p{margin:0;color:#C9D5E4}
+.prose .group-note p+p{margin-top:.5rem}
+.prose .group-note b{color:#F3F6F4}
+.alt-band{display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem;padding:2rem 2.25rem;border-radius:28px;background:#0E1E3B;border:1px solid var(--edge)}
+.alt-band .txt{flex:1 1 26rem;min-width:0}
+.alt-band .txt p{margin-top:.6rem;color:var(--soft)}
+
+/* Privacy Tools section bar */
+.subnav{background:#0B1A33;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}
+.subnav .wrap{display:flex;align-items:center;gap:1.25rem}
+.sn-title{flex:none;display:flex;align-items:center;gap:.5rem;font-family:var(--head);font-weight:700;color:#F3F6F4;padding:.85rem 0}
+.sn-title svg{width:20px;height:20px;color:var(--mint)}
+.sn-links{display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:.45rem 0}
+.sn-links::-webkit-scrollbar{display:none}
+.sn-links a{flex:none;padding:.5rem .85rem;border-radius:999px;font-size:.92rem;font-weight:600;color:var(--soft);white-space:nowrap}
+.sn-links a:hover{color:var(--mint)}
+.sn-links a[aria-current=page]{background:#0B6E4F;color:#F3F6F4}
+@media (max-width:900px){.subnav .wrap{flex-direction:column;align-items:stretch;gap:0}.sn-title{padding:.7rem 0 .2rem}}
+.urgent-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem;padding:1.5rem 2rem}
+.urgent-strip .txt{flex:1 1 28rem;min-width:0}
+.urgent-strip h2{font-size:1.6rem}
+.urgent-strip a{color:#fff}
+.cards.tiles3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.linkcard.hot{background:#2A0F12;border-color:#8C2F2A}
+.linkcard.hot .go{color:#FF8A80}
+.dos.big{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.do .go{display:block;margin-top:.6rem;font-weight:700;color:var(--mint);font-size:.92rem}
+.spage{padding-top:1rem}
+.spage .help{margin-top:.5rem}
+.brand{white-space:nowrap}
+.nav .prod{gap:1.1rem;padding:0 .9rem}
+.nav .about{padding:0 .7rem}

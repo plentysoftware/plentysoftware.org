@@ -8,7 +8,7 @@ import html
 import os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
-CSS = '/site.css?v=20261210q'
+CSS = '/site.css?v=20261210r'
 JS = '/a11y.js?v=20261209t'
 e = html.escape
 
@@ -78,7 +78,7 @@ def top(current=''):
 <nav class="nav" id="nav" aria-label="Main">
 <div class="prod">{prod}</div>
 <span class="sep" aria-hidden="true"></span>
-<a class="about" href="/protect/"{prot}>Protect</a>
+<a class="about" href="/protect/"{prot}>Privacy Tools</a>
 <a class="about" href="/about/"{about}>About</a>
 <a class="dl" href="/download/"{dl}>Download</a>
 </nav>
@@ -105,7 +105,7 @@ def top(current=''):
 FOOT = f'''</main>
 <footer class="foot"><div class="wrap"><div>
 <a class="brand" href="/"><img src="/brand/plenty-apps-icon.svg" alt="" width="28" height="28">Plenty Software</a>
-<nav aria-label="More"><a href="{APPS_SITE}">Plenty Apps</a><a href="/restock/">Restock</a><a href="/price-tracker/">Price Tracker</a><a href="/little-joey/">Little Joey</a><a href="/protect/">Protect</a><a href="/about/">About</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a href="{GH}">GitHub</a><a href="mailto:support@plentysoftware.org">Contact</a></nav>
+<nav aria-label="More"><a href="{APPS_SITE}">Plenty Apps</a><a href="/restock/">Restock</a><a href="/price-tracker/">Price Tracker</a><a href="/little-joey/">Little Joey</a><a href="/protect/">Privacy Tools</a><a href="/about/">About</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a href="{GH}">GitHub</a><a href="mailto:support@plentysoftware.org">Contact</a></nav>
 </div><p class="copy">© 2026 Plenty Software · Free software under the GPL-3.0</p></div></footer>
 </body>
 </html>
@@ -158,11 +158,11 @@ def home():
 <section class="connect-band protect-band" aria-labelledby="band-protect">
 <span class="shield" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
 <div class="txt">
-<p class="eyebrow">Protect · For all Australians</p>
+<p class="eyebrow">Privacy Tools · For all Australians</p>
 <h2 id="band-protect">Stay safe online</h2>
 <p class="body">{PROTECT_LINE}</p>
 </div>
-<div class="cta"><a class="btn small" href="/protect/">Learn more</a><a class="btn ghost small" href="/protect/#help">I need help now</a></div>
+<div class="cta"><a class="btn small" href="/protect/">Learn more</a><a class="btn ghost small" href="/protect/help/">I need help now</a></div>
 </section>
 
 <div class="doors">
@@ -286,6 +286,13 @@ def download():
 <div class="cards two">
 <div class="card"><h3>Rather install by hand?</h3><p>Every release is on GitHub too. F-Droid and GitHub have exactly the same files, signed with the same key, so you can switch between them any time.</p><p><a href="{GH}">Plenty Software on GitHub</a></p></div>
 <div class="card"><h3>Setting up Plenty Connect?</h3><p>The server runs at home, on a NAS or a spare computer, with Docker. The phone side is the Plenty Connect app, which is in the Plenty Apps repo above.</p><p><a href="{CONNECT_GUIDE}">Set up Plenty Connect</a></p></div>
+</div>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="alt-band">
+<div class="txt"><h2>We don’t make every app</h2><p>Looking for privacy-friendly apps for the things we don’t make? See the apps we recommend for passwords, email, browsing and more, or search AlternativeTo for alternatives to almost any app.</p></div>
+<div class="cta"><a class="btn" href="/protect/apps/">Apps we recommend</a><a class="btn ghost" href="https://alternativeto.net/">AlternativeTo ↗</a></div>
 </div>
 </div></section>
 '''
@@ -735,9 +742,11 @@ L = {
     'telstra': 'https://www.telstra.com.au/cyber-security-and-safety/scams/fraud-prevention',
     'optus': 'https://www.optus.com.au/',
     'vodafone': 'https://www.vodafone.com.au/',
-    'bankwest_vc': 'https://www.bankwest.com.au/virtual-cards',
-    'applepay': 'https://www.apple.com/au/apple-pay/',
-    'gwallet': 'https://wallet.google/',
+    'applepay_privacy': 'https://www.apple.com/au/legal/privacy/data/en/apple-pay/',
+    'gpay_privacy': 'https://payments.google.com/payments/apis-secure/get_legal_document?ldi=350762',
+    'stripe_link': 'https://support.stripe.com/questions/link-faq',
+    'shop_pay': 'https://help.shopify.com/manual/payments/shop-pay',
+    'click_to_pay': 'https://www.mastercard.com/au/en/personal/ways-to-pay/click-to-pay.html',
     'paypal_privacy': 'https://www.paypal.com/au/legalhub/paypal/privacy-full',
     # Social media: each platform's own privacy help, and eSafety's guide to it
     'fb_help': 'https://www.facebook.com/help/325807937506242/',
@@ -777,15 +786,61 @@ APPS = {
              'Another trusted alias service with a free plan. Pick whichever you find easier.'),
     'signal': ('Signal', 'signal.svg', 'https://signal.org/', 'signal.org',
                'Free private messages and calls. Nobody, not even Signal, can read them. The easiest one to get your family on.'),
+    'simplex': ('SimpleX Chat', 'simplex.png', 'https://simplex.chat/', 'simplex.chat',
+                'Private messages with no phone number or username at all. A step further than Signal, for the more privacy-minded.'),
+    'briar': ('Briar', 'briar.svg', 'https://briarproject.org/', 'briarproject.org',
+              'Messages that can travel over Bluetooth or Wi-Fi when the internet is down. Android only.'),
+    'protonmail': ('Proton Mail', 'proton-mail.svg', 'https://proton.me/mail', 'proton.me/mail',
+                   'Encrypted email from Switzerland, with a free plan. Pairs with SimpleLogin, which Proton owns.'),
+    'tuta': ('Tuta', 'tuta.png', 'https://tuta.com/', 'tuta.com',
+             'Encrypted email from Germany, with a free plan. Open source.'),
+    'fastmail': ('Fastmail', None, 'https://www.fastmail.com/', 'fastmail.com',
+                 'Paid email with no ads, made in Melbourne. Not end-to-end encrypted like the other two, but fast, private and easy to move to.'),
+    'brave': ('Brave', 'brave.png', 'https://brave.com/', 'brave.com',
+              'A web browser that blocks ads and trackers out of the box. Feels just like Chrome, on phone and computer.'),
+    'firefox': ('Firefox', 'firefox.svg', 'https://www.mozilla.org/firefox/', 'mozilla.org/firefox',
+                'Open-source browser from a non-profit. Add a blocker below and turn on strict tracking protection.'),
+    'adguard': ('AdGuard', 'adguard.svg', 'https://adguard.com/', 'adguard.com',
+                'Blocks ads, trackers and scam sites in your browser. The browser extension is free and open source.'),
+    'ublock': ('uBlock Origin', 'ublock.png', 'https://github.com/gorhill/uBlock', 'github.com/gorhill/uBlock',
+               'Free, open-source blocker trusted for years. Works fully in Firefox; Chrome only allows a cut-down version.'),
+    'bravesearch': ('Brave Search', 'brave.png', 'https://search.brave.com/', 'search.brave.com',
+                    'Private search that runs its own index, instead of renting results from Google or Bing.'),
+    'ddg': ('DuckDuckGo', 'duckduckgo.png', 'https://duckduckgo.com/', 'duckduckgo.com',
+            'Private search that doesn’t build a profile of you. Many results come from Bing.'),
+    'protonvpn': ('Proton VPN', 'proton-vpn.svg', 'https://protonvpn.com/', 'protonvpn.com',
+                  'Swiss VPN with a genuinely free plan and no data limit. The easiest start.'),
+    'windscribe': ('Windscribe', 'windscribe.png', 'https://windscribe.com/', 'windscribe.com',
+                   'VPN with a free plan (with a monthly data limit) and cheap paid plans.'),
+    'ivpn': ('IVPN', 'ivpn.png', 'https://www.ivpn.net/', 'ivpn.net',
+             'Paid VPN that doesn’t need your email to sign up. Open source apps.'),
+    'mullvad': ('Mullvad VPN', 'mullvad.svg', 'https://mullvad.net/', 'mullvad.net',
+                'Paid VPN with one flat price and no email needed. You can even pay in cash.'),
+    'protondrive': ('Proton Drive', 'proton-drive.svg', 'https://proton.me/drive', 'proton.me/drive',
+                    'Encrypted cloud storage for files and photos, with a free plan. Only you can open your files.'),
+    'cryptomator': ('Cryptomator', 'cryptomator.png', 'https://cryptomator.org/', 'cryptomator.org',
+                    'Locks your files before they go into Google Drive, OneDrive or Dropbox, so those companies can’t read them. Free on computers.'),
+    'fdroid': ('F-Droid', 'fdroid.svg', 'https://f-droid.org/', 'f-droid.org',
+               'Free app store for Android with only open-source apps. No account, no ads. It’s how you get our apps.'),
+    'optery': ('Optery', None, 'https://www.optery.com/', 'optery.com',
+               'Paid service that asks data brokers to remove your details, including Australian broker sites. Has a free scan.'),
+    'adguarddns': ('AdGuard DNS', 'adguard.svg', 'https://adguard-dns.io/', 'adguard-dns.io',
+                   'Free DNS that blocks ads, trackers and known scam sites for your whole phone or home.'),
+    'quad9': ('Quad9', None, 'https://www.quad9.net/', 'quad9.net',
+              'Free DNS from a Swiss non-profit that blocks known scam and malware sites. Doesn’t block ads.'),
+    'alternativeto': ('AlternativeTo', None, 'https://alternativeto.net/', 'alternativeto.net',
+                      'Search for any app and find alternatives. Run by its community, so check what you pick.'),
 }
-PICKS = {'bitwarden', 'ente', 'signal'}
+PICKS = {'bitwarden', 'ente', 'signal', 'protonmail', 'brave', 'bravesearch', 'protonvpn', 'protondrive', 'fdroid'}
 
 
 def app_row(key, pick=None):
     name, logo, url, domain, text = APPS[key]
     is_pick = key in PICKS if pick is None else pick
     badge = '<span class="pick">Our pick</span>' if is_pick else ''
-    return (f'<a class="approw" href="{url}"><img src="/img/apps/{logo}" alt="" width="48" height="48">'
+    pic = (f'<img src="/img/apps/{logo}" alt="" width="48" height="48">' if logo
+           else f'<span class="tile" aria-hidden="true">{e(name[0])}</span>')
+    return (f'<a class="approw" href="{url}">{pic}'
             f'<span class="txt"><b>{e(name)}{badge}</b><span>{e(text)}</span></span>'
             f'<span class="site">{e(domain)} ↗</span></a>')
 
@@ -825,12 +880,35 @@ CHECKED_NOTE = (f'<p class="fine checked">Checked {CHECKED}. Services change, so
                 'not legal or financial advice.</p>')
 
 
+PT_NAV = [('', 'Overview'), ('help/', 'Help now'), ('start/', 'Do these now'), ('guides/', 'If something goes wrong'),
+          ('apps/', 'Recommended apps'), ('contacts/', 'Who to contact'), ('learn/', 'Learn more')]
+SECTION_OF = {s: 'start/' for s, _, _ in DOS}
+SECTION_OF.update({s: 'guides/' for s, _, _ in GUIDES})
+SECTION_OF['apps'] = 'apps/'
+
+
+def subnav(current):
+    links = ''.join(f'<a href="/protect/{h}"{" aria-current=\"page\"" if h == current else ""}>{e(t)}</a>'
+                    for h, t in PT_NAV)
+    return (f'<nav class="subnav" aria-label="Privacy Tools"><div class="wrap">'
+            f'<a class="sn-title" href="/protect/">{SHIELD}Privacy Tools</a><div class="sn-links">{links}</div></div></nav>')
+
+
+URGENT_SIDE = (f'<div class="card urgent"><h3>Something wrong right now?</h3><p>Scammed or hacked: Australian Cyber '
+               f'Security Hotline, 24/7</p>{HOTLINE}<p>ID stolen: IDCARE, free, weekdays</p>{IDCARE}'
+               f'<p><a href="/protect/help/">More help →</a></p></div>')
+
+
 def gpage(slug, title, lede, body, desc, related=()):
     links = ''.join(f'<li><a href="/protect/{s}/">{e(t)} →</a></li>' for s, t, _ in DOS + GUIDES + OTHER if s in related)
     side = f'<div class="card"><h3>Read next</h3><ul class="next">{links}</ul></div>' if links else ''
-    html_ = f'''
+    sec = SECTION_OF.get(slug, '')
+    sec_name = dict(PT_NAV).get(sec, 'Overview')
+    crumb = (f'<a href="/protect/">Privacy Tools</a> › <a href="/protect/{sec}">{e(sec_name)}</a> › {e(title)}'
+             if sec and sec != 'apps/' else f'<a href="/protect/">Privacy Tools</a> › {e(title)}')
+    html_ = f'''{subnav(sec)}
 <section class="ghero"><div class="wrap">
-<p class="crumbs"><a href="/protect/">Stay safe online</a> › {e(title)}</p>
+<p class="crumbs">{crumb}</p>
 <h1>{e(title)}</h1>
 <p class="lede">{lede}</p>
 </div></section>
@@ -839,12 +917,27 @@ def gpage(slug, title, lede, body, desc, related=()):
 {CHECKED_NOTE}
 </article>
 <aside class="gside">
-<div class="card urgent"><h3>Something wrong right now?</h3><p>Scammed or hacked: Australian Cyber Security Hotline, 24/7</p>{HOTLINE}<p>ID stolen: IDCARE, free, weekdays</p>{IDCARE}<p><a href="/protect/#help">More help →</a></p></div>
+{URGENT_SIDE}
 {side}
 </aside>
 </div>
 '''
-    page(f'/protect/{slug}/', f'{title}: Stay safe online', desc, 'protect', html_)
+    page(f'/protect/{slug}/', f'{title}: Privacy Tools', desc, 'protect', html_)
+
+
+def spage(slug, title, lede, body, desc):
+    """A Privacy Tools section page: full width, with the section bar."""
+    html_ = f'''{subnav(slug)}
+<section class="ghero"><div class="wrap">
+<p class="crumbs"><a href="/protect/">Privacy Tools</a> › {e(title)}</p>
+<h1>{e(title)}</h1>
+<p class="lede">{lede}</p>
+</div></section>
+<div class="wrap spage">{body}
+{CHECKED_NOTE}
+</div>
+'''
+    page(f'/protect/{slug}', f'{title}: Privacy Tools', desc, 'protect', html_)
 
 
 def steps(items):
@@ -855,33 +948,69 @@ def webbtn(key, text):
     return f'<a class="webbtn" href="{L[key]}">{text} ↗</a>'
 
 
-def protect_home():
-    dos = ''.join(f'<a class="do" href="/protect/{s}/"><span class="n">{i}</span><span><b>{e(t)}</b><span>{e(d)}</span></span></a>'
-                  for i, (s, t, d) in enumerate(DOS, 1))
-    guides = ''.join(f'<a class="card linkcard" href="/protect/{s}/"><h3>{e(t)}</h3><p>{e(d)}</p>{NEXT}</a>'
-                     for s, t, d in GUIDES)
+DO_MORE = {
+    'passwords': 'Reusing passwords is how one leak turns into ten hacked accounts. A password manager fixes that for good, and you only remember one password.',
+    'two-factor': 'Even if a criminal gets your password, they still can’t get in without the code on your phone. It takes a minute per account.',
+    'updates': 'Most hacks use holes that were fixed months ago. Turn on automatic updates once and you rarely have to think about it.',
+    'online-payments': 'Shops get hacked. Keep your pay, bills and savings away from the card you type into websites.',
+    'email-aliases': 'Every shop gets its own address. When one leaks or sells it, switch that one off and the spam stops.',
+    'less-online': 'Every account and rewards card is another copy of your details waiting to leak. Have fewer of them.',
+    'social-media': 'Strangers can work out where you live, work and holiday from what you post. Lock it down.',
+}
+GUIDE_MORE = {
+    'scammed': 'Stop the money, lock your accounts, protect your identity, and report it. Six steps, in order.',
+    'data-breach': 'Find out what was taken, watch for the scams that follow, and what to do if ID or card details were in it.',
+    'sim-swap': 'How criminals steal your phone number to get your text codes, the signs, and how to lock it with your phone company.',
+    'your-rights': 'What the Privacy Act covers, what you can ask a company for, and how to complain to the OAIC.',
+}
 
-    def item(key, name, where, text):
-        return f'<li><a href="{L[key]}">{name}</a> <span class="where">{where}</span><p>{text}</p></li>'
-    body = f'''
+
+def protect_home():
+    tiles = [
+        ('help/', 'Help now', 'Something wrong right now? Who to call first, with phone numbers and websites.', True),
+        ('start/', 'Do these now', 'Seven things to do over a weekend, before anything goes wrong.', False),
+        ('guides/', 'If something goes wrong', 'Step-by-step guides for scams, data breaches, stolen phone numbers and your rights.', False),
+        ('apps/', 'Recommended apps', 'Free, trustworthy apps for passwords, email, browsing, messaging and more.', False),
+        ('contacts/', 'Who to contact', 'Official Australian services for reporting, your rights and your credit.', False),
+        ('learn/', 'Learn more', 'Free guides and courses worth your time.', False),
+    ]
+    tiles_html = ''.join(f'<a class="card linkcard{" hot" if hot else ""}" href="/protect/{h}"><h3>{e(t)}</h3><p>{e(d)}</p>{NEXT}</a>'
+                         for h, t, d, hot in tiles)
+    body = f'''{subnav('')}
 <section class="hero"><div class="wrap ptop">
 <div class="hero-text">
 <span class="shield big" aria-hidden="true">{SHIELD}</span>
-<p class="eyebrow">Protect · For all Australians</p>
+<p class="eyebrow">Privacy Tools · For all Australians</p>
 <h1>Stay safe online</h1>
 <p class="tagline-p">{TAGLINE}</p>
 <p class="lede">{PROTECT_LINE}</p>
 </div>
-<nav class="card toc" aria-label="On this page"><h2>On this page</h2><ul>
-<li><a href="#help">Something wrong right now?</a></li><li><a href="#now">Do these now</a></li>
-<li><a href="#guides">If something’s gone wrong</a></li><li><a href="#apps">Apps we recommend</a></li>
-<li><a href="#contacts">Who to contact</a></li><li><a href="#learn">Learn more</a></li></ul></nav>
 </div></section>
 
 <div class="wrap">
-<section class="help" id="help" aria-labelledby="help-h">
-<h2 id="help-h">{WARN_ICON}Something wrong right now?</h2>
-<p class="sub">Do these first. You can read the guides once you’re safe.</p>
+<section class="help urgent-strip" aria-labelledby="help-h">
+<div class="txt"><h2 id="help-h">{WARN_ICON}Something wrong right now?</h2>
+<p class="sub">Scammed or hacked: <a href="tel:1300292371"><b>1300 CYBER1</b></a> (24/7) · ID stolen: <a href="tel:1800595160"><b>1800 595 160</b></a> · In danger: <b>000</b></p></div>
+<a class="btn" href="/protect/help/">Get help now</a>
+</section>
+
+<section class="section"><h2>Where do you want to start?</h2>
+<div class="cards tiles3">{tiles_html}</div>
+</section>
+
+<section class="section"><h2>Do these now</h2>
+<p class="intro">The seven things that stop most of what goes wrong for most people.</p>
+<div class="dos">{''.join(f'<a class="do" href="/protect/{s}/"><span class="n">{i}</span><span><b>{e(t)}</b><span>{e(d)}</span></span></a>' for i, (s, t, d) in enumerate(DOS, 1))}</div>
+</section>
+{CHECKED_NOTE}
+</div>
+'''
+    page('/protect/', 'Privacy Tools: stay safe online, from Plenty Software',
+         'Plain-English privacy and security help for all Australians: where to start, who to call, where to report, '
+         'and what to do after a data breach, scam or hack.', 'protect', body)
+
+    spage('help/', 'Something wrong right now?', 'Do these first. You can read the guides once you’re safe.', f'''
+<section class="help" aria-label="Who to call">
 <div class="help-grid">
 <div class="hcard"><h3>Money gone, or you gave out bank or card details</h3><p>Call your bank straight away. Only use the number on the back of your card, in your bank’s own app, or on its official website.</p><p><b>Never</b> use a number or link from a phone call, text or email, even if it looks real.</p></div>
 <div class="hcard"><h3>Scammed, hacked, or something just feels wrong</h3><p>Call the Australian Cyber Security Hotline. They’ll tell you what to do next.</p>{HOTLINE}<p class="small">1300 292 371 · free · 24 hours, 7 days</p>{webbtn('acsc', 'cyber.gov.au')}</div>
@@ -891,25 +1020,25 @@ def protect_home():
 <div class="hcard"><h3>In danger right now?</h3><p>Call <b>000</b>.</p><p>Struggling after a scam? Lifeline is there any time on <a href="tel:131114">13 11 14</a>.</p>{webbtn('lifeline', 'lifeline.org.au')}</div>
 </div>
 </section>
-
-<section class="section" id="now"><h2>Do these now, before anything goes wrong</h2>
-<p class="intro">Most people don’t think about this until it’s too late. Do these once, over a weekend, and you’re safer than most. Tap each one for an easy how-to.</p>
-<div class="dos">{dos}</div>
+<section class="section"><h2>Once you’re safe</h2>
+<div class="cards">{''.join(f'<a class="card linkcard" href="/protect/{s}/"><h3>{e(t)}</h3><p>{e(GUIDE_MORE[s])}</p>{NEXT}</a>' for s, t, _ in GUIDES)}</div>
+<p class="more"><b>Report it:</b> <a href="/protect/contacts/">who to contact</a></p>
 </section>
+''', 'Who to call first if you’ve been scammed or hacked, your ID was stolen, or images of you are being shared. Australian numbers and websites.')
 
-<section class="section" id="guides"><h2>If something’s gone wrong</h2>
-<p class="intro">Step-by-step guides, in plain English.</p>
-<div class="cards">{guides}</div>
-</section>
+    spage('start/', 'Do these now, before anything goes wrong',
+          'Most people don’t think about this until it’s too late. Do these once, over a weekend, and you’re safer than most. Each one has an easy how-to.', f'''
+<div class="dos big">{''.join(f'<a class="do" href="/protect/{s}/"><span class="n">{i}</span><span><b>{e(t)}</b><span>{e(DO_MORE[s])}</span><span class="go">Show me how →</span></span></a>' for i, (s, t, _) in enumerate(DOS, 1))}</div>
+<p class="more"><b>The apps that help:</b> <a href="/protect/apps/">recommended apps</a></p>
+''', 'Seven things every Australian should do to stay safe online: passwords, two-step sign-in, updates, cards, email aliases, footprint and social media.')
 
-<section class="section" id="apps"><h2>Apps we recommend</h2>
-<p class="intro">Free apps we use ourselves. Nobody pays us to list them, and we don’t earn anything if you sign up.</p>
-{app_rows('bitwarden', 'ente', 'simplelogin', 'signal')}
-<div class="cta"><a class="btn" href="/protect/apps/">See all recommended apps</a></div>
-</section>
+    spage('guides/', 'If something goes wrong', 'Step-by-step guides, in plain English. Something happening right now? <a href="/protect/help/">Get help first</a>.', f'''
+<div class="cards grid2">{''.join(f'<a class="card linkcard" href="/protect/{s}/"><h3>{e(t)}</h3><p>{e(GUIDE_MORE[s])}</p>{NEXT}</a>' for s, t, _ in GUIDES)}</div>
+''', 'Plain-English guides for Australians: what to do after a scam, a data breach or a stolen phone number, and your privacy rights.')
 
-<section class="section" id="contacts"><h2>Who to contact</h2>
-<p class="intro">Official, free services.</p>
+    def item(key, name, where, text):
+        return f'<li><a href="{L[key]}">{name}</a> <span class="where">{where}</span><p>{text}</p></li>'
+    spage('contacts/', 'Who to contact', 'Official, free Australian services.', f'''
 <div class="cards grid2">
 <div class="card"><h3>Report it</h3><ul class="links">
 {item('reportcyber', 'ReportCyber', 'cyber.gov.au', 'Report online crime to police: hacking, online fraud, threats.')}
@@ -934,31 +1063,19 @@ def protect_home():
 {item('acsc', 'ACSC alerts', 'cyber.gov.au', 'Free emails from the government when there’s a threat you need to act on.')}
 </ul></div>
 </div>
-</section>
+''', 'Official Australian services to report scams and cybercrime, complain about privacy, protect your credit and check a business.')
 
-<section class="section" id="learn"><h2>Learn more</h2>
-<p class="intro">Where we go to learn and keep up. All free.</p>
-<div class="cards two">
-<div class="card"><h3>Guides and courses</h3><ul class="plain">
-<li>{a('acsc', 'cyber.gov.au')}, guides from the Australian Signals Directorate</li>
-<li>{a('esafety_guide', 'The eSafety Guide')}, privacy settings for every common app</li>
-<li>{a('ssd', 'Surveillance Self-Defense')}, from the Electronic Frontier Foundation</li>
-<li>{a('pg', 'Privacy Guides')}</li>
-<li>{a('techlore', 'Techlore')}, videos and the free Go Incognito course</li>
-<li>{a('choice', 'CHOICE')}, on privacy and scams</li></ul></div>
-<div class="card"><h3>News, podcasts and rights groups</h3><ul class="plain">
-<li>{a('troy', 'Troy Hunt')}, {a('itnews', 'iTnews')} and {a('cyberdaily', 'Cyber Daily')}, from Australia</li>
-<li>{a('bleeping', 'BleepingComputer')} and {a('krebs', 'Krebs on Security')}</li>
-<li>{a('risky', 'Risky Business')}, an Australian security podcast</li>
-<li>{a('efa', 'Electronic Frontiers Australia')} and {a('drw', 'Digital Rights Watch')}</li></ul></div>
+    spage('learn/', 'Learn more', 'Free guides and courses worth your time.', f'''
+<div class="cards grid2">
+<div class="card"><h3>Guides and courses</h3><ul class="links">
+{item('acsc', 'cyber.gov.au', 'Australian Signals Directorate', 'The government’s own guides to staying secure, in plain English.')}
+{item('esafety_guide', 'The eSafety Guide', 'esafety.gov.au', 'Privacy settings and reporting for every common app, game and site.')}
+{item('ssd', 'Surveillance Self-Defense', 'ssd.eff.org', 'Clear guides from the Electronic Frontier Foundation.')}
+{item('techlore', 'Techlore', 'techlore.tech', 'Videos, and the free Go Incognito course.')}
+{item('choice', 'CHOICE', 'choice.com.au', 'Australia’s consumer group, on privacy and scams.')}
+</ul></div>
 </div>
-{CHECKED_NOTE}
-</section>
-</div>
-'''
-    page('/protect/', 'Stay safe online: Plenty Software',
-         'Plain-English privacy and security help for all Australians: where to start, who to call, where to report, '
-         'and what to do after a data breach, scam or hack.', 'protect', body)
+''', 'Free guides and courses on privacy and security worth your time, starting with Australian ones.')
 
 
 EGGS = '''<h2>Don’t keep all your eggs in one basket</h2>
@@ -971,23 +1088,56 @@ def protect_pages():
     protect_home()
 
     gpage('apps', 'Recommended apps',
-          'Free apps we use and trust. Nobody pays us to list them, and we don’t earn anything if you sign up.',
+          'Free and trustworthy apps we recommend, in plain English. Nobody pays us to list them, and we don’t earn '
+          'anything if you sign up. Where we have a favourite, it says “Our pick”.',
           f'''
 <h2>Passwords</h2>
 <p>One app remembers every password, so every account gets its own. <a href="/protect/passwords/">How to use a password manager</a>.</p>
 {app_rows('bitwarden', 'protonpass', 'keepassxc')}
+<div class="group-note"><p><b>Bitwarden and email aliases:</b> Bitwarden doesn’t make aliases itself, but link it to SimpleLogin or addy.io and it can make a new alias for you every time you sign up somewhere.</p></div>
 <h2>Two-step codes</h2>
 <p>An app that makes the 6-digit codes for two-step sign-in. <a href="/protect/two-factor/">How two-step sign-in works</a>.</p>
 {app_rows('ente', 'protonauth', 'bwauth')}
-{EGGS}
+<div class="group-note"><p><b>Don’t keep all your eggs in one basket.</b> Keep your codes in a different app, from a different company, to your password manager. For example: Bitwarden for passwords, Ente Auth for codes.</p></div>
+<h2>Email</h2>
+<p>Your email can reset every other account, so it matters most. These don’t read your mail to sell you ads.</p>
+{app_rows('protonmail', 'tuta', 'fastmail')}
 <h2>Email aliases</h2>
 <p>A different email address for every shop, all landing in your normal inbox. <a href="/protect/email-aliases/">How email aliases work</a>.</p>
 {app_rows('simplelogin', 'addy')}
-<p>Using Proton Pass? It can make aliases too, so you may not need a separate one.</p>
+<div class="group-note"><p>Using Proton Pass or Proton Mail? They can make aliases too, so you may not need a separate one.</p></div>
 <h2>Messages and calls</h2>
-<p>For chatting with family and friends without a social media company reading along. <a href="/protect/social-media/">More about social media</a>.</p>
-{app_rows('signal')}
-''', 'The free privacy and security apps we recommend: password managers, authenticator apps, email aliases and messaging.',
+<p>For chatting with family and friends without a social media company reading along. Start with Signal: it’s the easiest to get everyone on. <a href="/protect/social-media/">More about social media</a>.</p>
+{app_rows('signal', 'simplex', 'briar')}
+<h2>Web browsers</h2>
+<p>Your browser sees everything you do online. These block tracking instead of profiting from it.</p>
+{app_rows('brave', 'firefox')}
+<h2>Ad and tracker blockers</h2>
+<p>Add one to your browser to stop ads, trackers and many scam pages. Brave already has this built in.</p>
+{app_rows('adguard', 'ublock')}
+<h2>Search engines</h2>
+<p>Search without building a profile of everything you look up. Set one as the default in your browser.</p>
+{app_rows('bravesearch', 'ddg')}
+<h2>VPNs</h2>
+<p>A VPN hides what you do online from your internet provider and from public Wi-Fi, and hides where you are from websites.</p>
+{app_rows('protonvpn', 'windscribe', 'ivpn', 'mullvad')}
+<div class="group-note"><p><b>What a VPN won’t do:</b> it doesn’t make you anonymous, and it can’t stop tracking by sites you’re signed in to, like Facebook or Google.</p><p><b>Avoid other free VPNs.</b> Many make their money from your data, which is the opposite of the point.</p></div>
+<h2>Cloud storage</h2>
+<p>Somewhere to keep your files and photos that the storage company can’t look through.</p>
+{app_rows('protondrive', 'cryptomator')}
+<h2>App stores</h2>
+<p>An Android app store for open-source apps, with no account and no ads. <a href="/download/">How to get F-Droid</a>.</p>
+{app_rows('fdroid')}
+<h2>Removing your details from data brokers</h2>
+<p>Data brokers collect and sell people’s names, addresses, phone numbers and more. You can ask each one to remove you, or pay a service to do it for you.</p>
+{app_rows('optery')}
+<h2>DNS: for the more technical</h2>
+<p>DNS is the internet’s phone book. It turns a website’s name into the address your device connects to. By default your internet provider does this, so it can see every site you visit. These free alternatives also block known scam and malware sites. Set one on your phone (Android: Settings, then Private DNS) or on your home router.</p>
+{app_rows('adguarddns', 'quad9')}
+<h2>Find more apps</h2>
+<p>Looking for something we haven’t listed?</p>
+{app_rows('alternativeto')}
+''', 'The free, privacy-friendly apps we recommend: passwords, two-step codes, email, messaging, browsers, blockers, search, VPNs, cloud storage and more.',
           ('passwords', 'two-factor', 'email-aliases'))
 
     gpage('passwords', 'Use a password manager',
@@ -1082,11 +1232,18 @@ def protect_pages():
     ('If it’s ever stolen', 'Lock or cancel it in your banking app. Your main account was never exposed.'),
 ])}
 <h2>Option 2: your bank’s virtual or single-use cards</h2>
-<p>Some Australian banks can make a separate card number in their app just for online shopping. Some are single-use: they stop working after one purchase, so a stolen number is useless. Bankwest is one example ({a('bankwest_vc', 'Bankwest virtual cards')}). Ask your own bank, or look in its app, for “virtual card”.</p>
+<p>Some Australian banks can make a separate card number in their app just for online shopping. Some are single-use: they stop working after one purchase, so a stolen number is useless. Look in your banking app for “virtual card”, or ask your bank.</p>
+<p>Your bank already sees your spending, so this doesn’t hand your details to anyone new.</p>
 <h2>Option 3: Apple Pay or Google Pay at the checkout</h2>
 <p>Where a shop offers them, Apple Pay and Google Pay pay with a stand-in number instead of your real card number. Set them up in your phone’s wallet app.</p>
-<h2>Option 4: PayPal, if you’d rather a known name</h2>
+<p>But Apple and Google then keep a record of your purchases too. Google’s own notice says it collects the date, time and amount of each payment, and the shop’s location and description, and can get information about you from other companies. Read their privacy statements: {a('applepay_privacy', 'Apple Pay and privacy')} · {a('gpay_privacy', 'Google Payments privacy notice')}.</p>
+<h2>Option 4: PayPal</h2>
 <p>With PayPal, the shop never sees your card number. But PayPal itself collects a lot about you. Its own {a('paypal_privacy', 'privacy statement')} says it may work out things like your income, shopping habits and creditworthiness, can get information about you from data brokers, and shares information with advertising and marketing partners. It works, but it isn’t private.</p>
+<h2>Don’t save your card with checkout services</h2>
+<p>When you check out as a guest, some shops offer to save your details with a separate service, with a button like “Save my info for faster checkout” or “Pay with Link”. <b>Say no.</b> That company then holds your card, address, email and phone number, ready for every shop that uses it. It’s one more place for your details to leak, and one more record of everything you buy.</p>
+<ul><li><b>Link</b>, from Stripe ({a('stripe_link', 'what Link is')})</li>
+<li><b>Shop Pay</b>, from Shopify ({a('shop_pay', 'what Shop Pay is')})</li>
+<li><b>Click to Pay</b>, from Visa and Mastercard ({a('click_to_pay', 'what Click to Pay is')}). It hides your card number from the shop, but some banks sign you up automatically. Check your banking app for Click to Pay and turn it off if you don’t want it.</li></ul>
 <h2>Avoid buy now, pay later</h2>
 <p>Buy now, pay later services are another company holding your details and your spending habits, and late fees add up. Use a card instead.</p>
 <h2>Good to know</h2>
@@ -1115,7 +1272,7 @@ def protect_pages():
 <p>Keep your real address for people you know, your bank and the government.</p>
 <h2>What we recommend</h2>
 {app_rows('simplelogin', 'addy')}
-<p>Using Proton Pass? It can make aliases too, so you may not need a separate one.</p>
+<p>Using Proton Pass or Proton Mail? They can make aliases too, so you may not need a separate one. Using Bitwarden? Link it to SimpleLogin or addy.io and it can make a new alias for you every time you sign up somewhere.</p>
 {more(('hibp', 'Have I Been Pwned: see which of your emails have leaked'))}
 ''', 'What email aliases are, why they protect you, and the free services we recommend.',
           ('less-online', 'passwords', 'apps'))
