@@ -8,7 +8,7 @@ import html
 import os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
-CSS = '/site.css?v=20261210t2'
+CSS = '/site.css?v=20261210w3'
 JS = '/a11y.js?v=20261209t'
 e = html.escape
 
@@ -794,7 +794,7 @@ APPS = {
                    'Encrypted email from Switzerland, with a free plan. Pairs with SimpleLogin, which Proton owns.'),
     'tuta': ('Tuta', 'tuta.png', 'https://tuta.com/', 'tuta.com',
              'Encrypted email from Germany, with a free plan. Open source.'),
-    'fastmail': ('Fastmail', None, 'https://www.fastmail.com/', 'fastmail.com',
+    'fastmail': ('Fastmail', 'fastmail.svg', 'https://www.fastmail.com/', 'fastmail.com',
                  'Paid email with no ads, made in Melbourne. Not end-to-end encrypted like the other two, but fast, private and easy to move to.'),
     'brave': ('Brave', 'brave.png', 'https://brave.com/', 'brave.com',
               'A web browser that blocks ads and trackers out of the box. Feels just like Chrome, on phone and computer.'),

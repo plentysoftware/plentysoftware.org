@@ -72,7 +72,7 @@ code{font-family:var(--mono);font-size:.85em}
 .iconbtn svg{width:22px;height:22px}
 .menu-btn{display:none}
 .top-tools{display:flex;align-items:center;gap:.5rem}
-@media (max-width:1060px){
+@media (max-width:1180px){
   .menu-btn{display:inline-flex;border-radius:12px}
   .nav{display:none;position:absolute;top:100%;left:1rem;right:1rem;flex-direction:column;align-items:stretch;gap:0;padding:.75rem;border-radius:20px;background:var(--panel);border:1px solid var(--edge);box-shadow:0 24px 60px rgba(0,0,0,.5)}
   .nav.open{display:flex}
@@ -502,3 +502,20 @@ h1,h2,h3{color:#F3F6F4}
 .plogo.big{margin-bottom:1.4rem}
 .plogo.big img{width:96px;height:96px;border-radius:24px}
 .btn.red{background:#C5221F;color:#fff}.btn.red:hover{filter:brightness(1.12)}
+
+/* Wider on computers: more on each screen and less scrolling. Phones and tablets keep the single column. */
+.wrap{max-width:1440px}
+.narrow{max-width:1120px}
+.lede{max-width:50rem}
+.section>.wrap>p.muted,.section .intro{max-width:64rem}
+.gside{flex:0 1 19rem}
+@media (min-width:1300px){.wrap{padding:0 3rem}}
+@media (min-width:1100px){
+  .approws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  .approws .approw{flex-wrap:wrap;align-content:flex-start}
+  .approws .approw .site{width:100%;padding-left:calc(48px + 1rem)}
+  .prose .gsteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prose .gsteps li{margin:0}
+  .prose .nolist{columns:2;column-gap:2.5rem}
+  .prose .nolist li{break-inside:avoid}
+}

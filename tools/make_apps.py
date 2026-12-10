@@ -122,6 +122,14 @@ BETA = ('<div class="betabar" role="note">' + mp.WARN_ICON + '<span><b>Beta rele
 CSS_LINK = ''
 # /site.css takes the browser's spacing off paragraphs; the apps stylesheet counts on it, so it's put back first.
 RESTORE = '.pa main p{margin:1em 0}'
+# Wider on computers, like the rest of the site: more on each screen, less scrolling. Phones keep one column.
+WIDE = ('.pa main .wrap{max-width:1440px}.pa main .narrow{max-width:1440px}.pa main .intro{max-width:64rem}'
+        '.pa main .features{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}'
+        '@media (min-width:1300px){.pa main .wrap{padding:0 3rem}.pa main .section.wrap{padding:3.5rem 3rem}}'
+        '@media (min-width:1100px){'
+        '.pa main .qas,.pa main .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;align-items:start}'
+        '.pa main .qas .qa,.pa main .faq details{margin:0}'
+        '.pa main .libs{grid-template-columns:repeat(3,minmax(0,1fr))}}')
 # The Plenty Apps bar and the beta notice sit inside <main>, so they're set back to this site's own look here.
 KEEP = ('.pa main .sn-title{color:#F3F6F4}.pa main .sn-links a{color:#B9C6D8}.pa main .sn-links a:hover{color:#3DDC97}'
         '.pa main .sn-links a[aria-current=page]{color:#F3F6F4}.pa main .betabar a{color:#fff}')
@@ -202,7 +210,7 @@ def main():
     ms.make_credits()
     ms.make_help()
     full = '/* Plenty Apps pages: made by tools/make_apps.py from plenty-fdroid/tools/site.css. Don\'t edit by hand. */\n' + \
-        RESTORE + '\n' + css + '\n' + KEEP + '\n' + style_rules() + '\n'
+        RESTORE + '\n' + css + '\n' + KEEP + '\n' + WIDE + '\n' + style_rules() + '\n'
     v = hashlib.sha256(full.encode()).hexdigest()[:8]
     with open(os.path.join(OUT, 'apps.css'), 'w') as f:
         f.write(full)
