@@ -8,7 +8,7 @@ import html
 import os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
-CSS = '/site.css?v=20261210r'
+CSS = '/site.css?v=20261210s'
 JS = '/a11y.js?v=20261209t'
 e = html.escape
 
@@ -156,7 +156,7 @@ def home():
 
 <div class="wrap">
 <section class="connect-band protect-band" aria-labelledby="band-protect">
-<span class="shield" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+<span class="plogo"><img src="/brand/plenty-protect.svg" alt="" width="84" height="84"></span>
 <div class="txt">
 <p class="eyebrow">Privacy Tools · For all Australians</p>
 <h2 id="band-protect">Stay safe online</h2>
@@ -698,6 +698,7 @@ def apps_moved():
 # thought about this before. Only link to official or Australian sources, and re-check every phone number,
 # link and fact before changing them (see CHECKED).
 CHECKED = 'December 2026'
+PROTECT_LOGO = '<img src="/brand/plenty-protect.svg" alt="" width="{0}" height="{0}">'
 SHIELD = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
           'stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/>'
           '<path d="M9 12l2 2 4-4"/></svg>')
@@ -712,6 +713,13 @@ L = {
     'esafety_report': 'https://www.esafety.gov.au/report',
     'esafety_guide': 'https://www.esafety.gov.au/key-topics/esafety-guide',
     'acma': 'https://www.acma.gov.au/',
+    'acma_sms': 'https://www.acma.gov.au/articles/2024-09/scam-alert-5-most-common-sms-impersonation-scams',
+    'ato_scams': 'https://www.ato.gov.au/General/Online-services/Identity-security-and-scams/Scam-alerts/',
+    'cyber_wifi': 'https://www.cyber.gov.au/protect-yourself/staying-secure-online/secure-your-wifi-and-router',
+    'beconnected': 'https://beconnected.esafety.gov.au/',
+    'esafety_seniors': 'https://www.esafety.gov.au/seniors',
+    'esafety_parents_age': 'https://www.esafety.gov.au/parents/social-media-age-restrictions',
+    'esafety_getready': 'https://www.esafety.gov.au/parents/social-media-age-restrictions/get-ready-guide',
     'dnc': 'https://www.donotcall.gov.au/',
     'oaic': 'https://www.oaic.gov.au/',
     'oaic_complain': 'https://www.oaic.gov.au/privacy/privacy-complaints',
@@ -820,7 +828,7 @@ APPS = {
                     'Encrypted cloud storage for files and photos, with a free plan. Only you can open your files.'),
     'cryptomator': ('Cryptomator', 'cryptomator.png', 'https://cryptomator.org/', 'cryptomator.org',
                     'Locks your files before they go into Google Drive, OneDrive or Dropbox, so those companies can’t read them. Free on computers.'),
-    'fdroid': ('F-Droid', 'fdroid.svg', 'https://f-droid.org/', 'f-droid.org',
+    'fdroid': ('F-Droid', 'fdroid.png', 'https://f-droid.org/', 'f-droid.org',
                'Free app store for Android with only open-source apps. No account, no ads. It’s how you get our apps.'),
     'optery': ('Optery', None, 'https://www.optery.com/', 'optery.com',
                'Paid service that asks data brokers to remove your details, including Australian broker sites. Has a free scan.'),
@@ -872,6 +880,10 @@ GUIDES = [
     ('data-breach', 'A company leaked my details', 'What matters after a data breach, and what to do.'),
     ('sim-swap', 'Lock your phone number', 'Stop someone moving your number to their phone.'),
     ('your-rights', 'Your privacy rights in Australia', 'What companies must do, and how to complain.'),
+    ('spot-a-scam', 'How to spot a scam', 'The scams Australians get most, and the warning signs.'),
+    ('home-wifi', 'Secure your home Wi-Fi', 'Lock down the box that connects your whole house.'),
+    ('older-family', 'Helping older family members', 'A checklist to sit down and do together.'),
+    ('kids-online', 'Kids and teens online', 'The under-16 social media rules, and what still matters.'),
 ]
 OTHER = [('apps', 'Recommended apps', '')]
 NEXT = '<span class="go">Read more →</span>'
@@ -891,7 +903,7 @@ def subnav(current):
     links = ''.join(f'<a href="/protect/{h}"{" aria-current=\"page\"" if h == current else ""}>{e(t)}</a>'
                     for h, t in PT_NAV)
     return (f'<nav class="subnav" aria-label="Privacy Tools"><div class="wrap">'
-            f'<a class="sn-title" href="/protect/">{SHIELD}Privacy Tools</a><div class="sn-links">{links}</div></div></nav>')
+            f'<a class="sn-title" href="/protect/">{PROTECT_LOGO.format(24)}Privacy Tools</a><div class="sn-links">{links}</div></div></nav>')
 
 
 URGENT_SIDE = (f'<div class="card urgent"><h3>Something wrong right now?</h3><p>Scammed or hacked: Australian Cyber '
@@ -962,6 +974,10 @@ GUIDE_MORE = {
     'data-breach': 'Find out what was taken, watch for the scams that follow, and what to do if ID or card details were in it.',
     'sim-swap': 'How criminals steal your phone number to get your text codes, the signs, and how to lock it with your phone company.',
     'your-rights': 'What the Privacy Act covers, what you can ask a company for, and how to complain to the OAIC.',
+    'spot-a-scam': 'Fake parcel, toll, myGov and bank texts, Marketplace PayID scams, “your computer has a virus” calls, romance and investment scams.',
+    'home-wifi': 'Change the passwords, turn on updates, and give visitors and smart gadgets their own guest network.',
+    'older-family': 'Updates, passwords, a family code word, and the free Be Connected courses. Do it together over a cuppa.',
+    'kids-online': 'What changed on 10 December 2025, which apps are affected, and how to keep kids safe on the ones they still use.',
 }
 
 
@@ -969,7 +985,7 @@ def protect_home():
     tiles = [
         ('help/', 'Help now', 'Something wrong right now? Who to call first, with phone numbers and websites.', True),
         ('start/', 'Do these now', 'Seven things to do over a weekend, before anything goes wrong.', False),
-        ('guides/', 'If something goes wrong', 'Step-by-step guides for scams, data breaches, stolen phone numbers and your rights.', False),
+        ('guides/', 'If something goes wrong', 'Step-by-step guides: spotting scams, after a scam or breach, home Wi-Fi, older family, kids online and more.', False),
         ('apps/', 'Recommended apps', 'Free, trustworthy apps for passwords, email, browsing, messaging and more.', False),
         ('contacts/', 'Who to contact', 'Official Australian services for reporting, your rights and your credit.', False),
         ('learn/', 'Learn more', 'Free guides and courses worth your time.', False),
@@ -979,7 +995,7 @@ def protect_home():
     body = f'''{subnav('')}
 <section class="hero"><div class="wrap ptop">
 <div class="hero-text">
-<span class="shield big" aria-hidden="true">{SHIELD}</span>
+<span class="plogo big">{PROTECT_LOGO.format(96)}</span>
 <p class="eyebrow">Privacy Tools · For all Australians</p>
 <h1>Stay safe online</h1>
 <p class="tagline-p">{TAGLINE}</p>
@@ -1019,6 +1035,22 @@ def protect_home():
 <div class="hcard"><h3>Someone is sharing, or threatening to share, images of you</h3><p>Report it to the eSafety Commissioner. They can help get it taken down.</p>{webbtn('esafety_report', 'esafety.gov.au/report')}</div>
 <div class="hcard"><h3>In danger right now?</h3><p>Call <b>000</b>.</p><p>Struggling after a scam? Lifeline is there any time on <a href="tel:131114">13 11 14</a>.</p>{webbtn('lifeline', 'lifeline.org.au')}</div>
 </div>
+</section>
+<section class="section"><h2>What scammers say</h2>
+<p class="intro">If you hear any of these, it’s a scam. Hang up, and call back on a number you’ve found yourself.</p>
+<div class="cards grid2">
+<div class="card"><ul class="plain">
+<li>“Your account’s been hacked. Move your money to a safe account.”</li>
+<li>“Read me the code we just texted you.”</li>
+<li>“Your computer has a virus. Let me connect to fix it.”</li>
+<li>“Pay with gift cards, crypto or a bank transfer.”</li></ul></div>
+<div class="card"><ul class="plain">
+<li>“You’re owed a refund. Just pay a small fee first.”</li>
+<li>“Act now or you’ll be fined, cut off or arrested.”</li>
+<li>“Hi Mum, I’ve got a new number. Can you help me pay a bill?”</li>
+<li>“Don’t tell your bank. They’ll only slow it down.”</li></ul></div>
+</div>
+<p class="more"><b>More:</b> <a href="/protect/spot-a-scam/">how to spot a scam</a></p>
 </section>
 <section class="section"><h2>Once you’re safe</h2>
 <div class="cards">{''.join(f'<a class="card linkcard" href="/protect/{s}/"><h3>{e(t)}</h3><p>{e(GUIDE_MORE[s])}</p>{NEXT}</a>' for s, t, _ in GUIDES)}</div>
@@ -1160,6 +1192,14 @@ def protect_pages():
 <h2>Good to know</h2>
 <ul><li>Your browser’s built-in password saving is better than nothing, but a password manager works across every browser and device.</li>
 <li>Turn on <a href="/protect/two-factor/">two-step sign-in</a> for the password manager itself, using a code app from a different company.</li></ul>
+<h2>Moving your passwords out of your browser</h2>
+<p>If Chrome, Safari or Firefox has been saving your passwords, you can bring them all across. Export them from the browser, use the import option in the password manager’s settings, then delete the exported file straight away and turn off password saving in the browser.</p>
+<h2>Common mistakes</h2>
+<ul><li>Using the same password with a small change, like <i>Footy2025</i> then <i>Footy2026</i>. Criminals try those first.</li>
+<li>Keeping your main password in your notes app or an email to yourself.</li>
+<li>Sending passwords by text or email. Most password managers can share them safely instead.</li></ul>
+<h2>If you forget your main password</h2>
+<p>A good password manager can’t get it back for you. That’s what keeps your passwords safe from everyone else, the company included. So write your main password on paper, keep it somewhere safe at home, and tell someone you trust where it is.</p>
 {more(('acsc', 'cyber.gov.au: passphrases and password managers'))}
 ''', 'How a password manager keeps you safe, and the free ones we recommend.', ('two-factor', 'apps'))
 
@@ -1189,6 +1229,15 @@ def protect_pages():
 <h2>What we recommend</h2>
 {app_rows('ente', 'protonauth', 'bwauth')}
 {EGGS}
+<h2>Common mistakes</h2>
+<ul><li><b>Giving your code to someone who calls.</b> No real bank, government department or company will ever ring and ask for it. That’s always a scam.</li>
+<li><b>Tapping “Yes, it’s me” on a sign-in request you didn’t start.</b> If your phone asks whether you’re signing in and you’re not, tap No and change that password.</li>
+<li><b>Not saving the backup codes.</b> Without them, a lost phone can lock you out for good.</li></ul>
+<h2>myGov</h2>
+<p>myGov lets you sign in with a passkey or Digital ID instead of a password and text code. Both are safer against fake myGov pages. Set one up in your myGov sign-in settings.</p>
+<h2>If you lose your phone</h2>
+<ul><li>Sign in with one of your saved backup codes, then set two-step sign-in up again on your new phone.</li>
+<li>If your authenticator app backs up (Ente Auth and Proton Authenticator both can), sign in to it on the new phone and your codes come back.</li></ul>
 {more(('acsc', 'cyber.gov.au: turn on multi-factor authentication'))}
 ''', 'What two-step sign-in is, why text codes are the weakest, and the free authenticator apps we recommend.',
           ('passwords', 'sim-swap', 'apps'))
@@ -1215,6 +1264,12 @@ def protect_pages():
 <ul><li>Your web browser updates itself when you close it and open it again. Don’t leave it open for weeks.</li>
 <li>If your phone no longer gets updates, it’s time to think about a new one, especially if you bank on it.</li>
 <li>Only update from the app store or the phone’s own settings. A pop-up on a website saying you need an update is a scam.</li></ul>
+<h2>Don’t forget the other gadgets</h2>
+<p>Your Wi-Fi router, smart TV, security cameras, video doorbell and smart speakers all need updates too, and they’re easy to forget. Turn on automatic updates in each one’s app or settings. For the router, see <a href="/protect/home-wifi/">secure your home Wi-Fi</a>.</p>
+<h2>Common mistakes</h2>
+<ul><li>Tapping “Remind me later” for weeks. Update overnight while you’re asleep instead.</li>
+<li>Keeping an old phone or tablet that no longer gets updates and still using it for banking or email.</li>
+<li>Downloading apps from links in texts or emails. Only use the official app store.</li></ul>
 {more(('acsc', 'cyber.gov.au: update your devices'))}
 ''', 'How to keep Android, iPhone, Windows, Mac and Linux up to date, step by step.', ('passwords', 'two-factor'))
 
@@ -1250,6 +1305,12 @@ def protect_pages():
 <ul><li>Never type card details into a page you opened from a link in an email or text. Go to the shop’s website yourself.</li>
 <li>Don’t let websites save your card unless you really need them to.</li>
 <li>Check your bank statements every month. Call your bank on the number on your card about anything you don’t recognise.</li></ul>
+<h2>Red flags when you pay</h2>
+<ul><li><b>They want gift cards, crypto or a bank transfer.</b> Real shops take cards. Those three are almost impossible to get back.</li>
+<li><b>A price that’s too good to be true.</b> Fake shops copy real ones and slash the prices.</li>
+<li><b>Buying from a stranger on Marketplace or Gumtree.</b> Pay when you pick it up and can see it, not before. See <a href="/protect/spot-a-scam/">how to spot a scam</a>.</li></ul>
+<h2>If something goes wrong</h2>
+<p>Call your bank straight away on the number on your card. If you paid by card, your bank can sometimes reverse the payment (called a chargeback). The sooner you ask, the better your chances.</p>
 {more(('moneysmart', 'Moneysmart'), ('scamwatch', 'Scamwatch: online shopping scams'))}
 ''', 'Why you should shop online with a separate card, virtual card or wallet, and why PayPal isn’t private.',
           ('email-aliases', 'scammed'))
@@ -1273,6 +1334,9 @@ def protect_pages():
 <h2>What we recommend</h2>
 {app_rows('simplelogin', 'addy')}
 <p>Using Proton Pass or Proton Mail? They can make aliases too, so you may not need a separate one. Using Bitwarden? Link it to SimpleLogin or addy.io and it can make a new alias for you every time you sign up somewhere.</p>
+<h2>Common mistakes</h2>
+<ul><li>Using an alias for your bank or myGov. Keep your real address for those, so you never miss something important.</li>
+<li>Forgetting which alias you used. Save it with the login in your password manager and you’ll always know.</li></ul>
 {more(('hibp', 'Have I Been Pwned: see which of your emails have leaked'))}
 ''', 'What email aliases are, why they protect you, and the free services we recommend.',
           ('less-online', 'passwords', 'apps'))
@@ -1308,6 +1372,8 @@ def protect_pages():
 <p>In Australia, there’s no general right to make a company delete your details just because you asked. The law says companies must destroy your information once they no longer need it, but they decide what they need. Many small businesses (under $3 million a year) don’t have to follow the Privacy Act at all.</p>
 <p><b>Ask anyway.</b> Many companies will do it when asked. More about <a href="/protect/your-rights/">your privacy rights</a>.</p>
 {more(('oaic', 'OAIC: your privacy rights'))}
+<h2>People search and data broker sites</h2>
+<p>Data brokers collect names, addresses, phone numbers and ages from all over the place, and sell them. You can ask each site to remove you, or pay a service to do it for you. See <a href="/protect/apps/">recommended apps</a> for one that covers Australian broker sites.</p>
 <h2>And your social media</h2>
 <p>Social media is the biggest footprint most people have. <a href="/protect/social-media/">Lock down your social media</a>.</p>
 ''', 'Why you should stop signing up for rewards programs, newsletters and store accounts, and how to delete what’s already out there.',
@@ -1387,6 +1453,8 @@ def protect_pages():
 <h2>Platform by platform</h2>
 <p>Settings move around, so each one links to the platform’s own help page and to the eSafety Commissioner’s guide.</p>
 <div class="plats">{plats}</div>
+<h2>Fake profiles and romance scams</h2>
+<p>Scammers make fake profiles, often with stolen photos, and spend weeks building trust before asking for money or an “investment”. If someone you’ve never met in person asks for money, gift cards or crypto, it’s a scam, every time. See <a href="/protect/spot-a-scam/">how to spot a scam</a>.</p>
 {more(('esafety_guide', 'The eSafety Guide: every common app'), ('esafety_report', 'eSafety: report online harm'))}
 ''', 'How to stop strangers piecing your life together on Facebook, Instagram, Snapchat, TikTok and more, in plain English.',
           ('less-online', 'two-factor', 'apps'))
@@ -1470,6 +1538,101 @@ def protect_pages():
 {more(('oaic', 'OAIC'), ('oaic_complain', 'OAIC: privacy complaints'))}
 ''', 'Your rights under Australia’s Privacy Act, in plain English, and how to complain.',
           ('less-online', 'data-breach'))
+
+
+    gpage('spot-a-scam', 'How to spot a scam',
+          'Scammers pretend to be companies and people you trust. Once you know the signs, most scams are easy to spot.',
+          f"""
+<h2>The three warning signs</h2>
+<ul class="nolist">
+<li><b>It came out of the blue.</b> A text, email, call or message you weren’t expecting.</li>
+<li><b>It’s urgent.</b> There’s a deadline, or something bad happens if you don’t act now.</li>
+<li><b>It’s about money.</b> A refund or prize you’re owed, or a fine, debt or threat.</li>
+</ul>
+<p>Two or more of these? Stop. Don’t click, don’t reply, and don’t call any number in the message. Look up the real contact details yourself.</p>
+<h2>Texts pretending to be someone you know</h2>
+<p>These are the fake texts Australians report most:</p>
+<ul class="nolist">
+<li><b>Parcel delivery.</b> Australia Post, DHL or Amazon, asking you to pay a small fee or update your address.</li>
+<li><b>Toll roads.</b> Linkt or another toll company, saying you owe money.</li>
+<li><b>Government.</b> myGov, the ATO or Medicare, offering a refund or asking you to update your details.</li>
+<li><b>Your bank.</b> Saying there’s a problem with your account, with a link to “fix” it.</li>
+<li><b>“Hi Mum” or “Hi Dad”.</b> A family member with a “new number” who needs money for a bill.</li>
+</ul>
+<p>myGov and the ATO never send links by text or email to sign in. If you’re not sure, call the ATO on <a href="tel:1800008540">1800 008 540</a>, or Services Australia’s scam line on <a href="tel:1800941126">1800 941 126</a>.</p>
+<p>Since July 2026, texts using a business or government name that isn’t registered can show as <b>Unverified</b>. Treat those as scams.</p>
+{more(('acma_sms', 'ACMA: the most common scam texts'), ('ato_scams', 'ATO: scam alerts'))}
+<h2>Selling on Facebook Marketplace or Gumtree</h2>
+<p>A “buyer” says they’ve paid you with PayID, then you get an email saying you need to pay a fee to upgrade your account, or that they “overpaid” and you need to send money back. <b>It’s fake.</b> PayID never emails or texts you, and it never charges a fee. Check your banking app: if the money isn’t there, you haven’t been paid.</p>
+<h2>“Your computer has a virus”</h2>
+<p>A call or pop-up says your computer or internet is hacked, and asks you to install an app so they can fix it. Hang up. Never let a stranger connect to your computer or phone, whoever they say they are.</p>
+<h2>Romance and investment scams</h2>
+<p>Someone you’ve met online, or a “financial expert” on social media, offers love or guaranteed big returns, then asks for money or crypto. Never send money to anyone you haven’t met in person, and be very wary of any investment that sounds too good to be true.</p>
+<h2>After you’ve been scammed</h2>
+<p>Watch out for a second scam: people offering to get your money back for a fee. That’s the same trick again. See <a href="/protect/scammed/">I’ve been scammed: what now</a>.</p>
+{more(('scamwatch', 'Scamwatch'), ('moneysmart', 'Moneysmart'))}
+""", 'The scams Australians get most: fake parcel, toll, myGov and bank texts, PayID Marketplace scams, remote access, romance and investment scams.',
+          ('scammed', 'older-family', 'online-payments'))
+
+    gpage('home-wifi', 'Secure your home Wi-Fi',
+          'Your Wi-Fi router is the box everything in your house connects through. Locking it down takes about half an hour.',
+          f"""
+<h2>Before you start</h2>
+<p>You’ll need to sign in to your router’s settings. The sticker on the bottom of the router usually has the web address and the sign-in details. Some routers are set up through your internet company’s app instead.</p>
+<h2>Do these</h2>
+{steps([
+    ('Change the router’s sign-in password', 'The sign-in for the router’s settings is different to your Wi-Fi password. If it’s still the one printed on the sticker, change it to a long passphrase and save it in your password manager.'),
+    ('Change the Wi-Fi password and name', 'Use a long passphrase for the Wi-Fi password. Change the network name too, so it doesn’t give away the brand and model of your router.'),
+    ('Use the strongest security setting', 'In the Wi-Fi settings, choose WPA3. If your router doesn’t have it, choose WPA2.'),
+    ('Turn on automatic updates', 'Look for “firmware update” in the settings and turn on automatic updates if there’s an option. If there are no updates at all any more, it’s time for a new router.'),
+    ('Set up a guest network', 'Give visitors the guest Wi-Fi, so you never have to share your main password. Put smart TVs, cameras and other gadgets on it too, away from your phones and computers.'),
+    ('Turn off what you don’t use', 'Turn off “UPnP” and “remote management” unless you know you need them. They let things change your router’s settings without asking.'),
+])}
+<h2>Using public Wi-Fi</h2>
+<p>At cafes, airports and shopping centres, use your phone’s hotspot or a VPN for anything private, like banking. See <a href="/protect/apps/">recommended apps</a>.</p>
+{more(('cyber_wifi', 'cyber.gov.au: secure your Wi-Fi and router'))}
+""", 'How to secure your home Wi-Fi router in half an hour: passwords, WPA3, updates and a guest network for visitors and smart devices.',
+          ('updates', 'passwords'))
+
+    gpage('older-family', 'Helping older family members',
+          'Older Australians are targeted by scammers more than anyone. Sit down together with a cuppa and work through this list.',
+          f"""
+<h2>The checklist</h2>
+{steps([
+    ('Turn on automatic updates', 'On their phone, tablet and computer. See <a href="/protect/updates/">keep your phone, computer and apps updated</a>.'),
+    ('Sort out their passwords', 'A password manager is best. If that’s too much, a password book kept at home is far safer than using one password everywhere. Never keep it in their wallet or handbag.'),
+    ('Turn on two-step sign-in', 'Start with their email and their bank. See <a href="/protect/two-factor/">turn on two-step sign-in</a>.'),
+    ('Agree a family code word', 'Pick a word only your family knows. If someone calls or texts claiming to be family and asking for money, ask for the code word. Scammers won’t know it.'),
+    ('Teach the hang-up rule', 'Nobody real will mind being called back. If a call is about money, accounts or computers, hang up and call back on a number from a bill, card or official website.'),
+    ('Put the help numbers on the fridge', 'Their bank’s number from the back of the card, the Cyber Security Hotline 1300 292 371, IDCARE 1800 595 160, and your number.'),
+    ('Check their social media', 'Make their accounts private and talk about not accepting strangers. See <a href="/protect/social-media/">lock down your social media</a>.'),
+])}
+<h2>Free help in plain English</h2>
+<p>Be Connected is a free Australian Government program with online courses, videos and free classes at local community centres, made for older Australians and their families.</p>
+{more(('beconnected', 'Be Connected'), ('esafety_seniors', 'eSafety: advice for older Australians'))}
+""", 'A simple checklist to help older family members stay safe online, plus the free Be Connected courses and classes.',
+          ('spot-a-scam', 'two-factor', 'updates'))
+
+    gpage('kids-online', 'Kids and teens online',
+          'Australia’s social media rules changed on 10 December 2025. Here’s what changed, and what still matters for keeping kids safe.',
+          f"""
+<h2>What changed</h2>
+<p>Since 10 December 2025, many social media platforms aren’t allowed to let Australians under 16 have an account. They include Facebook, Instagram, Snapchat, TikTok, YouTube, X, Reddit, Threads, Twitch and Kick. eSafety keeps the up-to-date list.</p>
+<ul><li>It’s on the platforms to keep under-16s off, not on kids or parents. There are no penalties for families.</li>
+<li>Kids can still see public posts and videos that don’t need an account.</li>
+<li>Messaging apps, online games and some other services aren’t covered, so kids will still be online.</li></ul>
+{more(('esafety_parents_age', 'eSafety: social media age restrictions and your family'), ('esafety_getready', 'eSafety: get-ready guide for parents'))}
+<h2>What still matters</h2>
+{steps([
+    ('Keep talking', 'Ask what apps and games they use and who they talk to. Make it normal to tell you when something feels wrong, without fear of losing their phone.'),
+    ('Set up privacy settings together', 'On every app and game they use: private account, friends only, location off. See <a href="/protect/social-media/">lock down your social media</a>.'),
+    ('Keep devices in shared spaces', 'Especially for younger kids, and especially at night.'),
+    ('Talk about the big risks', 'Strangers who are too friendly, being asked for photos, and being threatened over photos already sent (sextortion). Tell them it’s never their fault and they can always come to you.'),
+    ('Know where to report', 'eSafety can help get cyberbullying and image-based abuse taken down, often fast.'),
+])}
+{more(('esafety_report', 'eSafety: report online harm'), ('esafety_guide', 'The eSafety Guide: every common app'))}
+""", 'What Australia’s under-16 social media rules mean for your family, and how to keep kids and teens safe on the apps they still use.',
+          ('social-media', 'older-family'))
 
 
 if __name__ == '__main__':

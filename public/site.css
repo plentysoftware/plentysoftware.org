@@ -496,3 +496,8 @@ h1,h2,h3{color:#F3F6F4}
 .brand{white-space:nowrap}
 .nav .prod{gap:1.1rem;padding:0 .9rem}
 .nav .about{padding:0 .7rem}
+.sn-title img{width:24px;height:24px;border-radius:7px}
+.plogo{flex:none;display:block}
+.plogo img{display:block;width:84px;height:84px;border-radius:22px}
+.plogo.big{margin-bottom:1.4rem}
+.plogo.big img{width:96px;height:96px;border-radius:24px}
