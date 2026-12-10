@@ -501,3 +501,4 @@ h1,h2,h3{color:#F3F6F4}
 .plogo img{display:block;width:84px;height:84px;border-radius:22px}
 .plogo.big{margin-bottom:1.4rem}
 .plogo.big img{width:96px;height:96px;border-radius:24px}
+.btn.red{background:#C5221F;color:#fff}.btn.red:hover{filter:brightness(1.12)}

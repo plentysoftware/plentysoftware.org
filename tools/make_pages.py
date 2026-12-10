@@ -8,7 +8,7 @@ import html
 import os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
-CSS = '/site.css?v=20261210s'
+CSS = '/site.css?v=20261210t2'
 JS = '/a11y.js?v=20261209t'
 e = html.escape
 
@@ -834,9 +834,9 @@ APPS = {
                'Paid service that asks data brokers to remove your details, including Australian broker sites. Has a free scan.'),
     'adguarddns': ('AdGuard DNS', 'adguard.svg', 'https://adguard-dns.io/', 'adguard-dns.io',
                    'Free DNS that blocks ads, trackers and known scam sites for your whole phone or home.'),
-    'quad9': ('Quad9', None, 'https://www.quad9.net/', 'quad9.net',
+    'quad9': ('Quad9', 'quad9.svg', 'https://www.quad9.net/', 'quad9.net',
               'Free DNS from a Swiss non-profit that blocks known scam and malware sites. Doesn’t block ads.'),
-    'alternativeto': ('AlternativeTo', None, 'https://alternativeto.net/', 'alternativeto.net',
+    'alternativeto': ('AlternativeTo', 'alternativeto.svg', 'https://alternativeto.net/', 'alternativeto.net',
                       'Search for any app and find alternatives. Run by its community, so check what you pick.'),
 }
 PICKS = {'bitwarden', 'ente', 'signal', 'protonmail', 'brave', 'bravesearch', 'protonvpn', 'protondrive', 'fdroid'}
@@ -1007,7 +1007,7 @@ def protect_home():
 <section class="help urgent-strip" aria-labelledby="help-h">
 <div class="txt"><h2 id="help-h">{WARN_ICON}Something wrong right now?</h2>
 <p class="sub">Scammed or hacked: <a href="tel:1300292371"><b>1300 CYBER1</b></a> (24/7) · ID stolen: <a href="tel:1800595160"><b>1800 595 160</b></a> · In danger: <b>000</b></p></div>
-<a class="btn" href="/protect/help/">Get help now</a>
+<a class="btn red" href="/protect/help/">Get help now</a>
 </section>
 
 <section class="section"><h2>Where do you want to start?</h2>
