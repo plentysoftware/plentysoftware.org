@@ -24,21 +24,22 @@ OUT = ROOT / 'img' / 'share'
 e = html.escape
 
 # name: (logo, eyebrow, headline, line under it, word in the headline to colour)
+# The words come straight from each page, so the card matches what people see when they open the link.
 CARDS = {
     'plenty-software': (None, 'Plenty Software', 'Free, open-source apps that stay yours.',
                         'No accounts, no ads and no tracking.', 'yours.'),
-    'plenty-apps': ('brand/plenty-apps.svg', 'Plenty Apps', 'Everyday apps that stay yours.',
-                    'Phone, calendar, notes, maps and more. Free and open source.', 'yours.'),
-    'plenty-connect': ('brand/icons/connect.svg', 'Plenty Connect', 'Your own server at home.',
-                       'Keeps your Plenty Apps in sync, without anyone else’s cloud.', 'home.'),
-    'restock': ('brand/restock.svg', 'Restock', 'Is that special worth it?',
-                'Prices at Coles, Woolworths and Aldi. Free and open source.', 'worth it?'),
+    'plenty-apps': ('brand/plenty-apps.svg', 'Plenty Apps', 'Everyday apps, one look.',
+                    'For the things you do every day. Take one or take them all.', 'one look.'),
+    'plenty-connect': ('brand/icons/connect.svg', 'Plenty Connect', 'Your household\'s own server.',
+                       '', 'own server.'),
+    'restock': ('brand/restock.svg', 'Restock', 'Half price? Prove it.',
+                'Tells you when a special is real, when to wait, and when to swap.', 'Prove it.'),
     'price-tracker': ('brand/price-tracker.svg', 'Price Tracker', 'Watch a price at every shop.',
-                      'Tells you when it moves. Free and open source.', 'every shop.'),
+                      'Buy when it\'s right.', 'every shop.'),
     'little-joey': ('brand/little-joey.svg', 'Little Joey', 'A baby tracker that stays with your family.',
                     'Feeds, sleeps and nappies in a tap. Coming soon.', 'your family.'),
-    'privacy-tools': ('brand/plenty-protect.svg', 'Privacy Tools', 'Stay safe online.',
-                      'Plain-English privacy and security help for Australians.', 'safe online.'),
+    'privacy-tools': ('brand/plenty-protect.svg', 'Privacy Tools', 'Stay safe online',
+                      'Most of us were never taught how. Here’s how, in plain English.', 'safe online'),
 }
 
 WALL = ['talk', 'calendar', 'notes', 'to-do', 'clock', 'weather', 'mail', 'maps', 'camera', 'gallery', 'music',
@@ -87,7 +88,7 @@ def card(logo, eyebrow, headline, line, accent):
     foot_logo = (ROOT / 'brand/plenty-apps-icon.svg').as_uri()
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
 <div class="bar"></div>{art}
-<div class="text"><div class="eyebrow">{e(eyebrow)}</div><h1>{h}</h1><p>{e(line)}</p></div>
+<div class="text"><div class="eyebrow">{e(eyebrow)}</div><h1>{h}</h1>{f'<p>{e(line)}</p>' if line else ''}</div>
 <div class="foot"><img src="{foot_logo}">Plenty Software <span>plentysoftware.org</span></div>
 </body></html>'''
 
