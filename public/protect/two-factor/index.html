@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn on two-step sign-in: Protect</title>
+<meta name="description" content="What two-step sign-in is, why text codes are the weakest, and the free authenticator app we recommend.">
+<link rel="canonical" href="https://plentysoftware.org/protect/two-factor/">
+<link rel="icon" href="/brand/plenty-apps-icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#08142A">
+<meta property="og:title" content="Turn on two-step sign-in: Protect">
+<meta property="og:description" content="What two-step sign-in is, why text codes are the weakest, and the free authenticator app we recommend.">
+<meta property="og:url" content="https://plentysoftware.org/protect/two-factor/">
+<meta property="og:type" content="website">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20261210p">
+<script src="/a11y.js?v=20261209t"></script>
+<script src="/fdroid.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="/"><img src="/brand/plenty-apps-icon.svg" alt="" width="36" height="36">Plenty Software</a>
+<nav class="nav" id="nav" aria-label="Main">
+<div class="prod"><a href="https://apps.plentysoftware.org/">Plenty Apps</a><a href="/restock/">Restock</a><a href="/price-tracker/">Price Tracker</a><a href="/little-joey/">Little Joey</a><a href="https://apps.plentysoftware.org/connect/">Plenty Connect</a></div>
+<span class="sep" aria-hidden="true"></span>
+<a class="about" href="/protect/" aria-current="page">Protect</a>
+<a class="about" href="/about/">About</a>
+<a class="dl" href="/download/">Download</a>
+</nav>
+<div class="top-tools">
+<button class="iconbtn" id="a11y-btn" type="button" aria-label="Accessibility options" aria-expanded="false" aria-controls="a11y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5v5M12 14.5l-3 6M12 14.5l3 6"/></svg></button>
+<button class="iconbtn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+<section class="a11y" id="a11y" role="dialog" aria-label="Accessibility options" hidden>
+<div class="a11y-head"><h2>Accessibility</h2><button class="reset" type="button">Reset</button></div>
+<p class="label">Text size</p>
+<div class="sizes" role="radiogroup" aria-label="Text size"><button type="button" role="radio" data-size="0" aria-checked="true">Standard</button><button type="button" role="radio" data-size="1" aria-checked="false">Large</button><button type="button" role="radio" data-size="2" aria-checked="false">Larger</button></div>
+<div class="switch-row"><div><b>High contrast</b><span>Stronger colours and clearer edges.</span></div><button class="switch" type="button" role="switch" data-key="hc" aria-checked="false" aria-label="High contrast"></button></div>
+<div class="switch-row"><div><b>Reduce motion</b><span>No sliding or moving pictures.</span></div><button class="switch" type="button" role="switch" data-key="rm" aria-checked="false" aria-label="Reduce motion"></button></div>
+<div class="switch-row"><div><b>Underline links</b><span>Makes every link easy to spot.</span></div><button class="switch" type="button" role="switch" data-key="ul" aria-checked="false" aria-label="Underline links"></button></div>
+<div class="switch-row"><div><b>More space between lines</b><span>Easier to follow long text.</span></div><button class="switch" type="button" role="switch" data-key="ls" aria-checked="false" aria-label="More space between lines"></button></div>
+<p class="note">Remembered on this device only. Your own browser and phone text settings are followed too.</p>
+</section>
+</header>
+<main id="main">
+
+<section class="ghero"><div class="wrap">
+<p class="crumbs"><a href="/protect/">Protect</a> › Turn on two-step sign-in</p>
+<h1>Turn on two-step sign-in</h1>
+<p class="lede">Two-step sign-in (also called two-factor or 2FA) means your password alone isn’t enough to get into your account. You also need a code that only you have.</p>
+</div></section>
+<div class="wrap gwrap">
+<article class="gmain prose">
+<h2>Why it matters</h2>
+<p>Even if a criminal gets your password, they still can’t get in without the second step. It’s one of the best things you can do, and it takes a minute per account.</p>
+<h2>Not all codes are equal</h2>
+<ul class="levels">
+<li><span class="lvl weak">Weakest</span><div><b>Text message codes</b><p>Better than nothing. But criminals can steal your phone number (a <a href="/protect/sim-swap/">SIM swap</a>) and get your codes.</p></div></li>
+<li><span class="lvl weak">Weak</span><div><b>Email codes</b><p>If someone gets into your email, they get these codes too.</p></div></li>
+<li><span class="lvl strong">Strong</span><div><b>An authenticator app</b><p>The app on your phone makes a new 6-digit code every 30 seconds. Nobody can intercept it. <b>Use this wherever you can.</b></p></div></li>
+<li><span class="lvl strong">Strongest</span><div><b>Passkeys and security keys</b><p>Some sites let you sign in with your fingerprint or face instead of a password and code. If a site offers a passkey, it’s a great choice.</p></div></li>
+</ul>
+<h2>How to set it up</h2>
+<ol class="gsteps"><li><h3>Install an authenticator app</h3><p>We recommend Ente Auth (below).</p></li><li><h3>Open the account’s security settings</h3><p>On the website or app, look in Settings for <i>Security</i>, then something like <i>Two-step verification</i>, <i>Two-factor authentication</i>, <i>2FA</i> or <i>Authenticator app</i>.</p></li><li><h3>Scan the QR code</h3><p>The site shows a square code. In the authenticator app, tap + and point your camera at it.</p></li><li><h3>Type in the code</h3><p>Enter the 6-digit code the app shows, to prove it worked.</p></li><li><h3>Save the backup codes</h3><p>Most sites give you a few spare codes. Keep them in your password manager or on paper at home, in case you lose your phone.</p></li><li><h3>Start with the important ones</h3><p>Your email first (it can reset every other password), then your bank, myGov, your password manager and social media.</p></li></ol>
+<p>Not sure if a site has it? <a href="https://2fa.directory/">2fa.directory</a> lists which sites offer two-step sign-in.</p>
+<h2>What we recommend</h2>
+<div class="pickbox"><p class="kind">Our pick for everyone</p><h3><a href="https://ente.io/auth">Ente Auth</a></h3><p>Free and open source, on Android, iPhone, Windows, Mac and Linux. It can back up your codes, locked so only you can read them, so losing your phone doesn’t lock you out of everything.</p></div>
+<div class="pickbox quiet"><p class="kind">Also good</p><h3><a href="https://bitwarden.com/products/authenticator/">Bitwarden Authenticator</a></h3><p>Free and open source, from the makers of Bitwarden. Works on its own, with no account needed.</p></div>
+
+<p class="fine">Checked December 2026. General information only, not legal or financial advice. Something out of date? Email <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a>.</p>
+</article>
+<aside class="gside">
+<div class="card urgent"><h3>Something wrong right now?</h3><p>Scammed or hacked: Australian Cyber Security Hotline, 24/7</p><a class="big-num" href="tel:1300292371">1300 CYBER1</a><p>ID stolen: IDCARE, free, weekdays</p><a class="big-num" href="tel:1800595160">1800 595 160</a><p><a href="/protect/#help">More help →</a></p></div>
+<div class="card"><h3>Read next</h3><ul class="next"><li><a href="/protect/passwords/">Use a password manager →</a></li><li><a href="/protect/sim-swap/">Lock your phone number →</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><div>
+<a class="brand" href="/"><img src="/brand/plenty-apps-icon.svg" alt="" width="28" height="28">Plenty Software</a>
+<nav aria-label="More"><a href="https://apps.plentysoftware.org/">Plenty Apps</a><a href="/restock/">Restock</a><a href="/price-tracker/">Price Tracker</a><a href="/little-joey/">Little Joey</a><a href="/protect/">Protect</a><a href="/about/">About</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a href="https://github.com/plentysoftware">GitHub</a><a href="mailto:support@plentysoftware.org">Contact</a></nav>
+</div><p class="copy">© 2026 Plenty Software · Free software under the GPL-3.0</p></div></footer>
+</body>
+</html>

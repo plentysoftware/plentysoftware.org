@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://plentysoftware.org/">
 <meta property="og:type" content="website">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=20261209t">
+<link rel="stylesheet" href="/site.css?v=20261210p">
 <script src="/a11y.js?v=20261209t"></script>
 <script src="/fdroid.js" defer></script>
 </head>
@@ -24,6 +24,7 @@
 <nav class="nav" id="nav" aria-label="Main">
 <div class="prod"><a href="https://apps.plentysoftware.org/">Plenty Apps</a><a href="/restock/">Restock</a><a href="/price-tracker/">Price Tracker</a><a href="/little-joey/">Little Joey</a><a href="https://apps.plentysoftware.org/connect/">Plenty Connect</a></div>
 <span class="sep" aria-hidden="true"></span>
+<a class="about" href="/protect/">Protect</a>
 <a class="about" href="/about/">About</a>
 <a class="dl" href="/download/">Download</a>
 </nav>
@@ -56,34 +57,35 @@
 </div></section>
 
 <div class="wrap">
-<section class="connect-band" aria-labelledby="band-connect">
-<img src="/brand/icons/connect.svg" alt="" width="84" height="84">
+<section class="connect-band protect-band" aria-labelledby="band-protect">
+<span class="shield" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
 <div class="txt">
-<p class="eyebrow">Plenty Connect Server</p>
-<h2 id="band-connect">Connecting your household and all your favourite apps</h2>
-<p class="body">One small server at home keeps every phone in the house in step: Plenty Apps, Restock, Price Tracker and soon Little Joey. It runs on a NAS or any spare computer, and your family's things never leave it.</p>
+<p class="eyebrow">Protect · For all Australians</p>
+<h2 id="band-protect">Protect yourself in the new digital age</h2>
+<p class="body">Plain-English privacy and security help for all Australians: where to start protecting yourself, who to call, where to report, and the first steps to take after a data breach, scam or hack. Nothing to sign up for.</p>
 </div>
-<div class="cta"><a class="btn small" href="https://apps.plentysoftware.org/connect/">See Plenty Connect</a><a class="btn ghost small" href="https://github.com/plentysoftware/plenty-connect/blob/main/docs/guide.md">Set it up</a></div>
+<div class="cta"><a class="btn small" href="/protect/">Learn more</a><a class="btn ghost small" href="/protect/#help">I need help now</a></div>
 </section>
 
 <div class="doors">
 <a class="door apps" href="https://apps.plentysoftware.org/">
-<img class="logo" src="/brand/plenty-apps-icon.svg" alt="" width="64" height="64">
+<div class="top-row"><img class="logo" src="/brand/plenty-apps-icon.svg" alt="" width="64" height="64"><span class="chip beta">Beta</span></div>
 <h2>Plenty Apps</h2>
 <p class="tag">Everyday apps, one look.</p>
+<p class="warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L2 20h20z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg><span><b>Beta releases.</b> These haven't been fully tested yet and aren't recommended for daily use.</span></p>
 <p class="body">Apps for the everyday things on your phone. They look and work the same, back up the same way, and can share one server at home. Take one or take them all.</p>
 <span class="strip"><img src="/brand/icons/talk.svg" alt="" width="34" height="34"><img src="/brand/icons/calendar.svg" alt="" width="34" height="34"><img src="/brand/icons/notes.svg" alt="" width="34" height="34"><img src="/brand/icons/to-do.svg" alt="" width="34" height="34"><img src="/brand/icons/clock.svg" alt="" width="34" height="34"><img src="/brand/icons/weather.svg" alt="" width="34" height="34"><img src="/brand/icons/mail.svg" alt="" width="34" height="34"><img src="/brand/icons/maps.svg" alt="" width="34" height="34"><img src="/brand/icons/camera.svg" alt="" width="34" height="34"><img src="/brand/icons/gallery.svg" alt="" width="34" height="34"></span>
 <span class="go">See all 22 apps →</span>
 </a>
 <a class="door restock" href="/restock/">
-<img class="logo" src="/brand/restock.svg" alt="" width="64" height="64">
+<div class="top-row"><img class="logo" src="/brand/restock.svg" alt="" width="64" height="64"><span class="chip full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Full release</span></div>
 <h2>Restock</h2>
 <p class="tag">Half price? Prove it.</p>
 <p class="body">Watches Coles, Woolworths and Aldi, and tells you when a special is real, when to wait, and when to swap.</p>
 <span class="go">See Restock →</span>
 </a>
 <a class="door tracker" href="/price-tracker/">
-<img class="logo" src="/brand/price-tracker.svg" alt="" width="64" height="64">
+<div class="top-row"><img class="logo" src="/brand/price-tracker.svg" alt="" width="64" height="64"><span class="chip beta">Beta</span></div>
 <h2>Price Tracker</h2>
 <p class="tag">Watch a price at every shop.</p>
 <p class="body">Add a link from each shop that sells it. It checks every day and tells you when a price moves.</p>
@@ -109,10 +111,22 @@
 </ul>
 <p class="fine">How we make sure of it: <a href="/standard/">the Plenty Software Standard</a>.</p>
 </div></section>
+
+<div class="wrap section">
+<section class="connect-band" aria-labelledby="band-connect">
+<img src="/brand/icons/connect.svg" alt="" width="84" height="84">
+<div class="txt">
+<p class="eyebrow">Plenty Connect Server</p>
+<h2 id="band-connect">Connecting your household and all your favourite apps</h2>
+<p class="body">One small server at home keeps every phone in the house in step: Plenty Apps, Restock, Price Tracker and soon Little Joey. It runs on a NAS or any spare computer, and your family's things never leave it.</p>
+</div>
+<div class="cta"><a class="btn small" href="https://apps.plentysoftware.org/connect/">See Plenty Connect</a><a class="btn ghost small" href="https://github.com/plentysoftware/plenty-connect/blob/main/docs/guide.md">Set it up</a></div>
+</section>
+</div>
 </main>
 <footer class="foot"><div class="wrap"><div>
 <a class="brand" href="/"><img src="/brand/plenty-apps-icon.svg" alt="" width="28" height="28">Plenty Software</a>
-<nav aria-label="More"><a href="https://apps.plentysoftware.org/">Plenty Apps</a><a href="/restock/">Restock</a><a href="/price-tracker/">Price Tracker</a><a href="/little-joey/">Little Joey</a><a href="/about/">About</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a href="https://github.com/plentysoftware">GitHub</a><a href="mailto:support@plentysoftware.org">Contact</a></nav>
+<nav aria-label="More"><a href="https://apps.plentysoftware.org/">Plenty Apps</a><a href="/restock/">Restock</a><a href="/price-tracker/">Price Tracker</a><a href="/little-joey/">Little Joey</a><a href="/protect/">Protect</a><a href="/about/">About</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a href="https://github.com/plentysoftware">GitHub</a><a href="mailto:support@plentysoftware.org">Contact</a></nav>
 </div><p class="copy">© 2026 Plenty Software · Free software under the GPL-3.0</p></div></footer>
 </body>
 </html>

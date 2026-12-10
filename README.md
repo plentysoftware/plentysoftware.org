@@ -1,6 +1,6 @@
 <p align="center"><img src="public/brand/plenty-apps-icon.svg" width="96" height="96" alt="Plenty Apps logo"></p>
 <h1 align="center">plentysoftware.org</h1>
-<p align="center">The website for Plenty Software: <b>Plenty Apps</b>, <b>Restock</b> and <b>Price Tracker</b>.</p>
+<p align="center">The website for Plenty Software: <b>Plenty Apps</b>, <b>Restock</b>, <b>Price Tracker</b>, <b>Little Joey</b> and <b>Protect</b>.</p>
 
 ---
 
@@ -13,6 +13,7 @@ serves the files in `public/` as static assets, and every push to `main` goes li
 | Plenty Apps | `public/apps/index.html` |
 | Restock | `public/restock/index.html` |
 | Price Tracker | `public/price-tracker/index.html` |
+| Protect (privacy and security help, with its guides) | `public/protect/` |
 | Privacy | `public/privacy/index.html` |
 | Not found | `public/404.html` |
 
