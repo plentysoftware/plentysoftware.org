@@ -354,21 +354,20 @@ def download():
 
 # ---------------------------------------------------------------- About
 PROJECTS = [
-    ('Where the apps started', 'Several Plenty apps began as someone else’s app. We took their work, gave it the Plenty look and added what a household needs.', [
-        ('Fossify', 'GPL-3.0', 'https://github.com/FossifyOrg', 'Phone, Messages, Contacts, Calendar, Gallery and File Manager, plus Fossify Commons, the shared code most Plenty apps sit on.', ['Talk', 'Phone', 'Messages', 'Contacts', 'Calendar', 'Gallery', 'Files', 'Most of the family']),
+    ('Where the apps started', 'Several Plenty apps began as someone else’s app. We took their work, gave it the Plenty look and added what a household needs. The apps rebuilt in Rust keep what those apps did, written again, without their code.', [
+        ('Fossify', 'GPL-3.0', 'https://github.com/FossifyOrg', 'Phone, Messages and Contacts, plus Fossify Commons, the shared code under the apps not yet rebuilt in Rust. Calendar, Gallery and Files began as Fossify apps too.', ['Talk', 'Phone', 'Messages', 'Contacts', 'Mail', 'Maps', 'Calendar', 'Gallery', 'Files']),
         ('Thunderbird for Android and K-9 Mail', 'Apache-2.0', 'https://github.com/thunderbird/thunderbird-android', 'The whole email engine: accounts, folders, sending and the message list.', ['Mail']),
         ('CoMaps and Organic Maps', 'Apache-2.0', 'https://codeberg.org/comaps/comaps', 'The offline map engine, search and turn-by-turn directions.', ['Maps']),
         ('OpenStreetMap contributors', 'ODbL', 'https://www.openstreetmap.org/copyright', 'The map itself, drawn by volunteers all over the world.', ['Maps', 'Weather']),
     ]),
     ('Doing the hard work inside', 'Libraries that handle one tricky job very well, so we don’t have to reinvent it.', [
-        ('Tesseract', 'Apache-2.0', 'https://github.com/tesseract-ocr/tesseract', 'Reads the words in a photo, on the phone.', ['Camera', 'Recipes', 'Budget']),
-        ('ZXing and zxing-cpp', 'Apache-2.0', 'https://github.com/zxing-cpp/zxing-cpp', 'Reads and draws barcodes and QR codes.', ['Wallet', 'Camera']),
-        ('Media3 ExoPlayer', 'Apache-2.0', 'https://github.com/androidx/media', 'Plays every kind of music file and stream.', ['Music']),
-        ('CameraX', 'Apache-2.0', 'https://developer.android.com/media/camera/camerax', 'Talks to the camera on each phone.', ['Camera']),
+        ('Plenty Core', 'GPL-3.0', 'https://github.com/plentysoftware/plenty-core', 'Our own shared code in Rust: sync, the encrypted link, backups, storage and the Plenty look.', ['Every app rebuilt in Rust', 'Plenty Connect']),
+        ('Slint', 'GPL-3.0', 'https://slint.dev', 'Draws the screens of every app rebuilt in Rust.', ['Every app rebuilt in Rust']),
+        ('ocrs', 'MIT and Apache-2.0', 'https://github.com/robertknight/ocrs', 'Reads the words in a photo, on the phone.', ['Budget', 'Recipes', 'Camera', 'Files']),
+        ('rxing', 'Apache-2.0', 'https://github.com/rxing-core/rxing', 'Reads and draws barcodes and QR codes (a Rust port of ZXing).', ['Wallet', 'Camera']),
+        ('Symphonia', 'MPL-2.0', 'https://github.com/pdeljanov/Symphonia', 'Reads every kind of music and sound file.', ['Music', 'Voice Recorder', 'Files']),
         ('whisper.cpp', 'MIT', 'https://github.com/ggml-org/whisper.cpp', 'Turns recordings into words, on the phone.', ['Voice Recorder']),
-        ('Android Image Cropper', 'Apache-2.0', 'https://github.com/CanHub/Android-Image-Cropper', 'Cropping and rotating photos.', ['Gallery']),
-        ('LocalSend', 'Apache-2.0', 'https://github.com/localsend/localsend', 'Sending files to phones and computers nearby.', ['Files']),
-        ('osmdroid', 'Apache-2.0', 'https://github.com/osmdroid/osmdroid', 'The map under the weather radar.', ['Weather']),
+        ('LocalSend', 'Apache-2.0', 'https://github.com/localsend/localsend', 'The open way of sending files to phones and computers nearby.', ['Files']),
     ]),
     ('Where the information comes from', 'Free services the apps ask, and only when you use them.', [
         ('Bureau of Meteorology', 'Australia', 'https://www.bom.gov.au', 'Forecasts, radar and warnings.', ['Weather']),
@@ -382,7 +381,7 @@ PROJECTS = [
         ('Joplin and FUTO Notes', 'Ideas', 'https://joplinapp.org', 'Notes as plain files you own.', ['Notes']),
         ('Audile and SongRec', 'Ideas', 'https://github.com/marin-m/SongRec', 'Working out what song is playing.', ['Music']),
         ('Warracker', 'Ideas', 'https://github.com/sassanix/Warracker', 'Keeping warranties and receipts together.', ['Warranty']),
-        ('Socket Weather', 'Ideas', 'https://github.com/SocketWeather', 'How to read the Bureau’s data.', ['Weather']),
+        ('Socket Weather', 'Ideas', 'https://github.com/chris-horner/SocketWeather', 'How to read the Bureau’s data.', ['Weather']),
         ('Actual Budget, Ivy Wallet and Cashew', 'Ideas', 'https://actualbudget.org', 'Budgets that don’t need a bank login.', ['Budget']),
     ]),
 ]

@@ -215,6 +215,12 @@ def main():
     ms.page, ms.write, ms.icon_svg = page, write, icon_svg
     os.makedirs(os.path.join(OUT, 'brand', 'icons'))
     shutil.copy(os.path.join(mp.ROOT, 'brand', 'icons', 'connect.svg'), os.path.join(OUT, 'brand', 'icons', 'connect.svg'))
+    # every app's icon and the Plenty Apps logo, which the apps' GitHub READMEs show from here (the site's own
+    # Plenty Connect logo, copied above, stays)
+    for name in sorted(os.listdir(os.path.join(FD, 'brand', 'icons'))):
+        if name.endswith('.svg') and name != 'connect.svg':
+            shutil.copy(os.path.join(FD, 'brand', 'icons', name), os.path.join(OUT, 'brand', 'icons', name))
+    shutil.copy(os.path.join(FD, 'brand', 'plenty-apps-logo.svg'), os.path.join(OUT, 'brand', 'plenty-apps-logo.svg'))
     # the Privacy and Credits headers here show the Plenty Apps logo
     shutil.copy(os.path.join(mp.ROOT, 'brand', 'plenty-apps.svg'), os.path.join(OUT, 'brand', 'plenty-apps-icon.svg'))
     # the stylesheet's address changes whenever it does; the inline-style rules are added once the pages exist
