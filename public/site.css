@@ -244,6 +244,7 @@ body.joey .card.blue p{color:#C9D5E4}
 .repo.apps{background:#EAF5EF;color:#0F1F3A}.repo.apps .sub{color:#0B6E4F}
 .repo.restock{background:#012169;color:#fff}.repo.restock .sub{color:#FFCD00}
 .repo.tracker{background:#0E5A52;color:#fff}.repo.tracker .sub{color:#FFC94D}
+.repo.joey{background:#B95B3F;color:#fff}.repo.joey .sub{color:#FBE3D4}
 .joey-strip{margin-top:1.25rem;display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem;padding:1.4rem 1.6rem;border-radius:24px;background:#B95B3F;color:#fff}
 .joey-strip img{width:52px;height:52px;border-radius:14px}
 .joey-strip .txt{flex:1 1 22rem;min-width:0}
