@@ -4,7 +4,8 @@ name: Deploy
 # Needs secrets CLOUDFLARE_API_TOKEN (template "Edit Cloudflare Workers") and CLOUDFLARE_ACCOUNT_ID.
 # To go back to an older version of the site, re-run that commit's Deploy run.
 # The Plenty Apps pages (/apps/) are built here from the plenty-fdroid repo, with each app's newest version from the
-# F-Droid repo, so it also runs every hour (after the F-Droid repo's own hourly build) to pick up new releases.
+# F-Droid repo. plenty-fdroid's repo.yml starts it when each of its runs is done and live (after a family app's release,
+# with the PLENTY_RELEASE_TOKEN org secret), and it also runs every hour to pick up anything missed.
 on:
   push:
     branches: [main]
