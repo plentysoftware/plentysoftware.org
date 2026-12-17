@@ -226,7 +226,7 @@ def home():
 <p class="warn">{WARN_ICON}<span><b>Beta releases.</b> These haven't been fully tested yet and aren't recommended for daily use.</span></p>
 <p class="body">Apps for the everyday things on your phone. They look and work the same, back up the same way, and can share one server at home. Take one or take them all.</p>
 <span class="strip">{strip}</span>
-<span class="go">See all 25 apps →</span>
+<span class="go">See all 26 apps →</span>
 </a>
 <a class="door restock" href="/restock/">
 <div class="top-row"><img class="logo" src="/brand/restock.svg" alt="" width="64" height="64"><span class="chip full">{TICK_ICON}Full release</span></div>
@@ -314,7 +314,7 @@ def download():
 <div class="step"><span class="stepno">2</span><h2>Add the ones you want</h2></div>
 <p class="intro">On your phone, tap <b>Add to F-Droid</b>. On a computer, scan the code with your phone's camera. You can also paste the address into F-Droid under Settings, Repositories, +.</p>
 <div class="repos">
-{repo_card('apps', 'Plenty Apps', '25 apps and Plenty Connect', 'Calls, calendar, notes, maps, music, Price Tracker and the rest of the family, all from one repo.', '/brand/plenty-apps.svg', 'apps', '/img/plenty-fdroid-qr.svg')}
+{repo_card('apps', 'Plenty Apps', '26 apps and Plenty Connect', 'Calls, calendar, notes, maps, music, Price Tracker and the rest of the family, all from one repo.', '/brand/plenty-apps.svg', 'apps', '/img/plenty-fdroid-qr.svg')}
 {repo_card('restock', 'Restock', 'Groceries', 'Watches Coles, Woolworths and Aldi, and tells you when a special is real.', '/brand/restock.svg', 'restock', '/img/restock-fdroid-qr.svg')}
 <div class="joey-strip" id="repo-tracker">
 <img src="/brand/price-tracker.svg" alt="" width="52" height="52">
@@ -348,7 +348,7 @@ def download():
 # ---------------------------------------------------------------- About
 PROJECTS = [
     ('Where the apps started', 'Several Plenty apps began as someone else’s app. We took their work, gave it the Plenty look and added what a household needs. The apps rebuilt in Rust keep what those apps did, written again, without their code.', [
-        ('Fossify', 'GPL-3.0', 'https://github.com/FossifyOrg', 'Phone, Messages and Contacts, plus Fossify Commons, the shared code under the apps not yet rebuilt in Rust. Calendar, Gallery and Files began as Fossify apps too.', ['Talk', 'Phone', 'Messages', 'Contacts', 'Mail', 'Maps', 'Calendar', 'Gallery', 'Files']),
+        ('Fossify', 'GPL-3.0', 'https://github.com/FossifyOrg', 'Fossify Commons, the shared code under the apps not yet rebuilt in Rust. Talk, Phone, Messages and Contacts began as Fossify Phone, Messages and Contacts, and Calendar, Gallery and Files as Fossify apps too.', ['Talk', 'Phone', 'Messages', 'Contacts', 'Mail', 'Maps', 'Calendar', 'Gallery', 'Files']),
         ('Thunderbird for Android and K-9 Mail', 'Apache-2.0', 'https://github.com/thunderbird/thunderbird-android', 'The whole email engine: accounts, folders, sending and the message list.', ['Mail']),
         ('CoMaps and Organic Maps', 'Apache-2.0', 'https://codeberg.org/comaps/comaps', 'The offline map engine, search and turn-by-turn directions.', ['Maps']),
         ('OpenStreetMap contributors', 'ODbL', 'https://www.openstreetmap.org/copyright', 'The map itself, drawn by volunteers all over the world.', ['Maps', 'Weather']),
@@ -357,9 +357,9 @@ PROJECTS = [
         ('Plenty Core', 'GPL-3.0', 'https://github.com/plentysoftware/plenty-core', 'Our own shared code in Rust: sync, the encrypted link, backups, storage and the Plenty look.', ['Every app rebuilt in Rust', 'Plenty Connect']),
         ('Slint', 'GPL-3.0', 'https://slint.dev', 'Draws the screens of every app rebuilt in Rust.', ['Every app rebuilt in Rust']),
         ('ocrs', 'MIT and Apache-2.0', 'https://github.com/robertknight/ocrs', 'Reads the words in a photo, on the phone.', ['Budget', 'Recipes', 'Camera', 'Files']),
-        ('rxing', 'Apache-2.0', 'https://github.com/rxing-core/rxing', 'Reads and draws barcodes and QR codes (a Rust port of ZXing).', ['Wallet', 'Camera']),
+        ('rxing', 'Apache-2.0', 'https://github.com/rxing-core/rxing', 'Reads and draws barcodes and QR codes (a Rust port of ZXing).', ['Wallet', 'Camera', 'Code Scanner']),
         ('Symphonia', 'MPL-2.0', 'https://github.com/pdeljanov/Symphonia', 'Reads every kind of music and sound file.', ['Music', 'Voice Recorder', 'Files']),
-        ('whisper.cpp', 'MIT', 'https://github.com/ggml-org/whisper.cpp', 'Turns recordings into words, on the phone.', ['Voice Recorder']),
+        ('whisper.cpp', 'MIT', 'https://github.com/ggml-org/whisper.cpp', 'Turns recordings and voicemail into words, on the phone.', ['Voice Recorder', 'Talk', 'Phone']),
         ('libreadability', 'MIT', 'https://crates.io/crates/libreadability', 'Finds the story on a web page, for a clean reader view.', ['Bookmarks', 'News']),
         ('LocalSend', 'Apache-2.0', 'https://github.com/localsend/localsend', 'The open way of sending files to phones and computers nearby.', ['Files']),
     ]),
@@ -367,7 +367,9 @@ PROJECTS = [
         ('Bureau of Meteorology', 'Australia', 'https://www.bom.gov.au', 'Forecasts, radar and warnings.', ['Weather']),
         ('Open-Meteo', 'Free service', 'https://open-meteo.com', 'Forecast models from around the world, and the weather for your plants.', ['Weather', 'Plants']),
         ('Pl@ntNet, Wikipedia and GBIF', 'Free service', 'https://plantnet.org', 'Naming a plant from a photo, and what to know about it.', ['Plants']),
-        ('MusicBrainz and LRCLIB', 'Free service', 'https://musicbrainz.org', 'Album details and song lyrics.', ['Music']),
+        ('MusicBrainz and LRCLIB', 'Free service', 'https://musicbrainz.org', 'Album details and song lyrics.', ['Music', 'Code Scanner']),
+        ('Open Food Facts', 'ODbL', 'https://world.openfoodfacts.org', 'Food and product details from a barcode, with its sister databases for beauty, pet food and other products.', ['Code Scanner']),
+        ('Open Library', 'Free service', 'https://openlibrary.org', 'Book details from an ISBN.', ['Code Scanner']),
         ('Frankfurter', 'Free service', 'https://frankfurter.dev', 'Daily currency rates.', ['Calculator']),
     ]),
     ('Ideas we learned from', 'No code taken, but these apps showed us what good looks like.', [
@@ -377,6 +379,7 @@ PROJECTS = [
         ('Warracker', 'Ideas', 'https://github.com/sassanix/Warracker', 'Keeping warranties and receipts together.', ['Warranty']),
         ('Socket Weather', 'Ideas', 'https://github.com/chris-horner/SocketWeather', 'How to read the Bureau’s data.', ['Weather']),
         ('Actual Budget, Ivy Wallet and Cashew', 'Ideas', 'https://actualbudget.org', 'Budgets that don’t need a bank login.', ['Budget']),
+        ('Barcode Scanner by Atharok', 'Ideas', 'https://gitlab.com/Atharok/BarcodeScanner', 'Every kind of code, read and explained clearly.', ['Code Scanner']),
         ('Feeder and Read You', 'Ideas', 'https://github.com/spacecowboy/Feeder', 'Feed readers that stay out of the way.', ['News']),
     ]),
 ]
