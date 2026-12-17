@@ -28,6 +28,8 @@ sys.path.insert(0, os.path.join(FD, 'tools'))
 import make_site as ms  # noqa: E402
 
 OUT = os.path.join(mp.ROOT, 'apps')
+if len(ms.APPS) != mp.APP_COUNT:
+    print(f'warning: plenty-fdroid lists {len(ms.APPS)} apps but make_pages.py says APP_COUNT = {mp.APP_COUNT} (Home, Download and About): change it and run make_pages.py')
 e = html.escape
 
 # ---- the apps stylesheet, scoped to the Plenty Apps pages' content -------------------------------------------

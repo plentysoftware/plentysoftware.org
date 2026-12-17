@@ -13,6 +13,7 @@ JS = '/a11y.js?v=20261209t'
 e = html.escape
 
 APPS_SITE = '/apps/'
+APP_COUNT = 28  # the Plenty Apps, as plenty-fdroid's tools/apps.py lists them (make_apps.py warns when they differ)
 CONNECT = '/apps/connect/'
 CONNECT_GUIDE = 'https://github.com/plentysoftware/plenty-connect/blob/main/docs/guide.md'
 FDROID_APK = 'https://f-droid.org/F-Droid.apk'
@@ -101,7 +102,7 @@ def top(current=''):
         cur = ' aria-current="page"' if key == current else ''
         return f'<a href="{href}"{cur}>{label}</a>'
     prod = ''.join([link(APPS_SITE, 'Plenty Apps', 'apps'), link('/restock/', 'Restock', 'restock'),
-                    link(APPS_SITE + 'price-tracker/', 'Price Tracker', 'tracker'), link('/little-joey/', 'Little Joey', 'joey'),
+                    link('/little-joey/', 'Little Joey', 'joey'),
                     link('/refuel/', 'Refuel', 'refuel'), link(CONNECT, 'Plenty Connect', 'connect')])
     about = ' aria-current="page"' if current == 'about' else ''
     prot = ' aria-current="page"' if current == 'protect' else ''
@@ -138,7 +139,7 @@ def top(current=''):
 FOOT = f'''</main>
 <footer class="foot"><div class="wrap"><div>
 <a class="brand" href="/"><img src="/brand/plenty-apps-icon.svg" alt="" width="28" height="28">Plenty Software</a>
-<nav aria-label="More"><a href="{APPS_SITE}">Plenty Apps</a><a href="/restock/">Restock</a><a href="{APPS_SITE}price-tracker/">Price Tracker</a><a href="/little-joey/">Little Joey</a><a href="/refuel/">Refuel</a><a href="/protect/">Privacy Tools</a><a href="/about/">About</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a href="{GH}">GitHub</a><a href="mailto:support@plentysoftware.org">Contact</a></nav>
+<nav aria-label="More"><a href="{APPS_SITE}">Plenty Apps</a><a href="/restock/">Restock</a><a href="/little-joey/">Little Joey</a><a href="/refuel/">Refuel</a><a href="/protect/">Privacy Tools</a><a href="/about/">About</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a href="{GH}">GitHub</a><a href="mailto:support@plentysoftware.org">Contact</a></nav>
 </div><p class="copy">© 2026 Plenty Software · Free software under the GPL-3.0</p></div></footer>
 </body>
 </html>
@@ -227,7 +228,7 @@ def home():
 <p class="warn">{WARN_ICON}<span><b>Beta releases.</b> These haven't been fully tested yet and aren't recommended for daily use.</span></p>
 <p class="body">Apps for the everyday things on your phone. They look and work the same, back up the same way, and can share one server at home. Take one or take them all.</p>
 <span class="strip">{strip}</span>
-<span class="go">See all 28 apps →</span>
+<span class="go">See all {APP_COUNT} apps →</span>
 </a>
 <a class="door restock" href="/restock/">
 <div class="top-row"><img class="logo" src="/brand/restock.svg" alt="" width="64" height="64"><span class="chip full">{TICK_ICON}Full release</span></div>
@@ -245,7 +246,7 @@ def home():
 </a>
 <a class="door refuel" href="/refuel/">
 <div class="top-row"><img class="logo" src="/brand/refuel.svg" alt="" width="64" height="64"><span class="chip beta">Beta</span></div>
-<h2>Refuel</h2>
+<h2>Plenty Refuel</h2>
 <p class="tag">Fuel prices and chargers near you.</p>
 <p class="body">The cheapest fuel and the nearest chargers across Australia, straight from each state's own price scheme. Your location never leaves your phone.</p>
 <span class="go">See Refuel →</span>
@@ -277,7 +278,7 @@ def home():
 </div>
 '''
     page('/', 'Plenty Software: free, open-source apps that stay yours',
-         'Plenty Apps, Restock, Price Tracker and Little Joey: free, open-source apps with no accounts, ads or tracking. '
+         'Plenty Apps, Restock, Little Joey and Plenty Refuel: free, open-source apps with no accounts, ads or tracking. '
          'Your things stay on your phone, or your own server at home.', 'home', body)
 
 
@@ -322,7 +323,7 @@ def download():
 <div class="step"><span class="stepno">2</span><h2>Add the ones you want</h2></div>
 <p class="intro">On your phone, tap <b>Add to F-Droid</b>. On a computer, scan the code with your phone's camera. You can also paste the address into F-Droid under Settings, Repositories, +.</p>
 <div class="repos">
-{repo_card('apps', 'Plenty Apps', '28 apps and Plenty Connect', 'Calls, calendar, notes, maps, music, Price Tracker and the rest of the family, all from one repo.', '/brand/plenty-apps.svg', 'apps', '/img/plenty-fdroid-qr.svg')}
+{repo_card('apps', 'Plenty Apps', f'{APP_COUNT} apps and Plenty Connect', 'Calls, calendar, notes, maps, music, Price Tracker and the rest of the family, all from one repo.', '/brand/plenty-apps.svg', 'apps', '/img/plenty-fdroid-qr.svg')}
 {repo_card('restock', 'Restock', 'Groceries', 'Watches Coles, Woolworths and Aldi, and tells you when a special is real.', '/brand/restock.svg', 'restock', '/img/restock-fdroid-qr.svg')}
 <div class="joey-strip" id="repo-tracker">
 <img src="/brand/price-tracker.svg" alt="" width="52" height="52">
@@ -330,7 +331,7 @@ def download():
 <a class="btn small yellow" href="{APPS_SITE}price-tracker/">See Price Tracker</a>
 </div>
 {repo_card('joey', 'Little Joey', 'Baby tracker · beta', 'Feeds, sleeps and nappies, shared live between parents, and simple at 3am.', '/brand/little-joey.svg', 'joey', '/img/little-joey-fdroid-qr.svg')}
-{repo_card('refuel', 'Refuel', 'Fuel and chargers · Australia · beta', 'Fuel prices and chargers near you, straight from each state, with your location kept on your phone.', '/brand/refuel.svg', 'refuel', '/img/refuel-fdroid-qr.svg')}
+{repo_card('refuel', 'Plenty Refuel', 'Fuel and chargers · Australia · beta', 'Fuel prices and chargers near you, straight from each state, with your location kept on your phone.', '/brand/refuel.svg', 'refuel', '/img/refuel-fdroid-qr.svg')}
 </div>
 </div></section>
 
@@ -357,7 +358,7 @@ def download():
 # ---------------------------------------------------------------- About
 PROJECTS = [
     ('Where the apps started', 'Several Plenty apps began as someone else’s app. We took their work, gave it the Plenty look and added what a household needs. The apps rebuilt in Rust keep what those apps did, written again, without their code.', [
-        ('Fossify', 'GPL-3.0', 'https://github.com/FossifyOrg', 'Fossify Commons, the shared code under the apps not yet rebuilt in Rust. Talk, Phone, Messages and Contacts began as Fossify Phone, Messages and Contacts, and Calendar, Gallery and Files as Fossify apps too.', ['Talk', 'Phone', 'Messages', 'Contacts', 'Mail', 'Maps', 'Calendar', 'Gallery', 'Files']),
+        ('Fossify', 'GPL-3.0', 'https://github.com/FossifyOrg', 'Fossify Commons, the shared code under Mail and Maps, the two apps not yet rebuilt in Rust. Talk, Phone, Messages and Contacts began as Fossify Phone, Messages and Contacts, and Calendar, Gallery and Files as Fossify apps too; their Rust versions keep what those apps did, without their code.', ['Talk', 'Phone', 'Messages', 'Contacts', 'Mail', 'Maps', 'Calendar', 'Gallery', 'Files']),
         ('Thunderbird for Android and K-9 Mail', 'Apache-2.0', 'https://github.com/thunderbird/thunderbird-android', 'The whole email engine: accounts, folders, sending and the message list.', ['Mail']),
         ('CoMaps and Organic Maps', 'Apache-2.0', 'https://codeberg.org/comaps/comaps', 'The offline map engine, search and turn-by-turn directions.', ['Maps']),
         ('OpenStreetMap contributors', 'ODbL', 'https://www.openstreetmap.org/copyright', 'The map itself, drawn by volunteers all over the world.', ['Maps', 'Weather', 'Find', 'Refuel']),
@@ -415,7 +416,7 @@ def about():
 <h1>Built in the open, with a lot of help.</h1>
 <p class="lede">Plenty Software makes free, open-source apps for everyday life, and a small server so a household can share them. None of it would exist without the open-source projects below. Some gave us the app to start from, some do a hard job inside an app, and some we simply learned from.</p>
 </div>
-<div class="stats"><div><b>22</b><span>everyday apps</span></div><div><b>4</b><span>F-Droid repos</span></div><div><b>30+</b><span>projects we build on</span></div></div>
+<div class="stats"><div><b>{APP_COUNT}</b><span>everyday apps</span></div><div><b>4</b><span>F-Droid repos</span></div><div><b>30+</b><span>projects we build on</span></div></div>
 </div></section>
 {''.join(groups)}
 
@@ -719,7 +720,7 @@ def privacy():
 <li><a href="/apps/privacy/">Plenty Apps privacy policy</a></li>
 <li><a href="{GH}/Restock/blob/main/PRIVACY.md">Restock privacy policy</a></li>
 <li><a href="{GH}/plenty-price-tracker#privacy">Price Tracker privacy</a></li>
-<li><a href="{GH}/plenty-apps/blob/main/SECURITY.md">How the Plenty apps keep your data private (security and privacy)</a></li>
+<li><a href="{GH}/.github/blob/main/SECURITY.md">Reporting a security problem</a>; each app's own SECURITY.md on GitHub says how it keeps its promises</li>
 <li><a href="/standard/">The Plenty Software Standard</a>, the promises every app keeps</li>
 </ul>
 <h2>Email</h2>

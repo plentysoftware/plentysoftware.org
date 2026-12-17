@@ -1,15 +1,20 @@
 <p align="center"><img src="public/brand/plenty-apps-icon.svg" width="96" height="96" alt="Plenty Apps logo"></p>
 <h1 align="center">plentysoftware.org</h1>
-<p align="center">The website for Plenty Software: <b>Plenty Apps</b>, <b>Restock</b>, <b>Price Tracker</b>, <b>Little Joey</b> and <b>Privacy Tools</b>.</p>
+<p align="center">The website for Plenty Software: <b>Plenty Apps</b>, <b>Restock</b>, <b>Little Joey</b>, <b>Plenty Refuel</b> and <b>Privacy Tools</b>.</p>
 
 ---
 
-Plain HTML and CSS, with no framework, no build step, no JavaScript, no cookies and no trackers. Cloudflare Workers
+Plain HTML and CSS, with no framework, no cookies and no trackers; the only JavaScript is two small files of our own (`a11y.js` for the Accessibility panel, `fdroid.js` for the Add to F-Droid buttons). Cloudflare Workers
 serves the files in `public/` as static assets, and every push to `main` goes live.
 
 | Page | File |
 |---|---|
-| Home (the three front doors) | `public/index.html` |
+| Home (the front doors) | `public/index.html` |
+| Download (every F-Droid repo) | `public/download/index.html` |
+| About (credits and the Standard in short) | `public/about/index.html` |
+| The Plenty Software Standard (public) | `public/standard/index.html` |
+| Little Joey | `public/little-joey/index.html` |
+| Plenty Refuel | `public/refuel/index.html` |
 | Plenty Apps | `public/apps/index.html` |
 | Restock | `public/restock/index.html` |
 | Price Tracker (moved into Plenty Apps with 0.21.0: this page sends people to /apps/price-tracker/) | `public/price-tracker/index.html` |
