@@ -32,6 +32,7 @@ REPOS = {
     'restock': ('restock.plentysoftware.org', '74b35f1e9885dafc7c38a3cf9c7a503343a4156580760e4d257b531e74c908d6'),
     'tracker': ('pricetracker.plentysoftware.org', '59d36e24b49da45ad41ea24835889503bb16fb0a5156b93d4db8a71ef4d3e2bc'),
     'joey': ('littlejoey.plentysoftware.org', '35ad9730b55364f48ce48602eb31519b30dea5ba7abdb646788415fb89d772a5'),
+    'refuel': ('refuel.plentysoftware.org', '6a94abd579fd712b6882ae1217a32e36e3f95c8763b78605f4b41e7cf2a33e76'),
 }
 
 A11Y_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
@@ -101,7 +102,7 @@ def top(current=''):
         return f'<a href="{href}"{cur}>{label}</a>'
     prod = ''.join([link(APPS_SITE, 'Plenty Apps', 'apps'), link('/restock/', 'Restock', 'restock'),
                     link(APPS_SITE + 'price-tracker/', 'Price Tracker', 'tracker'), link('/little-joey/', 'Little Joey', 'joey'),
-                    link(CONNECT, 'Plenty Connect', 'connect')])
+                    link('/refuel/', 'Refuel', 'refuel'), link(CONNECT, 'Plenty Connect', 'connect')])
     about = ' aria-current="page"' if current == 'about' else ''
     prot = ' aria-current="page"' if current == 'protect' else ''
     dl = ' aria-current="page"' if current == 'download' else ''
@@ -137,7 +138,7 @@ def top(current=''):
 FOOT = f'''</main>
 <footer class="foot"><div class="wrap"><div>
 <a class="brand" href="/"><img src="/brand/plenty-apps-icon.svg" alt="" width="28" height="28">Plenty Software</a>
-<nav aria-label="More"><a href="{APPS_SITE}">Plenty Apps</a><a href="/restock/">Restock</a><a href="{APPS_SITE}price-tracker/">Price Tracker</a><a href="/little-joey/">Little Joey</a><a href="/protect/">Privacy Tools</a><a href="/about/">About</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a href="{GH}">GitHub</a><a href="mailto:support@plentysoftware.org">Contact</a></nav>
+<nav aria-label="More"><a href="{APPS_SITE}">Plenty Apps</a><a href="/restock/">Restock</a><a href="{APPS_SITE}price-tracker/">Price Tracker</a><a href="/little-joey/">Little Joey</a><a href="/refuel/">Refuel</a><a href="/protect/">Privacy Tools</a><a href="/about/">About</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a href="{GH}">GitHub</a><a href="mailto:support@plentysoftware.org">Contact</a></nav>
 </div><p class="copy">© 2026 Plenty Software · Free software under the GPL-3.0</p></div></footer>
 </body>
 </html>
@@ -226,7 +227,7 @@ def home():
 <p class="warn">{WARN_ICON}<span><b>Beta releases.</b> These haven't been fully tested yet and aren't recommended for daily use.</span></p>
 <p class="body">Apps for the everyday things on your phone. They look and work the same, back up the same way, and can share one server at home. Take one or take them all.</p>
 <span class="strip">{strip}</span>
-<span class="go">See all 26 apps →</span>
+<span class="go">See all 28 apps →</span>
 </a>
 <a class="door restock" href="/restock/">
 <div class="top-row"><img class="logo" src="/brand/restock.svg" alt="" width="64" height="64"><span class="chip full">{TICK_ICON}Full release</span></div>
@@ -236,11 +237,18 @@ def home():
 <span class="go">See Restock →</span>
 </a>
 <a class="door joey" href="/little-joey/">
-<div class="top-row"><img class="logo" src="/brand/little-joey.svg" alt="" width="64" height="64"><span class="chip">Coming soon</span></div>
+<div class="top-row"><img class="logo" src="/brand/little-joey.svg" alt="" width="64" height="64"><span class="chip beta">Beta</span></div>
 <h2>Little Joey</h2>
 <p class="tag">A baby tracker that stays with your family.</p>
 <p class="body">Feeds, sleeps and nappies in a tap, made for 3am. Both parents see it live, and it never leaves the family.</p>
 <span class="go">See Little Joey →</span>
+</a>
+<a class="door refuel" href="/refuel/">
+<div class="top-row"><img class="logo" src="/brand/refuel.svg" alt="" width="64" height="64"><span class="chip beta">Beta</span></div>
+<h2>Refuel</h2>
+<p class="tag">Fuel prices and chargers near you.</p>
+<p class="body">The cheapest fuel and the nearest chargers across Australia, straight from each state's own price scheme. Your location never leaves your phone.</p>
+<span class="go">See Refuel →</span>
 </a>
 </div>
 </div>
@@ -262,7 +270,7 @@ def home():
 <div class="txt">
 <p class="eyebrow">Plenty Connect Server</p>
 <h2 id="band-connect">Connecting your household and all your favourite apps</h2>
-<p class="body">One small server at home keeps every phone in the house in step: Plenty Apps, Restock, Price Tracker and soon Little Joey. It runs on a NAS or any spare computer, and your family's things never leave it.</p>
+<p class="body">One small server at home keeps every phone in the house in step: Plenty Apps, Restock, Little Joey and Refuel. It runs on a NAS or any spare computer, and your family's things never leave it.</p>
 </div>
 <div class="cta"><a class="btn small" href="{CONNECT}">See Plenty Connect</a><a class="btn ghost small" href="{CONNECT_GUIDE}">Set it up</a></div>
 </section>
@@ -280,7 +288,7 @@ def repo_card(cls, name, sub, text, icon, key, qr):
 <div class="head"><img src="{icon}" alt="" width="52" height="52"><div><h3>{name}</h3><p class="sub">{sub}</p></div></div>
 <p class="body">{text}</p>
 <div class="get"><img class="qr" src="{qr}" alt="QR code that adds the {name} repo to F-Droid" width="112" height="112">
-<div class="acts"><a class="btn small {'green' if cls == 'apps' else 'gold' if cls == 'restock' else 'peach' if cls == 'joey' else 'yellow'}" href="#repo-{key}" data-fdroid="{intent(host, fp)}">Add to F-Droid</a><span>or scan the code</span></div></div>
+<div class="acts"><a class="btn small {'green' if cls == 'apps' else 'gold' if cls == 'restock' else 'peach' if cls == 'joey' else 'sky' if cls == 'refuel' else 'yellow'}" href="#repo-{key}" data-fdroid="{intent(host, fp)}">Add to F-Droid</a><span>or scan the code</span></div></div>
 <p class="url">https://{host}/repo?fingerprint={fp}</p>
 </div>'''
 
@@ -314,7 +322,7 @@ def download():
 <div class="step"><span class="stepno">2</span><h2>Add the ones you want</h2></div>
 <p class="intro">On your phone, tap <b>Add to F-Droid</b>. On a computer, scan the code with your phone's camera. You can also paste the address into F-Droid under Settings, Repositories, +.</p>
 <div class="repos">
-{repo_card('apps', 'Plenty Apps', '26 apps and Plenty Connect', 'Calls, calendar, notes, maps, music, Price Tracker and the rest of the family, all from one repo.', '/brand/plenty-apps.svg', 'apps', '/img/plenty-fdroid-qr.svg')}
+{repo_card('apps', 'Plenty Apps', '28 apps and Plenty Connect', 'Calls, calendar, notes, maps, music, Price Tracker and the rest of the family, all from one repo.', '/brand/plenty-apps.svg', 'apps', '/img/plenty-fdroid-qr.svg')}
 {repo_card('restock', 'Restock', 'Groceries', 'Watches Coles, Woolworths and Aldi, and tells you when a special is real.', '/brand/restock.svg', 'restock', '/img/restock-fdroid-qr.svg')}
 <div class="joey-strip" id="repo-tracker">
 <img src="/brand/price-tracker.svg" alt="" width="52" height="52">
@@ -322,6 +330,7 @@ def download():
 <a class="btn small yellow" href="{APPS_SITE}price-tracker/">See Price Tracker</a>
 </div>
 {repo_card('joey', 'Little Joey', 'Baby tracker · beta', 'Feeds, sleeps and nappies, shared live between parents, and simple at 3am.', '/brand/little-joey.svg', 'joey', '/img/little-joey-fdroid-qr.svg')}
+{repo_card('refuel', 'Refuel', 'Fuel and chargers · Australia · beta', 'Fuel prices and chargers near you, straight from each state, with your location kept on your phone.', '/brand/refuel.svg', 'refuel', '/img/refuel-fdroid-qr.svg')}
 </div>
 </div></section>
 
@@ -351,7 +360,7 @@ PROJECTS = [
         ('Fossify', 'GPL-3.0', 'https://github.com/FossifyOrg', 'Fossify Commons, the shared code under the apps not yet rebuilt in Rust. Talk, Phone, Messages and Contacts began as Fossify Phone, Messages and Contacts, and Calendar, Gallery and Files as Fossify apps too.', ['Talk', 'Phone', 'Messages', 'Contacts', 'Mail', 'Maps', 'Calendar', 'Gallery', 'Files']),
         ('Thunderbird for Android and K-9 Mail', 'Apache-2.0', 'https://github.com/thunderbird/thunderbird-android', 'The whole email engine: accounts, folders, sending and the message list.', ['Mail']),
         ('CoMaps and Organic Maps', 'Apache-2.0', 'https://codeberg.org/comaps/comaps', 'The offline map engine, search and turn-by-turn directions.', ['Maps']),
-        ('OpenStreetMap contributors', 'ODbL', 'https://www.openstreetmap.org/copyright', 'The map itself, drawn by volunteers all over the world.', ['Maps', 'Weather']),
+        ('OpenStreetMap contributors', 'ODbL', 'https://www.openstreetmap.org/copyright', 'The map itself, drawn by volunteers all over the world.', ['Maps', 'Weather', 'Find', 'Refuel']),
     ]),
     ('Doing the hard work inside', 'Libraries that handle one tricky job very well, so we don’t have to reinvent it.', [
         ('Plenty Core', 'GPL-3.0', 'https://github.com/plentysoftware/plenty-core', 'Our own shared code in Rust: sync, the encrypted link, backups, storage and the Plenty look.', ['Every app rebuilt in Rust', 'Plenty Connect']),
@@ -361,15 +370,20 @@ PROJECTS = [
         ('Symphonia', 'MPL-2.0', 'https://github.com/pdeljanov/Symphonia', 'Reads every kind of music and sound file.', ['Music', 'Voice Recorder', 'Files']),
         ('whisper.cpp', 'MIT', 'https://github.com/ggml-org/whisper.cpp', 'Turns recordings and voicemail into words, on the phone.', ['Voice Recorder', 'Talk', 'Phone']),
         ('libreadability', 'MIT', 'https://crates.io/crates/libreadability', 'Finds the story on a web page, for a clean reader view.', ['Bookmarks', 'News']),
+        ('MapLibre Native', 'BSD-2-Clause', 'https://maplibre.org', 'Draws the map, with tiles from OpenFreeMap or your own server.', ['Find', 'Refuel']),
         ('LocalSend', 'Apache-2.0', 'https://github.com/localsend/localsend', 'The open way of sending files to phones and computers nearby.', ['Files']),
     ]),
-    ('Where the information comes from', 'Free services the apps ask, and only when you use them.', [
+    ('Where the information comes from', 'Free services the apps ask, only when you use them, and the open data built into them.', [
         ('Bureau of Meteorology', 'Australia', 'https://www.bom.gov.au', 'Forecasts, radar and warnings.', ['Weather']),
         ('Open-Meteo', 'Free service', 'https://open-meteo.com', 'Forecast models from around the world, and the weather for your plants.', ['Weather', 'Plants']),
         ('Pl@ntNet, Wikipedia and GBIF', 'Free service', 'https://plantnet.org', 'Naming a plant from a photo, and what to know about it.', ['Plants']),
         ('MusicBrainz and LRCLIB', 'Free service', 'https://musicbrainz.org', 'Album details and song lyrics.', ['Music', 'Code Scanner']),
-        ('Open Food Facts', 'ODbL', 'https://world.openfoodfacts.org', 'Food and product details from a barcode, with its sister databases for beauty, pet food and other products.', ['Code Scanner']),
+        ('Open Food Facts', 'ODbL', 'https://world.openfoodfacts.org', 'Food and product details from a barcode, with its sister databases for beauty, pet food and other products.', ['Health', 'Code Scanner']),
         ('Open Library', 'Free service', 'https://openlibrary.org', 'Book details from an ISBN.', ['Code Scanner']),
+        ('Food Standards Australia New Zealand', 'CC BY 4.0', 'https://www.foodstandards.gov.au', 'The Australian Food Composition Database, kept inside the app.', ['Health']),
+        ('Adult Compendium of Physical Activities', 'Research', 'https://pacompendium.com', 'How much energy a workout uses (2024 edition).', ['Health']),
+        ('FuelCheck, FuelWatch and the other state price schemes', 'Open data', 'https://www.fuelcheck.nsw.gov.au', 'Fuel prices from Queensland, New South Wales, Western Australia (FuelWatch), South Australia and Victoria.', ['Refuel']),
+        ('Open Charge Map', 'CC BY 4.0', 'https://openchargemap.org', 'Electric car chargers, with OpenStreetMap and the state lists.', ['Refuel']),
         ('Frankfurter', 'Free service', 'https://frankfurter.dev', 'Daily currency rates.', ['Calculator']),
     ]),
     ('Ideas we learned from', 'No code taken, but these apps showed us what good looks like.', [
@@ -401,7 +415,7 @@ def about():
 <h1>Built in the open, with a lot of help.</h1>
 <p class="lede">Plenty Software makes free, open-source apps for everyday life, and a small server so a household can share them. None of it would exist without the open-source projects below. Some gave us the app to start from, some do a hard job inside an app, and some we simply learned from.</p>
 </div>
-<div class="stats"><div><b>22</b><span>everyday apps</span></div><div><b>3</b><span>F-Droid repos</span></div><div><b>30+</b><span>projects we build on</span></div></div>
+<div class="stats"><div><b>22</b><span>everyday apps</span></div><div><b>4</b><span>F-Droid repos</span></div><div><b>30+</b><span>projects we build on</span></div></div>
 </div></section>
 {''.join(groups)}
 
@@ -492,6 +506,48 @@ def standard():
 '''
     page('/standard/', 'The Plenty Software Standard', 'The rules everything Plenty Software makes follows: the goals, '
          'the promises, how the apps look and read, and how they are made and released.', 'about', body)
+
+
+# ---------------------------------------------------------------- Plenty Refuel
+def refuel():
+    body = f'''
+<section class="page-hero refuel"><div class="wrap">
+<div class="text">
+<img class="logo" src="/brand/refuel.svg" alt="Plenty Refuel logo" width="96" height="96">
+<p><span class="status">Beta · 0.1.0 · Australia only</span></p>
+<h1>Plenty Refuel</h1>
+<p class="tagline">Fuel prices and chargers near you, across Australia.</p>
+<p class="lede">The cheapest and closest fuel for your car, and electric car chargers, straight from each state's official price scheme and open charger maps. It works on its own, and your location never leaves your phone.</p>
+<div class="cta"><a class="btn sky" href="/download/#repo-refuel" data-fdroid="{intent(*REPOS['refuel'])}">Get it on F-Droid</a><a class="btn ghost" href="{GH}/plenty-refuel/releases">GitHub</a><a class="btn ghost" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/{GH}/plenty-refuel">Obtainium</a></div>
+<p class="fine">Free and open source, by Plenty Software. For Android. No F-Droid yet? <a href="{FDROID_APK}">Download F-Droid</a> first.</p>
+</div>
+</div></section>
+
+<section class="section"><div class="wrap">
+<h2>What's in it</h2>
+<ul class="cards">
+<li class="card"><h3>Map and Nearby</h3><p>The cheapest and closest stations for your car's fuel. Live prices where the state gives them; Victoria's are yesterday's and say so; WA's tomorrow prices come as a notification.</p></li>
+<li class="card"><h3>Your fuels</h3><p>U91, U95, U98, E10, E85, Diesel, Premium diesel and LPG. Star the ones you use and the rest sit under Other.</p></li>
+<li class="card"><h3>Charging</h3><p>Chargers from OpenStreetMap, Open Charge Map and the government lists, and a charge calculator for time and cost.</p></li>
+<li class="card"><h3>Saved and alerts</h3><p>Saved stations and places, and an alert when a price drops under yours.</p></li>
+<li class="card"><h3>Trends and fill-ups</h3><p>Price trends near you, and a fill-up log for each car with discounts, L/100 km (or kWh/100 km) and cost per km.</p></li>
+<li class="card"><h3>Home and Work</h3><p>From your location, the map's centre or a search on the phone. Two widgets (Cheapest nearby, Saved stations) and three shortcuts.</p></li>
+<li class="card"><h3>Your data</h3><p>A backup a day (the newest 7, in a folder you pick if you like), fill-ups as CSV both ways, and moving everything to a new phone.</p></li>
+<li class="card"><h3>Sync, if you like</h3><p>Through your own <a href="{CONNECT}">Plenty Connect</a> server (0.34.0 or newer), which can also hold the state keys and fetch prices once for the whole household, or straight to another phone.</p></li>
+</ul>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="cards two">
+<div class="card"><h3>Fuel data by state</h3><p>Western Australia needs no key. Queensland, New South Wales (with the ACT and Tasmania), South Australia and Victoria each give a key from their own price scheme (free, or a nominal dollar or so in Queensland and South Australia). <b>Settings › Fuel data</b> in the app shows the steps for your state. Put the key on your phone, or have whoever runs your Plenty Connect server add it once for the household.</p></div>
+<div class="card"><h3>Private</h3><p>No ads, no account, no analytics, no tracking. Price and charger requests ask only for a whole state or a wide square of the map, never where you are. Your keys stay on your phone, or on your own server.</p></div>
+</div>
+<p class="fine">Fuel prices: the State of Queensland, the NSW Government (FuelCheck), FuelWatch (Western Australia), the State of South Australia, and the State of Victoria through the Service Victoria Platform (CC BY 4.0). Chargers: OpenStreetMap contributors (ODbL), Open Charge Map (CC BY 4.0) and the state governments' lists. The map: MapLibre Native and OpenFreeMap. Refuel isn't connected to, or endorsed by, any state government or fuel company. 0.1.0 is a beta that passed every automatic check but hasn't yet had its hands-on check on a real phone. <a href="{GH}/plenty-refuel">Source and help on GitHub</a>.</p>
+</div></section>
+'''
+    page('/refuel/', 'Plenty Refuel: fuel prices and chargers near you',
+         'Plenty Refuel by Plenty Software: the cheapest fuel and the nearest chargers across Australia, straight from '
+         'each state, with your location kept on your phone. Beta on F-Droid and GitHub.', 'refuel', body, 'refuel')
 
 
 # ---------------------------------------------------------------- Little Joey
@@ -1630,5 +1686,5 @@ def protect_pages():
 
 
 if __name__ == '__main__':
-    home(); download(); about(); standard(); joey(); restock(); tracker(); privacy(); protect_pages(); not_found()
+    home(); download(); about(); standard(); joey(); refuel(); restock(); tracker(); privacy(); protect_pages(); not_found()
     print('done')

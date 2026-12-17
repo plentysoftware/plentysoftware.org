@@ -51,6 +51,7 @@ code{font-family:var(--mono);font-size:.85em}
 .btn.gold{background:#FFCD00;color:#012169}
 .btn.yellow{background:#FFC94D;color:#0E3A34}
 .btn.peach{background:#F2A779;color:#2A1408}
+.btn.sky{background:#8FD3FF;color:#0B2A45}
 .btn.green{background:#0B6E4F;color:#fff}
 .soon{display:inline-flex;align-items:center;min-height:3.25rem;padding:0 1.4rem;border-radius:14px;border:2px dashed rgba(255,255,255,.5);color:#fff;font-weight:700}
 .cta{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:2rem}
@@ -155,6 +156,7 @@ html.rm *,html.rm *::before,html.rm *::after{transition:none!important;animation
 .door.restock{background:#012169;color:#fff}.door.restock .tag,.door.restock .go{color:#FFCD00}.door.restock p.body{color:#C9D3EE}
 .door.tracker{background:#0E5A52;color:#fff}.door.tracker .tag,.door.tracker .go{color:#FFC94D}.door.tracker p.body{color:#CFE6E2}
 .door.joey{background:#B95B3F;color:#fff}.door.joey .tag,.door.joey .go,.door.joey .chip{color:#FFE1CC}.door.joey p.body{color:#FBE3D4}
+.door.refuel{background:#164E7A;color:#fff}.door.refuel .tag,.door.refuel .go{color:#8FD3FF}.door.refuel p.body{color:#D2E3F1}
 .section{padding-top:5rem}
 .section>.wrap>p.muted,.section .intro{margin-top:.75rem;max-width:44rem;color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin-top:2rem;padding:0;list-style:none}
@@ -189,6 +191,8 @@ html.hc .card p{color:#fff}
 .page-hero.tracker .tagline{color:#FFC94D}
 .page-hero.joey{background:linear-gradient(165deg,#B95B3F 0%,#8E4128 55%,#160C08 100%);color:#fff}
 .page-hero.joey .tagline,.page-hero.joey .status{color:#FFE1CC}
+.page-hero.refuel{background:linear-gradient(165deg,#164E7A 0%,#103A5C 60%,var(--night) 100%);color:#fff}
+.page-hero.refuel .tagline,.page-hero.refuel .status{color:#8FD3FF}
 body.joey{background:#160C08}
 body.joey .card{background:#24150F;border-color:rgba(242,167,121,.16)}
 body.joey .card h3.tint,body.joey .label-tint{color:#F2A779}
@@ -245,6 +249,7 @@ body.joey .card.blue p{color:#C9D5E4}
 .repo.restock{background:#012169;color:#fff}.repo.restock .sub{color:#FFCD00}
 .repo.tracker{background:#0E5A52;color:#fff}.repo.tracker .sub{color:#FFC94D}
 .repo.joey{background:#B95B3F;color:#fff}.repo.joey .sub{color:#FBE3D4}
+.repo.refuel{background:#164E7A;color:#fff}.repo.refuel .sub{color:#D2E3F1}
 .joey-strip{margin-top:1.25rem;display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem;padding:1.4rem 1.6rem;border-radius:24px;background:#B95B3F;color:#fff}
 .joey-strip img{width:52px;height:52px;border-radius:14px}
 .joey-strip .txt{flex:1 1 22rem;min-width:0}
