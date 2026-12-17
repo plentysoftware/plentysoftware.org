@@ -226,7 +226,7 @@ def home():
 <p class="warn">{WARN_ICON}<span><b>Beta releases.</b> These haven't been fully tested yet and aren't recommended for daily use.</span></p>
 <p class="body">Apps for the everyday things on your phone. They look and work the same, back up the same way, and can share one server at home. Take one or take them all.</p>
 <span class="strip">{strip}</span>
-<span class="go">See all 24 apps →</span>
+<span class="go">See all 25 apps →</span>
 </a>
 <a class="door restock" href="/restock/">
 <div class="top-row"><img class="logo" src="/brand/restock.svg" alt="" width="64" height="64"><span class="chip full">{TICK_ICON}Full release</span></div>
@@ -314,7 +314,7 @@ def download():
 <div class="step"><span class="stepno">2</span><h2>Add the ones you want</h2></div>
 <p class="intro">On your phone, tap <b>Add to F-Droid</b>. On a computer, scan the code with your phone's camera. You can also paste the address into F-Droid under Settings, Repositories, +.</p>
 <div class="repos">
-{repo_card('apps', 'Plenty Apps', '24 apps and Plenty Connect', 'Calls, calendar, notes, maps, music, Price Tracker and the rest of the family, all from one repo.', '/brand/plenty-apps.svg', 'apps', '/img/plenty-fdroid-qr.svg')}
+{repo_card('apps', 'Plenty Apps', '25 apps and Plenty Connect', 'Calls, calendar, notes, maps, music, Price Tracker and the rest of the family, all from one repo.', '/brand/plenty-apps.svg', 'apps', '/img/plenty-fdroid-qr.svg')}
 {repo_card('restock', 'Restock', 'Groceries', 'Watches Coles, Woolworths and Aldi, and tells you when a special is real.', '/brand/restock.svg', 'restock', '/img/restock-fdroid-qr.svg')}
 <div class="joey-strip" id="repo-tracker">
 <img src="/brand/price-tracker.svg" alt="" width="52" height="52">
@@ -360,6 +360,7 @@ PROJECTS = [
         ('rxing', 'Apache-2.0', 'https://github.com/rxing-core/rxing', 'Reads and draws barcodes and QR codes (a Rust port of ZXing).', ['Wallet', 'Camera']),
         ('Symphonia', 'MPL-2.0', 'https://github.com/pdeljanov/Symphonia', 'Reads every kind of music and sound file.', ['Music', 'Voice Recorder', 'Files']),
         ('whisper.cpp', 'MIT', 'https://github.com/ggml-org/whisper.cpp', 'Turns recordings into words, on the phone.', ['Voice Recorder']),
+        ('libreadability', 'MIT', 'https://crates.io/crates/libreadability', 'Finds the story on a web page, for a clean reader view.', ['Bookmarks', 'News']),
         ('LocalSend', 'Apache-2.0', 'https://github.com/localsend/localsend', 'The open way of sending files to phones and computers nearby.', ['Files']),
     ]),
     ('Where the information comes from', 'Free services the apps ask, and only when you use them.', [
@@ -376,6 +377,7 @@ PROJECTS = [
         ('Warracker', 'Ideas', 'https://github.com/sassanix/Warracker', 'Keeping warranties and receipts together.', ['Warranty']),
         ('Socket Weather', 'Ideas', 'https://github.com/chris-horner/SocketWeather', 'How to read the Bureau’s data.', ['Weather']),
         ('Actual Budget, Ivy Wallet and Cashew', 'Ideas', 'https://actualbudget.org', 'Budgets that don’t need a bank login.', ['Budget']),
+        ('Feeder and Read You', 'Ideas', 'https://github.com/spacecowboy/Feeder', 'Feed readers that stay out of the way.', ['News']),
     ]),
 ]
 
