@@ -31,6 +31,7 @@ REPOS = {
     'apps': ('apps.plentysoftware.org', 'DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87'),
     'restock': ('restock.plentysoftware.org', '74b35f1e9885dafc7c38a3cf9c7a503343a4156580760e4d257b531e74c908d6'),
     'tracker': ('pricetracker.plentysoftware.org', '59d36e24b49da45ad41ea24835889503bb16fb0a5156b93d4db8a71ef4d3e2bc'),
+    'joey': ('littlejoey.plentysoftware.org', '35ad9730b55364f48ce48602eb31519b30dea5ba7abdb646788415fb89d772a5'),
 }
 
 A11Y_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
@@ -279,7 +280,7 @@ def repo_card(cls, name, sub, text, icon, key, qr):
 <div class="head"><img src="{icon}" alt="" width="52" height="52"><div><h3>{name}</h3><p class="sub">{sub}</p></div></div>
 <p class="body">{text}</p>
 <div class="get"><img class="qr" src="{qr}" alt="QR code that adds the {name} repo to F-Droid" width="112" height="112">
-<div class="acts"><a class="btn small {'green' if cls == 'apps' else 'gold' if cls == 'restock' else 'yellow'}" href="#repo-{key}" data-fdroid="{intent(host, fp)}">Add to F-Droid</a><span>or scan the code</span></div></div>
+<div class="acts"><a class="btn small {'green' if cls == 'apps' else 'gold' if cls == 'restock' else 'peach' if cls == 'joey' else 'yellow'}" href="#repo-{key}" data-fdroid="{intent(host, fp)}">Add to F-Droid</a><span>or scan the code</span></div></div>
 <p class="url">https://{host}/repo?fingerprint={fp}</p>
 </div>'''
 
@@ -320,12 +321,7 @@ def download():
 <div class="txt"><h3>Price Tracker has moved</h3><p>From version 0.21.0 Price Tracker is in the Plenty Apps repo above. Had it from its own repo? Add the Plenty Apps repo and it updates from there, keeping everything. Then you can remove the old Price Tracker repo from F-Droid.</p></div>
 <a class="btn small yellow" href="{APPS_SITE}price-tracker/">See Price Tracker</a>
 </div>
-</div>
-<div class="joey-strip">
-<img src="/brand/little-joey.svg" alt="" width="52" height="52">
-<div class="txt"><h3>Little Joey</h3><p>Our baby tracker is still being built. Its own F-Droid repo is coming soon. Until then, you can follow along on GitHub.</p></div>
-<span class="soon">F-Droid coming soon</span>
-<a class="btn small peach" href="{GH}/little-joey">GitHub</a>
+{repo_card('joey', 'Little Joey', 'Baby tracker · beta', 'Feeds, sleeps and nappies, shared live between parents, and simple at 3am.', '/brand/little-joey.svg', 'joey', '/img/little-joey-fdroid-qr.svg')}
 </div>
 </div></section>
 
@@ -499,12 +495,12 @@ def joey():
 <section class="page-hero joey"><div class="wrap">
 <div class="text">
 <img class="logo" src="/brand/little-joey.svg" alt="Little Joey logo" width="96" height="96">
-<p><span class="status">In the works · coming soon</span></p>
+<p><span class="status">Beta · 0.1.0</span></p>
 <h1>Little Joey</h1>
 <p class="tagline">A baby tracker that stays with your family.</p>
 <p class="lede">Feeds, sleeps and nappies in a tap, made for 3am with a baby in one arm. Two parents see each other's entries as they happen, and none of it goes to anyone else's cloud.</p>
-<div class="cta"><span class="soon">F-Droid coming soon</span><a class="btn peach" href="{GH}/little-joey">Follow it on GitHub</a></div>
-<p class="fine">Free and open source, by Plenty Software. For Android.</p>
+<div class="cta"><a class="btn peach" href="/download/#repo-joey" data-fdroid="{intent(*REPOS['joey'])}">Get it on F-Droid</a><a class="btn ghost" href="{GH}/little-joey/releases">GitHub</a><a class="btn ghost" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/{GH}/little-joey">Obtainium</a></div>
+<p class="fine">Free and open source, by Plenty Software. For Android. No F-Droid yet? <a href="{FDROID_APK}">Download F-Droid</a> first.</p>
 </div>
 <div class="shots">
 <div class="phone s"><img src="/img/little-joey/today.webp" alt="Little Joey's Today screen: a sleep running, and big Feed, Sleep and Nappy buttons with how long ago each was" width="540" height="1169"></div>
@@ -524,8 +520,8 @@ def joey():
 <section class="section"><div class="wrap split">
 <div class="txt">
 <h2>See the day at a glance</h2>
-<p>A timeline of every feed, sleep and nappy, with who logged each one. Trends for the last week, month or since birth, and a sleep pattern map that shows the nights getting longer.</p>
-<p>When the child health nurse asks how things are going, a clean PDF report has the totals, a day-by-day table and the questions you jotted down at 3am.</p>
+<p>A timeline of every feed, sleep and nappy, with who logged each one, and Last 24 hours at a glance. Trends show your own numbers over time.</p>
+<p>When the child health nurse asks how things are going, a clean PDF report has the totals and a day-by-day table.</p>
 </div>
 <div class="shots">
 <div class="phone xs"><img src="/img/little-joey/feed.webp" alt="The breastfeed timer with big Left and Right circles" width="540" height="1169" loading="lazy"></div>
@@ -536,32 +532,32 @@ def joey():
 
 <section class="section"><div class="wrap">
 <h2>What's in it</h2>
-<p class="intro">The first version covers the everyday. The rest is on the way. Any tracker you don't need can be switched off, and it disappears everywhere.</p>
+<p class="intro">The first beta covers the everyday and much more. Any tracker you don't need can be switched off, and it disappears everywhere.</p>
 <div class="lists">
-<div class="card"><p class="eyebrow label-tint">First version</p><ul>
+<div class="card"><p class="eyebrow label-tint">In 0.1.0</p><ul>
 <li>Breastfeed timer that remembers the last side</li><li>Bottles: formula, expressed, mixed or donor, in mL</li>
-<li>Sleep timer, wake windows and night wakings</li><li>Nappies in one tap, with colour and rash if you want</li>
-<li>Pump timer, tummy time, bath, temperatures and medicines given</li><li>Twins and siblings, with "log for both"</li>
-<li>Lock-screen timer, widgets and Quick Settings tiles</li><li>Contraction timer, kick counter and due date countdown</li>
-<li>CSV export and a PDF report for the nurse or GP</li></ul></div>
+<li>Sleep timer and Awake for</li><li>Nappies in one tap, with colour and rash if you want</li>
+<li>Pump timer, tummy time, bath, temperatures and medicines given</li><li>Twins and siblings, with Feeding both</li>
+<li>Lock-screen timer, a widget, Quick Settings tiles and NFC stickers</li><li>Contractions, kicks and the due date</li>
+<li>Solids, the milk stash and formula stock</li><li>Growth with the WHO line, vaccines and visits</li>
+<li>Moments with photos, the baby book and a monthly photo card</li><li>Grandparents and daycare, with their own access</li>
+<li>Routines and white noise, teething and potty</li><li>Backups, CSV, Baby Buddy both ways, and a PDF for the nurse or GP</li></ul></div>
 <div class="card later"><p class="eyebrow label-tint">We're working on it</p><ul>
-<li>Solids and allergen introduction</li><li>Milk stash, with use-by reminders</li>
-<li>Growth charts and the immunisation schedule</li><li>Moments: firsts, photos and a baby book</li>
-<li>Grandparents and carers, with their own access</li><li>Import from Baby Buddy and other trackers</li>
-<li>Home Assistant: nursery temperature and night-feed lamps</li><li>Wear OS watch app</li></ul></div>
+<li>Home Assistant: nursery temperature and night-feed lamps</li><li>Wear OS watch app</li>
+<li>Imports from other trackers</li></ul></div>
 </div>
 </div></section>
 
 <section class="section"><div class="wrap">
 <div class="cards two">
-<div class="card blue"><h3>Three ways to share</h3><p><b>Just this phone</b> works with nothing else. <b>Phone to phone</b> keeps two parents in step over your own Wi-Fi. <b>Plenty Connect</b> is there for households that run one, and adds Home Assistant later on.</p></div>
+<div class="card blue"><h3>Three ways to share</h3><p><b>Just this phone</b> works with nothing else. <b>Phone to phone</b> keeps two parents in step over your own Wi-Fi. <b>Plenty Connect</b> is there for households that run one (0.32.0 or newer), with Log only for daycare, and adds Home Assistant later on.</p></div>
 <div class="card"><h3>Records, not advice</h3><p>Little Joey writes things down and shows them back to you. It never gives medical advice or works out doses. Where it matters, it links to Healthdirect, Red Nose, ASCIA and PANDA.</p></div>
 </div>
 </div></section>
 '''
     page('/little-joey/', 'Little Joey: a baby tracker that stays with your family',
          'Little Joey by Plenty Software: feeds, sleeps and nappies in a tap, two parents in step, and nothing on anyone '
-         'else’s cloud. Coming soon.', 'joey', body, 'joey')
+         'else’s cloud. Beta on F-Droid and GitHub.', 'joey', body, 'joey')
 
 
 # ---------------------------------------------------------------- Restock and Price Tracker
