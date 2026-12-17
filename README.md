@@ -12,7 +12,7 @@ serves the files in `public/` as static assets, and every push to `main` goes li
 | Home (the three front doors) | `public/index.html` |
 | Plenty Apps | `public/apps/index.html` |
 | Restock | `public/restock/index.html` |
-| Price Tracker | `public/price-tracker/index.html` |
+| Price Tracker (moved into Plenty Apps with 0.21.0: this page sends people to /apps/price-tracker/) | `public/price-tracker/index.html` |
 | Privacy Tools (privacy and security help: overview, help, guides, recommended apps) | `public/protect/` |
 | Privacy | `public/privacy/index.html` |
 | Plenty Apps (the app list, every app's page, Plenty Connect, Help, Credits, their privacy policy) | `public/apps/`, built by `tools/make_apps.py` |

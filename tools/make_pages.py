@@ -99,7 +99,7 @@ def top(current=''):
         cur = ' aria-current="page"' if key == current else ''
         return f'<a href="{href}"{cur}>{label}</a>'
     prod = ''.join([link(APPS_SITE, 'Plenty Apps', 'apps'), link('/restock/', 'Restock', 'restock'),
-                    link('/price-tracker/', 'Price Tracker', 'tracker'), link('/little-joey/', 'Little Joey', 'joey'),
+                    link(APPS_SITE + 'price-tracker/', 'Price Tracker', 'tracker'), link('/little-joey/', 'Little Joey', 'joey'),
                     link(CONNECT, 'Plenty Connect', 'connect')])
     about = ' aria-current="page"' if current == 'about' else ''
     prot = ' aria-current="page"' if current == 'protect' else ''
@@ -136,7 +136,7 @@ def top(current=''):
 FOOT = f'''</main>
 <footer class="foot"><div class="wrap"><div>
 <a class="brand" href="/"><img src="/brand/plenty-apps-icon.svg" alt="" width="28" height="28">Plenty Software</a>
-<nav aria-label="More"><a href="{APPS_SITE}">Plenty Apps</a><a href="/restock/">Restock</a><a href="/price-tracker/">Price Tracker</a><a href="/little-joey/">Little Joey</a><a href="/protect/">Privacy Tools</a><a href="/about/">About</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a href="{GH}">GitHub</a><a href="mailto:support@plentysoftware.org">Contact</a></nav>
+<nav aria-label="More"><a href="{APPS_SITE}">Plenty Apps</a><a href="/restock/">Restock</a><a href="{APPS_SITE}price-tracker/">Price Tracker</a><a href="/little-joey/">Little Joey</a><a href="/protect/">Privacy Tools</a><a href="/about/">About</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a href="{GH}">GitHub</a><a href="mailto:support@plentysoftware.org">Contact</a></nav>
 </div><p class="copy">© 2026 Plenty Software · Free software under the GPL-3.0</p></div></footer>
 </body>
 </html>
@@ -225,7 +225,7 @@ def home():
 <p class="warn">{WARN_ICON}<span><b>Beta releases.</b> These haven't been fully tested yet and aren't recommended for daily use.</span></p>
 <p class="body">Apps for the everyday things on your phone. They look and work the same, back up the same way, and can share one server at home. Take one or take them all.</p>
 <span class="strip">{strip}</span>
-<span class="go">See all 22 apps →</span>
+<span class="go">See all 24 apps →</span>
 </a>
 <a class="door restock" href="/restock/">
 <div class="top-row"><img class="logo" src="/brand/restock.svg" alt="" width="64" height="64"><span class="chip full">{TICK_ICON}Full release</span></div>
@@ -233,13 +233,6 @@ def home():
 <p class="tag">Half price? Prove it.</p>
 <p class="body">Watches Coles, Woolworths and Aldi, and tells you when a special is real, when to wait, and when to swap.</p>
 <span class="go">See Restock →</span>
-</a>
-<a class="door tracker" href="/price-tracker/">
-<div class="top-row"><img class="logo" src="/brand/price-tracker.svg" alt="" width="64" height="64"><span class="chip beta">Beta</span></div>
-<h2>Price Tracker</h2>
-<p class="tag">Watch a price at every shop.</p>
-<p class="body">Add a link from each shop that sells it. It checks every day and tells you when a price moves.</p>
-<span class="go">See Price Tracker →</span>
 </a>
 <a class="door joey" href="/little-joey/">
 <div class="top-row"><img class="logo" src="/brand/little-joey.svg" alt="" width="64" height="64"><span class="chip">Coming soon</span></div>
@@ -320,9 +313,13 @@ def download():
 <div class="step"><span class="stepno">2</span><h2>Add the ones you want</h2></div>
 <p class="intro">On your phone, tap <b>Add to F-Droid</b>. On a computer, scan the code with your phone's camera. You can also paste the address into F-Droid under Settings, Repositories, +.</p>
 <div class="repos">
-{repo_card('apps', 'Plenty Apps', '22 apps and Plenty Connect', 'Calls, calendar, notes, maps, music and the rest of the family, all from one repo.', '/brand/plenty-apps.svg', 'apps', '/img/plenty-fdroid-qr.svg')}
+{repo_card('apps', 'Plenty Apps', '24 apps and Plenty Connect', 'Calls, calendar, notes, maps, music, Price Tracker and the rest of the family, all from one repo.', '/brand/plenty-apps.svg', 'apps', '/img/plenty-fdroid-qr.svg')}
 {repo_card('restock', 'Restock', 'Groceries', 'Watches Coles, Woolworths and Aldi, and tells you when a special is real.', '/brand/restock.svg', 'restock', '/img/restock-fdroid-qr.svg')}
-{repo_card('tracker', 'Price Tracker', 'Prices anywhere', 'Add a link from each shop that sells it, and hear when a price moves.', '/brand/price-tracker.svg', 'tracker', '/img/price-tracker-fdroid-qr.svg')}
+<div class="joey-strip" id="repo-tracker">
+<img src="/brand/price-tracker.svg" alt="" width="52" height="52">
+<div class="txt"><h3>Price Tracker has moved</h3><p>From version 0.21.0 Price Tracker is in the Plenty Apps repo above. Had it from its own repo? Add the Plenty Apps repo and it updates from there, keeping everything. Then you can remove the old Price Tracker repo from F-Droid.</p></div>
+<a class="btn small yellow" href="{APPS_SITE}price-tracker/">See Price Tracker</a>
+</div>
 </div>
 <div class="joey-strip">
 <img src="/brand/little-joey.svg" alt="" width="52" height="52">
@@ -632,62 +629,17 @@ def restock():
 
 
 def tracker():
-    host, fp = REPOS['tracker']
-    body = f'''
-<section class="page-hero tracker"><div class="wrap">
-<div class="text">
-<img class="logo" src="/brand/price-tracker.svg" alt="Price Tracker logo" width="96" height="96">
-<h1>Price Tracker</h1>
-<p class="tagline">Watch a price at every shop. Buy when it's right.</p>
-<p class="lede">A free, open-source app for Android. Add a link from each shop that has what you want. It checks the prices every day and tells you when one moves.</p>
-<div class="cta"><a class="btn yellow" href="/download/#repo-tracker" data-fdroid="{intent(host, fp)}">Get it on F-Droid</a><a class="btn ghost" href="{GH}/plenty-price-tracker">GitHub</a></div>
-<p class="fine">No F-Droid yet? <a href="{FDROID_APK}">Download F-Droid</a> first.</p>
-</div>
-</div></section>
-
-<section class="showcase"><div class="wrap">
-<img src="/img/price-tracker-showcase.webp" alt="Price Tracker on three phones: the things being watched with their best prices, a laptop's price history at three shops, and the archive of things bought" width="1600" height="900" loading="lazy">
-<p class="fine">Example things and prices.</p>
-</div></section>
-
-<section class="section"><div class="wrap">
-<h2>How it works</h2>
-<ul class="cards">
-<li class="card"><div class="num">1</div><h3>Add the links</h3><p>Found a laptop at three shops? Paste the three links, or share each page from your browser.</p></li>
-<li class="card"><div class="num">2</div><h3>It checks every day</h3><p>Your phone looks at each shop's page and keeps the price.</p></li>
-<li class="card"><div class="num">3</div><h3>It tells you</h3><p>You get a notification when the price changes, with the cheapest shop.</p></li>
-</ul>
-</div></section>
-
-<section class="section"><div class="wrap">
-<h2>What's in it</h2>
-<ul class="cards">
-<li class="card"><h3>The best price now</h3><p>Each thing you're watching, its lowest price, which shop has it and what changed.</p></li>
-<li class="card"><h3>Alerts you choose</h3><p>Any change, your price, on sale, the lowest yet, or back in stock.</p></li>
-<li class="card"><h3>Price history</h3><p>One chart with a line for each shop, over 30 days, 3 months or all of it.</p></li>
-<li class="card"><h3>Not just one shop</h3><p>Works from a shop's own web page, so you're not stuck with a set list.</p></li>
-<li class="card"><h3>Archive</h3><p>What you bought, what you paid and what you saved.</p></li>
-<li class="card"><h3>Sync, if you want it</h3><p>Your own Plenty Connect server, your other phone over Wi-Fi, or a folder.</p></li>
-<li class="card"><h3>Yours to take</h3><p>Backups, a spreadsheet of every price, and an easy move to a new phone.</p></li>
-<li class="card"><h3>No ads, no account</h3><p>No sponsored results and no shopping links that earn us money.</p></li>
-</ul>
-<p class="fine">Some shops turn apps away. For those, you can open the shop's page in the app and read the price with it, or type the price in yourself.</p>
-</div></section>
-
-<section class="section"><div class="wrap narrow">
-<p class="quote"><b>What you're watching is your business.</b> Your phone visits the shops you add, the way a browser does. Nothing goes to Plenty Software. <a href="{GH}/plenty-price-tracker#privacy">More about privacy</a>.</p>
-</div></section>
-
-<section class="section"><div class="wrap">
-<div class="cards two">
-<div class="card"><h3>Android</h3><p>It's a beta (versions 0.x), so back up anything important. Price Tracker has its own F-Droid repo: <a href="/download/#repo-tracker">add it to F-Droid</a>. Every release is on <a href="{GH}/plenty-price-tracker/releases">GitHub</a> too, signed with the same key.</p></div>
-<div class="card"><h3>iPhone and iPad</h3><p>Planned for later, after Android.</p></div>
-</div>
-<p class="fine">Buying groceries? <a href="/restock/">Restock</a> is made for Coles, Woolworths and Aldi. Price Tracker isn't connected to, or endorsed by, any shop.</p>
-</div></section>
-'''
-    page('/price-tracker/', 'Price Tracker: watch a price at every shop', 'Price Tracker checks the price of anything, '
-         'at every shop you add, and tells you when it moves. Free and open source.', 'tracker', body)
+    """Price Tracker moved into Plenty Apps with 0.21.0 (Declan, 16 Dec 2026): the old page sends people there."""
+    to = 'https://plentysoftware.org/apps/price-tracker/'
+    os.makedirs(os.path.join(ROOT, 'price-tracker'), exist_ok=True)
+    with open(os.path.join(ROOT, 'price-tracker', 'index.html'), 'w') as f:
+        f.write(f'''<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price Tracker has moved to Plenty Apps</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="{to}">
+<meta http-equiv="refresh" content="0; url={to}"></head>
+<body><p>Price Tracker is now one of the Plenty Apps: <a href="{to}">plentysoftware.org/apps/price-tracker/</a>.</p></body></html>
+''')
 
 
 def privacy():
