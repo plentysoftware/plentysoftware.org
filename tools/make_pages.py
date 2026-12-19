@@ -140,7 +140,7 @@ FOOT = f'''</main>
 <footer class="foot"><div class="wrap"><div>
 <a class="brand" href="/"><img src="/brand/plenty-apps-icon.svg" alt="" width="28" height="28">Plenty Software</a>
 <nav aria-label="More"><a href="{APPS_SITE}">Plenty Apps</a><a href="/restock/">Restock</a><a href="/little-joey/">Little Joey</a><a href="/refuel/">Refuel</a><a href="/protect/">Privacy Tools</a><a href="/about/">About</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a href="{GH}">GitHub</a><a href="mailto:support@plentysoftware.org">Contact</a></nav>
-</div><p class="copy">© 2026 Plenty Software · Free software under the GPL-3.0</p></div></footer>
+</div><p class="copy">© 2026 Plenty Software · Free software under the GPL-3.0-or-later</p></div></footer>
 </body>
 </html>
 '''
@@ -225,7 +225,7 @@ def home():
 <div class="top-row"><img class="logo" src="/brand/plenty-apps.svg" alt="" width="64" height="64"><span class="chip beta">Beta</span></div>
 <h2>Plenty Apps</h2>
 <p class="tag">Everyday apps, one look.</p>
-<p class="warn">{WARN_ICON}<span><b>Beta releases.</b> These haven't been fully tested yet and aren't recommended for daily use.</span></p>
+<p class="warn">{WARN_ICON}<span><b>Beta:</b> used every day, still being polished.</span></p>
 <p class="body">Apps for the everyday things on your phone. They look and work the same, back up the same way, and can share one server at home. Take one or take them all.</p>
 <span class="strip">{strip}</span>
 <span class="go">See all {APP_COUNT} apps →</span>
@@ -258,9 +258,9 @@ def home():
 <h2>What you can count on</h2>
 <ul class="cards">
 <li class="card"><div class="num">01</div><h3>Private by design</h3><p>No accounts, no ads, no analytics. What you put in stays on your phone, or on your own server.</p></li>
-<li class="card"><div class="num">02</div><h3>Open source</h3><p>Every line is on GitHub under the GPL-3.0, so anyone can check what the apps do.</p></li>
+<li class="card"><div class="num">02</div><h3>Open source</h3><p>Every line is on GitHub under the GPL-3.0-or-later, so anyone can check what the apps do.</p></li>
 <li class="card"><div class="num">03</div><h3>Secure</h3><p>Signed releases, locked backups and an encrypted link to your server.</p></li>
-<li class="card"><div class="num">04</div><h3>Built to last</h3><p>Everything works offline. No company server to shut down, no subscription to lapse.</p></li>
+<li class="card"><div class="num">04</div><h3>Built to last</h3><p>The everyday things work offline. No company server to shut down, no subscription to lapse.</p></li>
 </ul>
 <p class="fine">How we make sure of it: <a href="/standard/">the Plenty Software Standard</a>.</p>
 </div></section>
@@ -271,7 +271,7 @@ def home():
 <div class="txt">
 <p class="eyebrow">Plenty Connect Server</p>
 <h2 id="band-connect">Connecting your household and all your favourite apps</h2>
-<p class="body">One small server at home keeps every phone in the house in step: Plenty Apps, Restock, Little Joey and Refuel. It runs on a NAS or any spare computer, and your family's things never leave it.</p>
+<p class="body">One small server at home keeps every phone in the house in step: Plenty Apps, Restock, Little Joey and Refuel. It runs on a NAS or any spare computer, so your family's things stay in your home, not in someone else's cloud.</p>
 </div>
 <div class="cta"><a class="btn small" href="{CONNECT}">See Plenty Connect</a><a class="btn ghost small" href="{CONNECT_GUIDE}">Set it up</a></div>
 </section>
@@ -375,8 +375,8 @@ PROJECTS = [
         ('LocalSend', 'Apache-2.0', 'https://github.com/localsend/localsend', 'The open way of sending files to phones and computers nearby.', ['Files']),
     ]),
     ('Where the information comes from', 'Free services the apps ask, only when you use them, and the open data built into them.', [
-        ('Bureau of Meteorology', 'Australia', 'https://www.bom.gov.au', 'Forecasts, radar and warnings.', ['Weather']),
-        ('Open-Meteo', 'Free service', 'https://open-meteo.com', 'Forecast models from around the world, and the weather for your plants.', ['Weather', 'Plants']),
+        ('Open-Meteo', 'Free service', 'https://open-meteo.com', 'Forecasts from weather models around the world (Weather’s forecasts, unless you pick your own server), and the weather for your plants.', ['Weather', 'Plants']),
+        ('Bureau of Meteorology', 'Australia', 'https://www.bom.gov.au', 'Weather warnings and the rain radar.', ['Weather']),
         ('Pl@ntNet, Wikipedia and GBIF', 'Free service', 'https://plantnet.org', 'Naming a plant from a photo, and what to know about it.', ['Plants']),
         ('MusicBrainz and LRCLIB', 'Free service', 'https://musicbrainz.org', 'Album details and song lyrics.', ['Music', 'Code Scanner']),
         ('Open Food Facts', 'ODbL', 'https://world.openfoodfacts.org', 'Food and product details from a barcode, with its sister databases for beauty, pet food and other products.', ['Health', 'Code Scanner']),
@@ -426,7 +426,7 @@ def about():
 <div class="standard">
 <div class="card"><h3>What we're working towards</h3><p>Everyday apps that belong to the people who use them, and that a household can run for itself, for as long as it likes. Every decision is weighed against four things: uniformity, privacy and security, transparency and simplicity.</p></div>
 <div class="card"><h3>Our promises</h3><ol><li>It works on your phone by itself.</li><li>Nothing leaves your phone unless you send it.</li><li>No ads, no analytics, no tracking.</li><li>You can always take your things with you.</li><li>It's all open source, and the code does what we say.</li></ol></div>
-<div class="card"><h3>How it looks and reads</h3><p>One look and one Settings layout across the family, with the everyday things a tap away. Plain Australian English, no jargon and no error codes. Big text, high contrast and screen readers are supported throughout.</p></div>
+<div class="card"><h3>How it looks and reads</h3><p>One look and one Settings layout across the family, with the everyday things a tap away. Plain Australian English, no jargon and no error codes. Big text, high contrast, reduced motion and screen readers are built in, and we build towards WCAG 2.2 AA.</p></div>
 </div>
 </div></section>
 
@@ -441,7 +441,7 @@ def about():
 </div>
 <div class="logo-parts">
 <div class="card"><h3>A tree drawn like a network</h3><p>Look closely and the tree is drawn as connections: one trunk, with branches that end in round points. That's how Plenty is put together. Every app grows from the same shared code, and a household's phones join back to one server of its own. Like a family tree, each branch goes its own way and stays attached.</p></div>
-<div class="card"><h3>Rooted at home</h3><p>The trunk runs down into the shield and stops there. Nothing reaches outside it. The apps keep your things on your phone and do their work there, so they don't stop working when a company changes its plans. Restock is the one exception: shop prices can only come from the shops.</p></div>
+<div class="card"><h3>Rooted at home</h3><p>The trunk runs down into the shield and stops there. The apps keep your things on your phone and do their work there, so they don't stop working when a company changes its plans. When an app needs something from outside, like a forecast, a news feed or this week's shop prices, it asks only for that, and it tells you where it asks.</p></div>
 <div class="card"><h3>The shield comes first</h3><p>The shield isn't a badge stuck on the side. It's the outline of the whole mark, and everything else sits inside it. That's the order things are built in: privacy and security set the boundary, and the features fit within it.</p></div>
 <div class="card"><h3>Navy, green and a touch of gold</h3><p>Navy for the shield, and green for the canopy, which ends in a soft, uneven edge like a treeline. A white edge keeps the shield clear on the navy tile. Gold is kept for the extra piece each part of the family adds, like Plenty Connect's server or the keyhole in Privacy Tools. The rounded corners and even line weights match the app icons, so it sits naturally beside them.</p></div>
 </div>
@@ -456,7 +456,7 @@ def about():
 
 <section class="section"><div class="wrap">
 <div class="band">
-<div class="txt"><h2>Giving back</h2><p>Every Plenty app is GPL-3.0, so anything we add is free for others to use in turn. Each app's About page names the projects it uses, with their licences.</p></div>
+<div class="txt"><h2>Giving back</h2><p>Every Plenty app is free software under the GPL-3.0-or-later, so anything we add is free for others to use in turn. Each app's About page names the projects it uses, with their licences.</p></div>
 <div class="cta"><a class="btn" href="{GH}">Plenty Software on GitHub</a><a class="btn ghost" href="mailto:support@plentysoftware.org">support@plentysoftware.org</a></div>
 </div>
 </div></section>
@@ -502,7 +502,7 @@ def standard():
 <p class="eyebrow">About</p>
 <h1>The Plenty Software Standard</h1>
 {''.join(out)}
-<p class="fine">Last updated 9 December 2026. <a href="/about/">Back to About</a>.</p>
+<p class="fine">Last updated 20 December 2026. <a href="/about/">Back to About</a>.</p>
 </div></section>
 '''
     page('/standard/', 'The Plenty Software Standard', 'The rules everything Plenty Software makes follows: the goals, '
@@ -687,7 +687,7 @@ def restock():
 
 
 def tracker():
-    """Price Tracker moved into Plenty Apps with 0.21.0 (Declan, 16 Dec 2026): the old page sends people there."""
+    """Price Tracker moved into Plenty Apps with 0.21.0 (16 Dec 2026): the old page sends people there."""
     to = 'https://plentysoftware.org/apps/price-tracker/'
     os.makedirs(os.path.join(ROOT, 'price-tracker'), exist_ok=True)
     with open(os.path.join(ROOT, 'price-tracker', 'index.html'), 'w') as f:
@@ -713,9 +713,12 @@ def privacy():
 <li>The site is hosted on Cloudflare. Like any web host, Cloudflare handles your IP address and browser details to deliver the page and protect it from attacks. We don't use these to identify you, and we don't add any tracking on top.</li>
 <li>Links to GitHub and F-Droid take you to those services, under their own privacy policies.</li>
 </ul>
+<h2>Our F-Droid repos</h2>
+<p>The Plenty Apps F-Droid repo is served by GitHub Pages, which sees your IP address when your app store checks for updates. The Restock, Little Joey and Plenty Refuel repos are served the same way. Like this website, they pass through Cloudflare on the way. We add no tracking to them.</p>
 <h2>The apps</h2>
 <p>Each app has its own privacy policy, and the same promises: no accounts, no ads, no tracking, and nothing about you sent to the people who make it, unless you choose to send it (feedback, for example).</p>
-<p>Plenty Connect and the Restock server are servers you run yourself. What your phones sync goes to your server, and nowhere else. Nobody at Plenty Software can see it.</p>
+<p>Plenty Connect and the Restock server are servers you or your household run. What your phones sync goes to your server, and nowhere else. Nobody at Plenty Software can see it.</p>
+<p>On Plenty Connect, the people who run your server (its admins) can download a copy of your data. Each download is logged. The link between phone and server is encrypted, and so is the data on the server's disk. Locked notes, locked folders and locked backups are sealed on your phone, so the server can't open them.</p>
 <ul>
 <li><a href="/apps/privacy/">Plenty Apps privacy policy</a></li>
 <li><a href="{GH}/Restock/blob/main/PRIVACY.md">Restock privacy policy</a></li>
@@ -727,7 +730,7 @@ def privacy():
 <p>If you email <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a>, we use your message only to reply to you. We never share it or add you to a mailing list. When you use Send feedback in a Plenty app, the app's version, your phone's model and its Android version go in only if you tick the box, and the email shows exactly what's added before you send it.</p>
 <h2>Questions</h2>
 <p>Email <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a>. To report a security problem, see <a href="/.well-known/security.txt">security.txt</a>.</p>
-<p class="fine">Last updated 9 December 2026.</p>
+<p class="fine">Last updated 20 December 2026.</p>
 </div></section>
 '''
     page('/privacy/', 'Privacy: Plenty Software', 'This website doesn’t track you, and neither do the apps.', 'privacy', body)

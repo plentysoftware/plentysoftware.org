@@ -119,8 +119,8 @@ def style_rules():
 
 # ---- the page shell: this site's top bar and footer, then a Plenty Apps bar and the beta notice ---------------
 SUB = [('', 'All apps'), ('connect/', 'Plenty Connect'), ('help/', 'Help'), ('privacy/', 'Privacy'), ('credits/', 'Credits')]
-BETA = ('<div class="betabar" role="note">' + mp.WARN_ICON + '<span><b>Beta releases.</b> Plenty Apps haven’t been fully '
-        'tested yet and aren’t recommended for daily use.</span><a href="/apps/#apps">What this means</a></div>')
+BETA = ('<div class="betabar" role="note">' + mp.WARN_ICON + '<span><b>Beta:</b> used every day, still being polished.'
+        '</span><a href="/apps/#apps">What this means</a></div>')
 CSS_LINK = ''
 # /site.css takes the browser's spacing off paragraphs; the apps stylesheet counts on it, so it's put back first.
 RESTORE = '.pa main p{margin:1em 0}'
