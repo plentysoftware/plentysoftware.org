@@ -557,7 +557,7 @@ def joey():
 <section class="page-hero joey"><div class="wrap">
 <div class="text">
 <img class="logo" src="/brand/little-joey.svg" alt="Little Joey logo" width="96" height="96">
-<p><span class="status">Beta · 0.1.1</span></p>
+<p><span class="status">Beta · 0.22.0</span></p>
 <h1>Little Joey</h1>
 <p class="tagline">A baby tracker that stays with your family.</p>
 <p class="lede">Feeds, sleeps and nappies in a tap, made for 3am with a baby in one arm. Two parents see each other's entries as they happen, and none of it goes to anyone else's cloud.</p>
@@ -596,7 +596,7 @@ def joey():
 <h2>What's in it</h2>
 <p class="intro">The first beta covers the everyday and much more. Any tracker you don't need can be switched off, and it disappears everywhere.</p>
 <div class="lists">
-<div class="card"><p class="eyebrow label-tint">In 0.1.1</p><ul>
+<div class="card"><p class="eyebrow label-tint">In 0.22.0</p><ul>
 <li>Breastfeed timer that remembers the last side</li><li>Bottles: formula, expressed, mixed or donor, in mL</li>
 <li>Sleep timer and Awake for</li><li>Nappies in one tap, with colour and rash if you want</li>
 <li>Pump timer, tummy time, bath, temperatures and medicines given</li><li>Twins and siblings, with Feeding both</li>
