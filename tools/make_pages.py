@@ -515,7 +515,7 @@ def refuel():
 <section class="page-hero refuel"><div class="wrap">
 <div class="text">
 <img class="logo" src="/brand/refuel.svg" alt="Plenty Refuel logo" width="96" height="96">
-<p><span class="status">Beta · 0.1.0 · Australia only</span></p>
+<p><span class="status">Beta · 0.22.0 · Australia only</span></p>
 <h1>Plenty Refuel</h1>
 <p class="tagline">Fuel prices and chargers near you, across Australia.</p>
 <p class="lede">The cheapest and closest fuel for your car, and electric car chargers, straight from each state's official price scheme and open charger maps. It works on its own, and your location never leaves your phone.</p>
@@ -543,7 +543,7 @@ def refuel():
 <div class="card"><h3>Fuel data by state</h3><p>Western Australia needs no key. Queensland, New South Wales (with the ACT and Tasmania), South Australia and Victoria each give a key from their own price scheme (free, or a nominal dollar or so in Queensland and South Australia). <b>Settings › Fuel data</b> in the app shows the steps for your state. Put the key on your phone, or have whoever runs your Plenty Connect server add it once for the household.</p></div>
 <div class="card"><h3>Private</h3><p>No ads, no account, no analytics, no tracking. Price and charger requests ask only for a whole state or a wide square of the map, never where you are. Your keys stay on your phone, or on your own server.</p></div>
 </div>
-<p class="fine">Fuel prices: the State of Queensland, the NSW Government (FuelCheck), FuelWatch (Western Australia), the State of South Australia, and the State of Victoria through the Service Victoria Platform (CC BY 4.0). Chargers: OpenStreetMap contributors (ODbL), Open Charge Map (CC BY 4.0) and the state governments' lists. The map: MapLibre Native and OpenFreeMap. Refuel isn't connected to, or endorsed by, any state government or fuel company. 0.1.0 is a beta that passed every automatic check but hasn't yet had its hands-on check on a real phone. <a href="{GH}/plenty-refuel">Source and help on GitHub</a>.</p>
+<p class="fine">Fuel prices: the State of Queensland, the NSW Government (FuelCheck), FuelWatch (Western Australia), the State of South Australia, and the State of Victoria through the Service Victoria Platform (CC BY 4.0). Chargers: OpenStreetMap contributors (ODbL), Open Charge Map (CC BY 4.0) and the state governments' lists. The map: MapLibre Native and OpenFreeMap. Refuel isn't connected to, or endorsed by, any state government or fuel company. 0.22.0 is a beta that passed every automatic check but hasn't yet had its hands-on check on a real phone. <a href="{GH}/plenty-refuel">Source and help on GitHub</a>.</p>
 </div></section>
 '''
     page('/refuel/', 'Plenty Refuel: fuel prices and chargers near you',
