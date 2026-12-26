@@ -1085,6 +1085,7 @@ def about_page():
             ('whisper.cpp and whisper-rs', 'MIT and Unlicense', 'Turns recordings and voicemail into words on the phone, with OpenAI\'s Whisper speech models fine-tuned by FUTO.'),
             ('ocrs and rten', 'MIT or Apache-2.0', 'Reads the words in a photo, on the phone.'),
             ('rxing and qrcode', 'Apache-2.0, and MIT or Apache-2.0', 'Reads and draws barcodes and QR codes.'),
+            ('ZXing and zxing-android-embedded', 'Apache-2.0', 'The camera scanner the apps use to read a QR code, such as the one that joins Plenty Connect.'),
             ('Symphonia and LAME', 'MPL-2.0 and LGPL-3.0', 'Reads every kind of music and sound file, and writes MP3.'),
             ('image, lopdf and pdf-writer', 'MIT, and MIT or Apache-2.0', 'Reads photos, and reads and writes PDFs.'),
             ('resvg and tiny-skia', 'Apache-2.0 or MIT, and BSD-3-Clause', 'Draws designed codes and pictures.'),
