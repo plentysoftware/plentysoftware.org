@@ -11,10 +11,25 @@
 /site.css
   Cache-Control: public, max-age=3600
 
+/site.js
+  Cache-Control: public, max-age=3600
+
+/docs/search-index.js
+  Cache-Control: public, max-age=3600
+
+/news/*
+  Cache-Control: public, max-age=900
+
 /brand/*
   Cache-Control: public, max-age=86400
 
 /img/*
+  Cache-Control: public, max-age=86400
+
+/og/*
+  Cache-Control: public, max-age=86400
+
+/apps/brand/*
   Cache-Control: public, max-age=86400
 
 /fonts/*

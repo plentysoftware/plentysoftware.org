@@ -1,0 +1,14 @@
+// Cloudflare Workers settings for the preview of a branch (the Preview workflow, .github/workflows/preview.yml).
+// A separate Worker from the live site's, at its own address, so a preview can never replace plentysoftware.org.
+{
+  "name": "plentysoftware-org-preview",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "preview.plentysoftware.org", "custom_domain": true }],
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

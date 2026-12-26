@@ -1,0 +1,958 @@
+{
+ "talk": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Calls",
+    "alt": "Talk's Calls tab: search, filters and recent calls, each with a call button, with made-up names.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "Messages",
+    "alt": "Talk's Messages tab: conversations with made-up people.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Contacts",
+    "alt": "Talk's Contacts tab, with My card first.",
+    "kind": "design"
+   },
+   {
+    "file": "4.webp",
+    "caption": "A conversation",
+    "alt": "A conversation with a made-up person, their bubbles in their own colour.",
+    "kind": "design"
+   },
+   {
+    "file": "5.webp",
+    "caption": "Everything with one person",
+    "alt": "Calls, texts and voicemail with one person on a single timeline.",
+    "kind": "design"
+   }
+  ]
+ },
+ "phone": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Recents",
+    "alt": "Phone's Recents in true black, grouped by day, with made-up names.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "The dial pad",
+    "alt": "The dial pad with nothing typed yet.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Voicemail in words",
+    "alt": "Visual voicemail with each message written out in words.",
+    "kind": "design"
+   },
+   {
+    "file": "4.webp",
+    "caption": "Statistics",
+    "alt": "Call statistics: who you talk to most, and when.",
+    "kind": "design"
+   },
+   {
+    "file": "5.webp",
+    "caption": "Settings",
+    "alt": "Phone's Settings, in the same order as every Plenty app.",
+    "kind": "design"
+   }
+  ]
+ },
+ "messages": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Messages",
+    "alt": "The Messages inbox: pinned people and conversations, with made-up names.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "A conversation",
+    "alt": "A conversation with a made-up person.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "A group text",
+    "alt": "A group text, with each person's name and picture on their bubbles.",
+    "kind": "design"
+   },
+   {
+    "file": "4.webp",
+    "caption": "Search",
+    "alt": "Search, with filters first and recent searches.",
+    "kind": "design"
+   },
+   {
+    "file": "5.webp",
+    "caption": "Photos",
+    "alt": "Every photo from a conversation, in a grid by month.",
+    "kind": "design"
+   }
+  ]
+ },
+ "contacts": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Contacts",
+    "alt": "The Contacts list: My card, the family and favourites, with made-up names.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "A to Z",
+    "alt": "The whole list from A to Z, with the letters down the side.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Tidy up",
+    "alt": "Tidy up: doubled-up contacts and missing details to review.",
+    "kind": "design"
+   },
+   {
+    "file": "4.webp",
+    "caption": "Dates",
+    "alt": "Every birthday and anniversary in one place.",
+    "kind": "design"
+   },
+   {
+    "file": "5.webp",
+    "caption": "A group",
+    "alt": "A group of contacts, with its own page.",
+    "kind": "design"
+   }
+  ]
+ },
+ "connect": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Home",
+    "alt": "Plenty Connect's Home for an admin: Everything's in step, backups, space and what's waiting.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "People",
+    "alt": "The People tab: everyone in a made-up household with their roles.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Backups",
+    "alt": "Server backups: one status card, with the nightly copies below.",
+    "kind": "design"
+   },
+   {
+    "file": "4.webp",
+    "caption": "An app",
+    "alt": "One app's page: what it syncs and who has it switched on.",
+    "kind": "design"
+   },
+   {
+    "file": "5.webp",
+    "caption": "Devices",
+    "alt": "One person's phones and tablets, with a tidy-up for old ones.",
+    "kind": "design"
+   }
+  ]
+ },
+ "calendar": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Month",
+    "alt": "The month view with the family's events in colour.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "An event",
+    "alt": "An event's page with Maps, Remind and Share.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Week",
+    "alt": "The week view by the hour, with a slider for how many days.",
+    "kind": "design"
+   },
+   {
+    "file": "4.webp",
+    "caption": "Agenda",
+    "alt": "The agenda, grouped by day.",
+    "kind": "design"
+   },
+   {
+    "file": "5.webp",
+    "caption": "Month, Light",
+    "alt": "The month view in the light theme.",
+    "kind": "design"
+   }
+  ]
+ },
+ "bookmarks": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Links",
+    "alt": "Saved links grouped by day, with search and filters.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "A link",
+    "alt": "One saved link with Open, Read, Share and Favourite.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "The reader",
+    "alt": "A saved page in the clean reader view.",
+    "kind": "design"
+   },
+   {
+    "file": "4.webp",
+    "caption": "Compact, Light",
+    "alt": "The compact list of links in the light theme.",
+    "kind": "design"
+   }
+  ]
+ },
+ "budget": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Home",
+    "alt": "Left to spend this month, and each account's balance.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "Budget",
+    "alt": "The budget table: planned, spent and left for each category.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Activity",
+    "alt": "Every transaction, newest first.",
+    "kind": "design"
+   },
+   {
+    "file": "4.webp",
+    "caption": "Overspent, Light",
+    "alt": "Home in the light theme when the month is overspent.",
+    "kind": "design"
+   }
+  ]
+ },
+ "calculator": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Basic",
+    "alt": "The basic calculator, showing the answer as you type.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "Scientific",
+    "alt": "The scientific keys.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "History",
+    "alt": "Past sums, pinned and by day.",
+    "kind": "design"
+   },
+   {
+    "file": "4.webp",
+    "caption": "Converter",
+    "alt": "Converting centimetres to feet.",
+    "kind": "design"
+   }
+  ]
+ },
+ "camera": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Photo",
+    "alt": "The camera in Photo mode.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "Scan",
+    "alt": "Scanning a QR code, with Share, Copy and Open.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Pro",
+    "alt": "Pro mode with shutter, ISO and focus controls.",
+    "kind": "design"
+   }
+  ]
+ },
+ "clock": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Alarms",
+    "alt": "Alarms in groups, with the next alarm at the top.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "New alarm",
+    "alt": "Setting a new alarm.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Ringing",
+    "alt": "An alarm ringing, with Snooze and Slide to stop.",
+    "kind": "design"
+   },
+   {
+    "file": "4.webp",
+    "caption": "Pinned",
+    "alt": "Alarms with pinned items at the top.",
+    "kind": "design"
+   }
+  ]
+ },
+ "code-scanner": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Scan",
+    "alt": "Scanning a barcode.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "A result",
+    "alt": "A scanned link, checked before you open it.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Make",
+    "alt": "Making QR codes, barcodes and more.",
+    "kind": "design"
+   },
+   {
+    "file": "4.webp",
+    "caption": "History, Light",
+    "alt": "Scanned and made codes in the light theme.",
+    "kind": "design"
+   }
+  ]
+ },
+ "files": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Browse",
+    "alt": "Categories, collections and storage.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "A signed PDF",
+    "alt": "A PDF with a signature added.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Share",
+    "alt": "Sending files to devices nearby.",
+    "kind": "design"
+   },
+   {
+    "file": "4.webp",
+    "caption": "Grid, Light",
+    "alt": "A folder as a grid in the light theme.",
+    "kind": "design"
+   }
+  ]
+ },
+ "find": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Where everyone is",
+    "alt": "The family on a map, each person choosing who sees what.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "One person",
+    "alt": "One person's page with Directions, Call, Text and Ring.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Everyone",
+    "alt": "Everyone in the household, with the map above.",
+    "kind": "design"
+   }
+  ]
+ },
+ "gallery": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Photos",
+    "alt": "Photos by day, with memories at the top.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "A photo",
+    "alt": "One photo open.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Editing",
+    "alt": "Editing a photo's light and colour.",
+    "kind": "design"
+   },
+   {
+    "file": "4.webp",
+    "caption": "Albums",
+    "alt": "Albums, including Shared with me.",
+    "kind": "design"
+   }
+  ]
+ },
+ "health": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Today",
+    "alt": "Steps, movement, water, food, sleep and weight for today.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "Food",
+    "alt": "Food for the day, with kilojoules left.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Trends",
+    "alt": "Steps, weight and water over a week.",
+    "kind": "design"
+   }
+  ]
+ },
+ "mail": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "The inbox",
+    "alt": "All accounts in one inbox.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "An email",
+    "alt": "An email with Add to Calendar, Open in Maps and Add to To Do.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Light",
+    "alt": "One account's inbox in the light theme.",
+    "kind": "design"
+   },
+   {
+    "file": "4.webp",
+    "caption": "Newsletters",
+    "alt": "Newsletters kept together.",
+    "kind": "design"
+   }
+  ]
+ },
+ "maps": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Explore",
+    "alt": "The map with search and quick filters.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "A place, Light",
+    "alt": "A place's page in the light theme.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Navigating",
+    "alt": "Turn-by-turn directions.",
+    "kind": "design"
+   },
+   {
+    "file": "4.webp",
+    "caption": "Explore, Light",
+    "alt": "The map in the light theme.",
+    "kind": "design"
+   }
+  ]
+ },
+ "music": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Home",
+    "alt": "Pinned playlists, carry on, and jump back in.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "Now playing",
+    "alt": "A song playing, with lyrics and up next.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Albums",
+    "alt": "The library's albums, A to Z.",
+    "kind": "design"
+   }
+  ]
+ },
+ "news": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Today",
+    "alt": "Today's stories from your feeds.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "A story",
+    "alt": "A story in the reader view.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Compact, Light",
+    "alt": "The compact list in the light theme.",
+    "kind": "design"
+   }
+  ]
+ },
+ "notes": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Notes",
+    "alt": "Pinned and recent notes.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "A note",
+    "alt": "A note with a checklist, a table and files.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "A note, Light",
+    "alt": "The same note in the light theme.",
+    "kind": "design"
+   },
+   {
+    "file": "4.webp",
+    "caption": "Grid, Light",
+    "alt": "Notes as cards in the light theme.",
+    "kind": "design"
+   }
+  ]
+ },
+ "plants": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Home",
+    "alt": "Today's care for your plants, with the weather.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "Plants",
+    "alt": "Every plant, as cards.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "A plant",
+    "alt": "One plant's page, with care and progress.",
+    "kind": "design"
+   }
+  ]
+ },
+ "price-tracker": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Watching",
+    "alt": "Prices you're watching, grouped by what changed.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "A thing",
+    "alt": "One item's price history across shops.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Watching, Light",
+    "alt": "The watch list in the light theme.",
+    "kind": "design"
+   }
+  ]
+ },
+ "recipes": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Recipes",
+    "alt": "Tonight's meal, quick picks and every recipe.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "A recipe",
+    "alt": "One recipe with Cook, Plan, List and Share.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Cooking",
+    "alt": "Cooking mode, one step at a time, with a timer.",
+    "kind": "design"
+   },
+   {
+    "file": "4.webp",
+    "caption": "Plan",
+    "alt": "The week's meal plan.",
+    "kind": "design"
+   }
+  ]
+ },
+ "refuel": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Map",
+    "alt": "Fuel prices on the map.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "A station",
+    "alt": "One station's prices.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Nearby",
+    "alt": "The cheapest fuel nearby, with what a fill costs.",
+    "kind": "design"
+   },
+   {
+    "file": "4.webp",
+    "caption": "Map, Light",
+    "alt": "The map in the light theme.",
+    "kind": "design"
+   }
+  ]
+ },
+ "restock": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Home",
+    "alt": "What's on special at your shops.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "List",
+    "alt": "The shopping list by shop, with the best value.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "More",
+    "alt": "Extra tabs and everything else.",
+    "kind": "design"
+   },
+   {
+    "file": "4.webp",
+    "caption": "Checking prices",
+    "alt": "Checking this week's prices.",
+    "kind": "design"
+   }
+  ]
+ },
+ "to-do": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Today",
+    "alt": "Today's to-dos, overdue first.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "Lists, Sticky notes",
+    "alt": "Lists as sticky notes.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Lists, Planner",
+    "alt": "Lists in the Planner look.",
+    "kind": "design"
+   },
+   {
+    "file": "4.webp",
+    "caption": "Today, Light",
+    "alt": "Today in the light theme.",
+    "kind": "design"
+   }
+  ]
+ },
+ "voice-recorder": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Recordings",
+    "alt": "Recordings by day.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "A recording",
+    "alt": "One recording with its words written out.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Starred, Light",
+    "alt": "Starred recordings in the light theme.",
+    "kind": "design"
+   }
+  ]
+ },
+ "wallet": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Wallet",
+    "alt": "Cards and passes, with what's coming up.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "A loyalty card",
+    "alt": "A card's barcode, ready at the till.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "A group",
+    "alt": "A group of cards.",
+    "kind": "design"
+   }
+  ]
+ },
+ "warranty": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Warranties",
+    "alt": "Warranties, ending soon first.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "A warranty",
+    "alt": "One warranty with Claim, Receipt and Calendar.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "A scanned receipt",
+    "alt": "Details read from a receipt on the phone.",
+    "kind": "design"
+   },
+   {
+    "file": "4.webp",
+    "caption": "Light",
+    "alt": "Warranties in the light theme.",
+    "kind": "design"
+   }
+  ]
+ },
+ "weather": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Today",
+    "alt": "Today's weather, warnings and rain in the next hour.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "Widgets",
+    "alt": "The home-screen widgets.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Another place",
+    "alt": "A sunny day in another place.",
+    "kind": "design"
+   }
+  ]
+ },
+ "little-joey": {
+  "label": "",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Today",
+    "alt": "Today: the sleep timer, and the last feed, sleep and nappy.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "Trends",
+    "alt": "Sleep, feeds, bottles and nappies over a week.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Night look",
+    "alt": "The darker night look, with a feed timer.",
+    "kind": "design"
+   },
+   {
+    "file": "4.webp",
+    "caption": "Feed",
+    "alt": "The quick feed panel: left, right, bottle, pump or solids.",
+    "kind": "design"
+   }
+  ]
+ },
+ "browser": {
+  "label": "Coming later",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Home",
+    "alt": "Plenty Browser's home: shortcuts, jump back in and bookmarks.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "A web page",
+    "alt": "A web page with the address bar and blocked count.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "This site",
+    "alt": "What was blocked on this site, and the site's settings.",
+    "kind": "design"
+   }
+  ]
+ },
+ "watch": {
+  "label": "Coming later",
+  "shots": [
+   {
+    "file": "1.webp",
+    "caption": "Home",
+    "alt": "Plenty Watch's home: continue watching, ready to watch, recently added.",
+    "kind": "design"
+   },
+   {
+    "file": "2.webp",
+    "caption": "A movie",
+    "alt": "A movie's page with Carry on, Trailer and Download.",
+    "kind": "design"
+   },
+   {
+    "file": "3.webp",
+    "caption": "Light",
+    "alt": "Home in the light theme.",
+    "kind": "design"
+   },
+   {
+    "file": "4.webp",
+    "caption": "Movies",
+    "alt": "The movie library.",
+    "kind": "design"
+   }
+  ]
+ }
+}

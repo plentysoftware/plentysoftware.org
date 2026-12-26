@@ -1,0 +1,1558 @@
+{
+ "checked": "26 December 2026",
+ "tabs": [
+  {
+   "slug": "help",
+   "title": "Help now",
+   "intro": "Something wrong right now? Do these first. This page is for people in Australia: every number and service here is Australian. You can read the guides once you're safe.",
+   "sections": [
+    {
+     "heading": "Who to contact first",
+     "items": [
+      {
+       "title": "In danger right now",
+       "text": "Call Triple Zero (000) for police, fire or ambulance. If someone is threatening you, following you or you're scared for your safety, don't wait.",
+       "phone": "000",
+       "hours": "24 hours, 7 days",
+       "links": [
+        {
+         "label": "About Triple Zero",
+         "url": "https://www.infrastructure.gov.au/media-communications/phone/triple-zero"
+        }
+       ]
+      },
+      {
+       "title": "Money sent, or you gave out bank or card details",
+       "text": "Call your bank straight away and ask them to stop or recall the payment and lock your cards. Use the number on the back of your card, in your bank's own app, or on its official website. Never a number or link from a call, text or email, even if it looks real. The sooner you call, the better the chance of getting money back.",
+       "links": [
+        {
+         "label": "cyber.gov.au: recover from scams",
+         "url": "https://www.cyber.gov.au/guidance/recover-from-scams"
+        },
+        {
+         "label": "Scamwatch: what to do if you've been scammed",
+         "url": "https://www.scamwatch.gov.au/stop-check-protect/what-to-do-if-youve-been-scammed"
+        }
+       ]
+      },
+      {
+       "title": "Scammed, hacked, or something just feels wrong",
+       "text": "Call the Australian Cyber Security Hotline. They can guide you through what to do next and connect you with support services. To report it to police, use ReportCyber on the same website.",
+       "phone": "1300 CYBER1 (1300 292 371)",
+       "hours": "24 hours a day, 7 days a week",
+       "links": [
+        {
+         "label": "cyber.gov.au: help during a cybercrime",
+         "url": "https://www.cyber.gov.au/guidance/help-during-a-cybercrime"
+        },
+        {
+         "label": "Report a cybercrime (ReportCyber)",
+         "url": "https://www.cyber.gov.au/submit-a-report"
+        }
+       ]
+      },
+      {
+       "title": "Someone has your licence, passport, Medicare or other ID details",
+       "text": "Call IDCARE, Australia and New Zealand's national identity and cyber support service. A case manager will make a plan with you, for free.",
+       "phone": "1800 595 160",
+       "hours": "Monday to Friday, 7am to 7pm AEST",
+       "links": [
+        {
+         "label": "IDCARE: get help",
+         "url": "https://www.idcare.org/get_help/help_main"
+        },
+        {
+         "label": "cyber.gov.au: recover from identity theft",
+         "url": "https://www.cyber.gov.au/guidance/recover-from-identity-theft"
+        }
+       ]
+      },
+      {
+       "title": "It involves myGov, Centrelink, Medicare or Child Support",
+       "text": "Call Services Australia's Scams and Identity Theft Helpdesk if you opened a link in a suspicious message, gave someone your myGov sign in details, or think your identity has been stolen.",
+       "phone": "1800 941 126",
+       "hours": "Monday to Friday, 8am to 5pm (AEST, or AEDT during daylight saving)",
+       "links": [
+        {
+         "label": "Services Australia: scams and identity theft",
+         "url": "https://www.servicesaustralia.gov.au/scams-and-identity-theft?context=60271"
+        },
+        {
+         "label": "Services Australia: phone us",
+         "url": "https://www.servicesaustralia.gov.au/phone-us?context=64107"
+        }
+       ]
+      },
+      {
+       "title": "Ban your credit file",
+       "text": "If your ID details got out, a ban stops lenders seeing your credit report, so nobody can get a loan or credit card in your name. It's free, lasts 21 days, and can be extended by 12 months at a time. Ask Equifax or Experian and tick the box to have the request passed on to the other, then check you hear back from both. illion is now part of Experian.",
+       "links": [
+        {
+         "label": "Equifax: place a ban",
+         "url": "https://www.equifax.com.au/eform/submit/credit_ban03"
+        },
+        {
+         "label": "Experian: request a ban",
+         "url": "https://www.experian.com.au/consumer/request-a-ban"
+        },
+        {
+         "label": "IDCARE: credit bans in Australia",
+         "url": "https://www.idcare.org/learning-centre/fact-sheets/credit-bans-australia"
+        }
+       ]
+      },
+      {
+       "title": "Someone is sharing, or threatening to share, intimate images of you",
+       "text": "Report it to the eSafety Commissioner, who can help get the images removed or the threats stopped. If you're being blackmailed, don't pay and don't send more images. Stop all contact and keep screenshots as evidence.",
+       "links": [
+        {
+         "label": "eSafety: report online harm",
+         "url": "https://www.esafety.gov.au/report"
+        },
+        {
+         "label": "eSafety: image-based abuse",
+         "url": "https://www.esafety.gov.au/key-topics/image-based-abuse"
+        },
+        {
+         "label": "eSafety: how to deal with sexual extortion",
+         "url": "https://www.esafety.gov.au/key-topics/image-based-abuse/deal-with-sextortion"
+        }
+       ]
+      },
+      {
+       "title": "Bullied, harassed or abused online",
+       "text": "Report it to the app or website first and keep screenshots. If they don't act, report it to eSafety, which can investigate cyberbullying of children and serious online abuse of adults.",
+       "links": [
+        {
+         "label": "eSafety: report online harm",
+         "url": "https://www.esafety.gov.au/report"
+        }
+       ]
+      },
+      {
+       "title": "Abuse or control by a partner or family member",
+       "text": "1800RESPECT is free support for people affected by domestic, family or sexual violence. If you're in danger, call 000.",
+       "phone": "1800 737 732",
+       "hours": "24 hours a day, 7 days a week",
+       "links": [
+        {
+         "label": "1800RESPECT",
+         "url": "https://1800respect.org.au/"
+        }
+       ]
+      },
+      {
+       "title": "Struggling after a scam or abuse",
+       "text": "It isn't your fault, and you don't have to deal with it alone. Lifeline is there any time by phone, or by text on 0477 13 11 14. If you're 25 or younger, Kids Helpline is free on 1800 55 1800, any time.",
+       "phone": "13 11 14",
+       "hours": "24 hours, 7 days",
+       "links": [
+        {
+         "label": "Lifeline",
+         "url": "https://www.lifeline.org.au/"
+        },
+        {
+         "label": "Kids Helpline",
+         "url": "https://www.kidshelpline.com.au/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "What scammers say",
+     "items": [
+      {
+       "title": "If you hear any of these, it's a scam",
+       "text": "Hang up, and call back on a number you've found yourself.",
+       "steps": [
+        "\"Your account's been hacked. Move your money to a safe account.\"",
+        "\"Read me the code we just texted you.\"",
+        "\"Your computer has a virus. Let me connect to fix it.\"",
+        "\"Pay with gift cards, crypto or a bank transfer.\"",
+        "\"You're owed a refund. Just pay a small fee first.\"",
+        "\"Act now or you'll be fined, cut off or arrested.\"",
+        "\"Hi Mum, I've got a new number. Can you help me pay a bill?\"",
+        "\"Don't tell your bank. They'll only slow it down.\""
+       ],
+       "links": [
+        {
+         "label": "Scamwatch: Stop. Check. Protect.",
+         "url": "https://www.scamwatch.gov.au/stop-check-protect"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "start",
+   "title": "Do these now",
+   "intro": "Most people don't think about this until it's too late. Do these seven things once, over a weekend, and you're safer than most.",
+   "sections": [
+    {
+     "heading": "Seven things to do this weekend",
+     "items": [
+      {
+       "title": "1. Use a password manager",
+       "text": "Reusing passwords is how one leak turns into ten hacked accounts. A password manager remembers a different long password for every account, and you only remember one.",
+       "steps": [
+        "Install one on your phone and add it to your computer's web browser (see Recommended apps).",
+        "Make one strong main password: four or five random words strung together. Write it on paper and keep it somewhere safe at home.",
+        "Sign in to your accounts as normal and let it save each one.",
+        "Change your most important passwords first: email, then your bank, myGov, and any shop with your card saved.",
+        "Do the rest bit by bit, each time you sign in somewhere.",
+        "A good password manager can't get your main password back for you, so tell someone you trust where the paper copy is."
+       ],
+       "links": [
+        {
+         "label": "cyber.gov.au: strong passwords and password managers",
+         "url": "https://www.cyber.gov.au/publication/personal-cyber-security-handbook/use-unique-and-strong-passwords-where-the-use-of-passkeys-is-unavailable"
+        }
+       ]
+      },
+      {
+       "title": "2. Turn on two-step sign-in",
+       "text": "Even if a criminal gets your password, they still can't get in without the second step. An authenticator app or a passkey is stronger than a text message code, which can be stolen with your phone number.",
+       "steps": [
+        "Install an authenticator app (see Recommended apps).",
+        "In each account's settings, look under Security for Two-step verification, Two-factor authentication, 2FA or Authenticator app.",
+        "Scan the square QR code with the app, then type in the 6-digit code it shows.",
+        "Save the backup codes in your password manager or on paper at home, in case you lose your phone.",
+        "Start with your email (it can reset every other password), then your bank, myGov, your password manager and social media.",
+        "If a site offers a passkey (sign in with your fingerprint or face), use it. myGov lets you sign in with a passkey or Digital ID.",
+        "Never read a code out to someone who calls you, and tap No on any sign-in request you didn't start."
+       ],
+       "links": [
+        {
+         "label": "cyber.gov.au: set up multi-factor authentication",
+         "url": "https://www.cyber.gov.au/publication/personal-cyber-security-handbook/set-up-multi-factor-authentication"
+        },
+        {
+         "label": "myGov: ways to sign in",
+         "url": "https://my.gov.au/en/about/help/mygov-website/sign-in-to-mygov"
+        },
+        {
+         "label": "2FA Directory: which sites offer it",
+         "url": "https://2fa.directory/au/"
+        }
+       ]
+      },
+      {
+       "title": "3. Keep your phone, computer and apps updated",
+       "text": "Updates fix security holes that criminals already know about. Turn on automatic updates once and you rarely have to think about it.",
+       "steps": [
+        "Android: Settings, then System, then Software update (on Samsung: Settings, then Software update). Names change a little between brands.",
+        "iPhone and iPad: Settings, then General, then Software Update. Turn on Automatic Updates.",
+        "Windows: Start, then Settings, then Windows Update. Mac: Apple menu, then System Settings, then General, then Software Update.",
+        "Windows 10 stopped getting regular free security updates in October 2025. Move to Windows 11 if the computer can run it, or enrol in Microsoft's Extended Security Updates program, which Microsoft says covers Windows 10 until 12 October 2027.",
+        "Don't forget the Wi-Fi router, smart TV, cameras and doorbell. Turn on automatic updates in each one's app or settings.",
+        "Only update from the app store or the device's own settings. A pop-up on a website saying you need an update is a scam.",
+        "If a phone or tablet no longer gets updates, it's time to think about a new one, especially if you bank on it."
+       ],
+       "links": [
+        {
+         "label": "cyber.gov.au: secure your devices",
+         "url": "https://www.cyber.gov.au/publication/personal-cyber-security-handbook/secure-your-devices"
+        },
+        {
+         "label": "Microsoft: Windows 10 support has ended",
+         "url": "https://support.microsoft.com/en-au/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025"
+        }
+       ]
+      },
+      {
+       "title": "4. Use a separate card for online shopping",
+       "text": "Shops get hacked and card details get stolen. Keep your pay, bills and savings away from the card you type into websites.",
+       "steps": [
+        "Open a second account with its own card. Most Australian banks let you do this in their app.",
+        "Keep it empty, and move across just enough when you buy something.",
+        "Or look in your banking app for a virtual or single-use card number made just for online shopping.",
+        "Say no to \"save my card for faster checkout\" offers, and avoid buy now, pay later services: each one is another company holding your details.",
+        "Never type card details into a page you opened from a link in an email or text. Go to the shop's website yourself.",
+        "Check your statements every month and call your bank about anything you don't recognise. A card payment can sometimes be reversed (a chargeback), so ask early."
+       ],
+       "links": [
+        {
+         "label": "Moneysmart: check and report scams",
+         "url": "https://moneysmart.gov.au/check-and-report-scams"
+        }
+       ]
+      },
+      {
+       "title": "5. Sign up with email aliases",
+       "text": "An alias is a stand-in address that forwards to your real inbox. Give every shop its own, and when one leaks or sells it, switch that one off and the spam stops.",
+       "steps": [
+        "Sign up to an alias service with your real email, just this once (see Recommended apps).",
+        "Make a new alias for each shop or website. Most services have a browser add-on that does it for you.",
+        "Emails arrive in your usual inbox, and you can turn any alias off with one switch.",
+        "Keep your real address for people you know, your bank, myGov and the government.",
+        "Save each alias with the login in your password manager so you always know which one you used."
+       ],
+       "links": [
+        {
+         "label": "Have I Been Pwned: see which of your emails have leaked",
+         "url": "https://haveibeenpwned.com/"
+        }
+       ]
+      },
+      {
+       "title": "6. Shrink your online footprint",
+       "text": "Every account and rewards card is another copy of your details waiting to leak. The less you hand over, the less a company can lose.",
+       "steps": [
+        "Skip rewards programs, newsletters and online competitions. Check out as a guest and leave optional details blank.",
+        "Search your email for words like welcome, verify your account or your order to find old accounts.",
+        "Delete accounts you don't use. Unsubscribing only stops the emails: the company still keeps your details.",
+        "Email the company's privacy officer (the address is in its privacy policy) and ask them to delete your personal information too.",
+        "There's no general right in Australia to make a company delete your details, but many will when asked."
+       ],
+       "links": [
+        {
+         "label": "JustDeleteMe: how to delete your account on most websites",
+         "url": "https://justdeleteme.xyz/"
+        },
+        {
+         "label": "ACCC: customer loyalty schemes",
+         "url": "https://www.accc.gov.au/consumers/advertising-and-promotions/customer-loyalty-schemes"
+        }
+       ]
+      },
+      {
+       "title": "7. Lock down your social media",
+       "text": "Strangers, scammers and stalkers can work out where you live, work and holiday from what you post. The less you share, the safer you are.",
+       "steps": [
+        "Make every account private, and only accept people you know in real life.",
+        "Don't share where you are or where you work. Post holiday photos after you're home.",
+        "Keep your home, car and kids private: watch for street signs, house numbers, rego plates and school uniforms in photos.",
+        "Hide your birthday, phone number and email, and skip quizzes that ask for your first pet or the street you grew up on.",
+        "Turn off location in your camera so photos don't record where they were taken.",
+        "Turn on two-step sign-in. Hacked accounts get used to scam your friends.",
+        "The eSafety Guide has the privacy settings for each common app, game and site."
+       ],
+       "links": [
+        {
+         "label": "The eSafety Guide",
+         "url": "https://www.esafety.gov.au/key-topics/esafety-guide"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "guides",
+   "title": "If something goes wrong",
+   "intro": "Step-by-step guides in plain English, written for Australia. Something happening right now? Go to Help now first.",
+   "sections": [
+    {
+     "heading": "After something has happened",
+     "items": [
+      {
+       "title": "I've been scammed: what now",
+       "text": "It happens to careful people every day, and acting fast makes a real difference. Work through these in order.",
+       "steps": [
+        "Stop all contact and don't pay any more. Hang up, stop replying and block them.",
+        "Call your bank now. Use the number on the back of your card, in your bank's own app, or on its official website. Never a number or link from a call, text or email, even if it looks real. Ask them to stop or recall any payments and to lock your cards.",
+        "Lock down your accounts. Change your email password first, then any account the scammer knows about, and turn on two-step sign-in. If they had remote access to your computer, get it checked before you bank on it again.",
+        "Gave out ID details? Call IDCARE on 1800 595 160 for a free plan, and ban your credit file with Equifax and Experian. For a licence, passport or Medicare card, ask whoever issued it about a replacement.",
+        "Report it. Report to police through ReportCyber, and to Scamwatch so others get warned. Report the scammer's account to the website or app they used. Keep screenshots, messages and receipts.",
+        "Watch for a second scam. Anyone offering to get your money back for a fee is often the same scammers coming back.",
+        "If your bank won't help, complain to the bank first, then to the Australian Financial Complaints Authority (AFCA) on 1800 931 678. It's free.",
+        "Look after yourself. Being scammed is stressful and it isn't your fault. Lifeline is there any time on 13 11 14."
+       ],
+       "links": [
+        {
+         "label": "cyber.gov.au: recover from scams",
+         "url": "https://www.cyber.gov.au/guidance/recover-from-scams"
+        },
+        {
+         "label": "Scamwatch: what to do if you've been scammed",
+         "url": "https://www.scamwatch.gov.au/stop-check-protect/what-to-do-if-youve-been-scammed"
+        },
+        {
+         "label": "Report a cybercrime (ReportCyber)",
+         "url": "https://www.cyber.gov.au/submit-a-report"
+        },
+        {
+         "label": "Scamwatch: report a scam",
+         "url": "https://www.scamwatch.gov.au/report-a-scam"
+        },
+        {
+         "label": "AFCA: make a complaint",
+         "url": "https://www.afca.org.au/make-a-complaint"
+        }
+       ]
+      },
+      {
+       "title": "A company leaked my details",
+       "text": "A company you deal with has been hacked or has leaked customer details. Here's what matters and what to do.",
+       "steps": [
+        "Find out what was taken. The company should tell you: your name and email, your ID numbers, or your card details. What you do next depends on this.",
+        "Expect scams pretending to be that company. Don't click links in emails or texts about the breach. Go to the company's official website yourself, or call the number on your bill or card.",
+        "Change your password for that company, and anywhere else you used the same one. Turn on two-step sign-in.",
+        "ID numbers taken? Ban your credit file with Equifax and Experian, and ask whoever issued the ID about a replacement. IDCARE (1800 595 160) can help, for free.",
+        "Card details taken? Call your bank on the number on the back of your card and ask for the card to be cancelled and replaced.",
+        "Check what else is out there. Put your email into Have I Been Pwned to see other breaches you're in, and sign up to hear about the next one.",
+        "Organisations covered by the Privacy Act must tell you about a data breach that is likely to cause you serious harm. If you think they handled it badly, complain to them first, then to the OAIC."
+       ],
+       "links": [
+        {
+         "label": "cyber.gov.au: recover from a data breach",
+         "url": "https://www.cyber.gov.au/guidance/recover-from-a-data-breach"
+        },
+        {
+         "label": "Have I Been Pwned",
+         "url": "https://haveibeenpwned.com/"
+        },
+        {
+         "label": "OAIC: privacy complaints",
+         "url": "https://www.oaic.gov.au/privacy/privacy-complaints"
+        },
+        {
+         "label": "IDCARE",
+         "url": "https://www.idcare.org/"
+        }
+       ]
+      },
+      {
+       "title": "My account or device has been hacked",
+       "text": "Signs include being locked out, messages you didn't send, sign-ins from places you don't recognise, or settings that changed by themselves. Act quickly.",
+       "steps": [
+        "Disconnect the affected device from the internet.",
+        "Scan it for viruses with antivirus software, and remove any app or program you were told to install.",
+        "From a device you trust, change your passwords, starting with your email. Use a different strong password for each account.",
+        "If you're locked out, use the account recovery page on the service's own website or app. Never a link someone sent you.",
+        "In each account's security settings, sign out of devices you don't recognise and check the recovery email and phone number are still yours.",
+        "Turn on two-step sign-in.",
+        "Tell your contacts to watch for strange messages, links or attachments that look like they came from you.",
+        "If money or card details could be involved, call your bank on its official number.",
+        "Write down what happened and when, then report it through ReportCyber. Don't trust anyone who offers to recover lost money for a fee."
+       ],
+       "links": [
+        {
+         "label": "cyber.gov.au: recover from hacking",
+         "url": "https://www.cyber.gov.au/guidance/recover-from-hacking"
+        },
+        {
+         "label": "cyber.gov.au: recover from account compromise",
+         "url": "https://www.cyber.gov.au/recover-from-account-compromise"
+        },
+        {
+         "label": "Report a cybercrime (ReportCyber)",
+         "url": "https://www.cyber.gov.au/submit-a-report"
+        }
+       ]
+      },
+      {
+       "title": "Someone is using my identity",
+       "text": "Signs include debt collectors chasing loans you never took, mail that stops arriving, missing ID documents, or letters about benefits you didn't apply for.",
+       "steps": [
+        "Check your bank and card accounts and call your bank about anything you don't recognise.",
+        "Call IDCARE on 1800 595 160. A case manager will build a response plan with you, for free.",
+        "Ask Equifax and Experian for a free copy of your credit report, dispute anything that isn't yours, and put a ban on your credit file.",
+        "Change your passwords, switch to passkeys where you can, and turn on two-step sign-in.",
+        "Tell the services that use your ID documents, such as the ATO and Services Australia (Scams and Identity Theft Helpdesk: 1800 941 126).",
+        "Ask your state or territory how to replace a stolen licence, and the issuer for any other document.",
+        "Report it through ReportCyber. You can also apply to the Attorney-General's Department for a Commonwealth Victims' Certificate, which helps prove to banks and agencies that you were a victim."
+       ],
+       "links": [
+        {
+         "label": "cyber.gov.au: recover from identity theft",
+         "url": "https://www.cyber.gov.au/guidance/recover-from-identity-theft"
+        },
+        {
+         "label": "IDCARE: get help",
+         "url": "https://www.idcare.org/get_help/help_main"
+        },
+        {
+         "label": "Equifax: free credit report",
+         "url": "https://www.equifax.com.au/personal/get-my-equifax-credit-report"
+        },
+        {
+         "label": "Experian: free credit report",
+         "url": "https://www.experian.com.au/consumer/order-credit-report"
+        },
+        {
+         "label": "Commonwealth Victims' Certificate",
+         "url": "https://www.ag.gov.au/national-security/publications/application-commonwealth-victims-certificate"
+        }
+       ]
+      },
+      {
+       "title": "My phone number was stolen, or I want to lock it",
+       "text": "In a SIM swap or port out, a criminal pretends to be you and gets your phone number moved to their phone. Then they get your calls and your text message codes.",
+       "steps": [
+        "Lock it now: call your phone company, or use its app, and ask for a PIN or password that must be given before any SIM change or number move.",
+        "Move important accounts (email, bank, password manager) off text message codes and onto an authenticator app wherever they let you.",
+        "Keep your birthday, address and phone number off social media. They're what criminals use to pretend to be you.",
+        "Signs it's happening: your phone suddenly says SOS only or No service where it normally works, or you get a message about a SIM change you didn't ask for.",
+        "If it happens, call your phone company straight away from another phone. Tell them your number has been stolen and ask them to stop it and give you a new SIM.",
+        "Call your bank on the number on the back of your card and tell them your number was stolen.",
+        "IDCARE (1800 595 160) can walk you through it, for free. Report any fraud through ReportCyber."
+       ],
+       "links": [
+        {
+         "label": "IDCARE",
+         "url": "https://www.idcare.org/"
+        },
+        {
+         "label": "Telstra: fraud and scam prevention",
+         "url": "https://www.telstra.com.au/cyber-security-and-safety/scams/fraud-prevention"
+        },
+        {
+         "label": "Report a cybercrime (ReportCyber)",
+         "url": "https://www.cyber.gov.au/submit-a-report"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Spot it before it happens",
+     "items": [
+      {
+       "title": "How to spot a scam",
+       "text": "Scammers pretend to be companies and people you trust. Three warning signs: it came out of the blue, it's urgent, and it's about money. Two or more of these? Stop. Don't click, don't reply, and don't call any number in the message.",
+       "steps": [
+        "Fake texts Australians see most: parcel deliveries, toll roads, myGov, the ATO or Medicare, your bank, and \"Hi Mum\" from a \"new number\".",
+        "Since 1 July 2026, a text using a business or government name that isn't on the ACMA's SMS Sender ID Register shows as Unverified. Treat those as scams.",
+        "The ATO says it will never send an unsolicited text with a link. Not sure a message is really from the ATO? Call 1800 008 540 to check. For myGov, Centrelink or Medicare, call Services Australia's helpdesk on 1800 941 126.",
+        "Selling on Marketplace or Gumtree: PayID will never contact you directly, and never asks you to send money to receive money or to upgrade your account. If the money isn't in your banking app, you haven't been paid.",
+        "\"Your computer has a virus\": hang up. Never let a stranger connect to your computer or phone, whoever they say they are.",
+        "Romance and investment scams: never send money, gift cards or crypto to someone you've only met online, and check any investment offer against Moneysmart's investor alert list.",
+        "Not sure? Look up the organisation's real contact details yourself and ask them."
+       ],
+       "links": [
+        {
+         "label": "Scamwatch: types of scams",
+         "url": "https://www.scamwatch.gov.au/types-of-scams"
+        },
+        {
+         "label": "cyber.gov.au: learn about scams",
+         "url": "https://www.cyber.gov.au/learn-about-scams"
+        },
+        {
+         "label": "ACMA: SMS Sender ID Register",
+         "url": "https://www.acma.gov.au/sms-sender-id-register"
+        },
+        {
+         "label": "ATO: verify or report a scam",
+         "url": "https://www.ato.gov.au/online-services/scams-cyber-safety-and-identity-protection/verify-or-report-an-ato-scam"
+        },
+        {
+         "label": "PayID: be scam aware",
+         "url": "https://www.auspayplus.com.au/solutions/payid"
+        },
+        {
+         "label": "Moneysmart: investor alert list",
+         "url": "https://moneysmart.gov.au/check-and-report-scams/investor-alert-list"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Home and family",
+     "items": [
+      {
+       "title": "Secure your home Wi-Fi",
+       "text": "Your Wi-Fi router is the box everything in your house connects through. Locking it down takes about half an hour. The sticker on the router usually has the address and sign-in for its settings, or your internet company's app does it.",
+       "steps": [
+        "Change the router's own sign-in password. It's different to your Wi-Fi password. Use a long passphrase and save it in your password manager.",
+        "Change the Wi-Fi password to a long passphrase, and change the network name so it doesn't give away the router's brand and model.",
+        "Choose WPA3 security in the Wi-Fi settings. If your router doesn't have it, choose WPA2.",
+        "Turn on automatic firmware updates. If the router gets no updates at all any more, it's time for a new one.",
+        "Set up a guest network for visitors, and put smart TVs, cameras and other gadgets on it too.",
+        "Turn off UPnP and remote management unless you know you need them.",
+        "On public Wi-Fi at cafes and airports, use your phone's hotspot or a VPN for anything private, like banking."
+       ],
+       "links": [
+        {
+         "label": "cyber.gov.au: secure your devices",
+         "url": "https://www.cyber.gov.au/publication/personal-cyber-security-handbook/secure-your-devices"
+        }
+       ]
+      },
+      {
+       "title": "Helping older family members",
+       "text": "Sit down together with a cuppa and work through this list.",
+       "steps": [
+        "Turn on automatic updates on their phone, tablet and computer.",
+        "Sort out their passwords. A password manager is best. If that's too much, a password book kept at home is far safer than one password everywhere. Never keep it in a wallet or handbag.",
+        "Turn on two-step sign-in, starting with their email and their bank.",
+        "Agree a family code word. If someone calls or texts claiming to be family and asking for money, ask for the word.",
+        "Teach the hang-up rule: if a call is about money, accounts or computers, hang up and call back on a number from a bill, card or official website. Nobody real will mind.",
+        "Put the help numbers on the fridge: their bank's number from the back of the card, the Australian Cyber Security Hotline 1300 292 371, IDCARE 1800 595 160, and your number.",
+        "Make their social media private and talk about not accepting strangers.",
+        "Be Connected is a free Australian Government program, run by eSafety, with online courses made for older Australians."
+       ],
+       "links": [
+        {
+         "label": "Be Connected",
+         "url": "https://beconnected.esafety.gov.au/"
+        },
+        {
+         "label": "eSafety: advice for older Australians",
+         "url": "https://www.esafety.gov.au/seniors"
+        }
+       ]
+      },
+      {
+       "title": "Kids and teens online",
+       "text": "Since 10 December 2025, many social media platforms must take reasonable steps to stop Australians under 16 from having an account. eSafety's list includes Facebook, Instagram, Kick, Reddit, Snapchat, Threads, TikTok, Twitch, X and YouTube. Messaging apps and games such as WhatsApp, Messenger, Discord, Roblox and YouTube Kids are not on the list, so kids will still be online.",
+       "steps": [
+        "It's on the platforms to keep under-16s off, not on kids or parents.",
+        "Keep talking. Ask what apps and games they use and who they talk to. Make it normal to tell you when something feels wrong, without fear of losing their phone.",
+        "Set up privacy settings together on every app and game: private account, friends only, location off.",
+        "Keep devices in shared spaces, especially for younger kids and especially at night.",
+        "Talk about the big risks: strangers who are too friendly, being asked for photos, and being threatened over photos already sent (sextortion). It's never their fault and they can always come to you.",
+        "If they're being blackmailed over images: don't pay, don't send more, stop contact, keep the evidence, and report it to eSafety.",
+        "Know where to get help: eSafety can help get cyberbullying and image-based abuse taken down, and Kids Helpline is free on 1800 55 1800, any time, for anyone 25 or younger."
+       ],
+       "links": [
+        {
+         "label": "eSafety: social media age restrictions and your family",
+         "url": "https://www.esafety.gov.au/parents/social-media-age-restrictions"
+        },
+        {
+         "label": "eSafety: which platforms are age-restricted",
+         "url": "https://www.esafety.gov.au/about-us/industry-regulation/social-media-age-restrictions/which-platforms-are-age-restricted"
+        },
+        {
+         "label": "eSafety: advice for parents and carers",
+         "url": "https://www.esafety.gov.au/parents"
+        },
+        {
+         "label": "eSafety: report online harm",
+         "url": "https://www.esafety.gov.au/report"
+        },
+        {
+         "label": "Kids Helpline",
+         "url": "https://www.kidshelpline.com.au/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Your rights",
+     "items": [
+      {
+       "title": "Your privacy rights in Australia",
+       "text": "The Privacy Act covers Australian Government agencies and most businesses that turn over more than $3 million a year. Some smaller ones are covered too, such as private health services and businesses that buy or sell personal information. Many small businesses aren't covered at all.",
+       "steps": [
+        "You can ask what a company collects and why. It must have a privacy policy that explains it.",
+        "You can ask for a copy of what it holds about you, and ask it to fix anything that's wrong.",
+        "You can tell a business to stop sending you marketing.",
+        "It must tell you about a data breach that is likely to cause you serious harm.",
+        "There's no general right to make a company delete your details just because you asked. It must destroy or de-identify them once it no longer needs them. Asking still often works.",
+        "To complain: write to the company's privacy officer first (the address is in its privacy policy), say what went wrong and what you want, and keep copies.",
+        "If they don't reply, or you're not happy with the answer, complain to the OAIC, the privacy regulator. It's free. Enquiries line: 1300 363 992."
+       ],
+       "links": [
+        {
+         "label": "OAIC: your privacy rights",
+         "url": "https://www.oaic.gov.au/privacy/your-privacy-rights"
+        },
+        {
+         "label": "OAIC: privacy complaints",
+         "url": "https://www.oaic.gov.au/privacy/privacy-complaints"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "apps",
+   "title": "Recommended apps",
+   "intro": "Free and trustworthy apps we recommend, in plain English. Nobody pays us to list them, and we don't earn anything if you sign up. Each one was checked as still being looked after in December 2026.",
+   "sections": [
+    {
+     "heading": "Passwords",
+     "items": [
+      {
+       "title": "Bitwarden",
+       "text": "Our pick. Free password manager for your phone, computer and browser. Open source, and you can even run it on your own server.",
+       "links": [
+        {
+         "label": "Bitwarden",
+         "url": "https://bitwarden.com/"
+        }
+       ]
+      },
+      {
+       "title": "Proton Pass",
+       "text": "Password manager from Proton, the Swiss privacy company. Free plan, open source, and it can make email aliases too.",
+       "links": [
+        {
+         "label": "Proton Pass",
+         "url": "https://proton.me/pass"
+        }
+       ]
+      },
+      {
+       "title": "KeePassXC",
+       "text": "Keeps your passwords in one locked file on your computer, with nothing online. Open source. It doesn't sync between devices by itself, so it's not for most people.",
+       "links": [
+        {
+         "label": "KeePassXC",
+         "url": "https://keepassxc.org/"
+        }
+       ]
+      },
+      {
+       "title": "KeePassDX",
+       "text": "The Android partner to KeePassXC: opens the same locked file on your phone. Open source, no account.",
+       "links": [
+        {
+         "label": "KeePassDX",
+         "url": "https://www.keepassdx.com/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Two-step codes",
+     "items": [
+      {
+       "title": "Ente Auth",
+       "text": "Our pick. Free, open-source authenticator app. Backs up your codes, locked so only you can read them, and syncs them across your devices.",
+       "links": [
+        {
+         "label": "Ente Auth",
+         "url": "https://ente.com/auth/"
+        }
+       ]
+      },
+      {
+       "title": "Proton Authenticator",
+       "text": "Free, open-source authenticator from Proton for phone and computer, with sync and backups.",
+       "links": [
+        {
+         "label": "Proton Authenticator",
+         "url": "https://proton.me/authenticator"
+        }
+       ]
+      },
+      {
+       "title": "Aegis Authenticator",
+       "text": "Free, open-source authenticator for Android that keeps everything on your phone, with a locked backup file you control. No account.",
+       "links": [
+        {
+         "label": "Aegis Authenticator",
+         "url": "https://getaegis.app/"
+        }
+       ]
+      },
+      {
+       "title": "Bitwarden Authenticator",
+       "text": "Free, open-source authenticator from the Bitwarden team.",
+       "links": [
+        {
+         "label": "Bitwarden Authenticator",
+         "url": "https://bitwarden.com/products/authenticator/"
+        }
+       ]
+      },
+      {
+       "title": "Don't keep all your eggs in one basket",
+       "text": "Keep your codes in a different app, from a different company, to your password manager. For example: Bitwarden for passwords, Ente Auth for codes.",
+       "links": []
+      }
+     ]
+    },
+    {
+     "heading": "Email",
+     "items": [
+      {
+       "title": "Proton Mail",
+       "text": "Our pick. Encrypted email from Switzerland, with a free plan. Open-source apps.",
+       "links": [
+        {
+         "label": "Proton Mail",
+         "url": "https://proton.me/mail"
+        }
+       ]
+      },
+      {
+       "title": "Tuta",
+       "text": "Encrypted email from Germany, with a free plan. Open source.",
+       "links": [
+        {
+         "label": "Tuta",
+         "url": "https://tuta.com/"
+        }
+       ]
+      },
+      {
+       "title": "Fastmail",
+       "text": "Paid email with no ads, from a company headquartered in Melbourne. Not end-to-end encrypted like the other two, but fast, private and easy to move to.",
+       "links": [
+        {
+         "label": "Fastmail",
+         "url": "https://www.fastmail.com/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Email aliases",
+     "items": [
+      {
+       "title": "SimpleLogin",
+       "text": "Make a different email address for every shop, all landing in your normal inbox. Free plan, open source, part of Proton.",
+       "links": [
+        {
+         "label": "SimpleLogin",
+         "url": "https://simplelogin.io/"
+        }
+       ]
+      },
+      {
+       "title": "addy.io",
+       "text": "Another trusted alias service with a free plan. Open source. Pick whichever you find easier.",
+       "links": [
+        {
+         "label": "addy.io",
+         "url": "https://addy.io/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Messages and calls",
+     "items": [
+      {
+       "title": "Signal",
+       "text": "Our pick. Free private messages and calls. Nobody, not even Signal, can read them. The easiest one to get your family on.",
+       "links": [
+        {
+         "label": "Signal",
+         "url": "https://signal.org/"
+        }
+       ]
+      },
+      {
+       "title": "SimpleX Chat",
+       "text": "Private messages with no phone number or username at all. A step further than Signal, for the more privacy-minded. Open source.",
+       "links": [
+        {
+         "label": "SimpleX Chat",
+         "url": "https://simplex.chat/"
+        }
+       ]
+      },
+      {
+       "title": "Briar",
+       "text": "Messages that can travel over Bluetooth or Wi-Fi when the internet is down. Android only. Since July 2026 the project is in maintenance mode: it still gets security updates and bug fixes, but nothing new.",
+       "links": [
+        {
+         "label": "Briar",
+         "url": "https://briarproject.org/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Web browsers",
+     "items": [
+      {
+       "title": "Brave",
+       "text": "Our pick. A web browser that blocks ads and trackers out of the box. Feels just like Chrome, on phone and computer.",
+       "links": [
+        {
+         "label": "Brave",
+         "url": "https://brave.com/"
+        }
+       ]
+      },
+      {
+       "title": "Firefox",
+       "text": "Open-source browser from Mozilla. Add a blocker below and turn on strict tracking protection.",
+       "links": [
+        {
+         "label": "Firefox",
+         "url": "https://www.firefox.com/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Ad and tracker blockers",
+     "items": [
+      {
+       "title": "uBlock Origin",
+       "text": "Free, open-source blocker trusted for years. Works fully in Firefox. Chrome only allows a cut-down version.",
+       "links": [
+        {
+         "label": "uBlock Origin",
+         "url": "https://github.com/gorhill/uBlock"
+        }
+       ]
+      },
+      {
+       "title": "AdGuard",
+       "text": "Blocks ads, trackers and scam sites in your browser. The browser extension is free and open source.",
+       "links": [
+        {
+         "label": "AdGuard",
+         "url": "https://adguard.com/en/welcome.html"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Search engines",
+     "items": [
+      {
+       "title": "Brave Search",
+       "text": "Our pick. Private search that runs its own index, instead of renting results from Google or Bing.",
+       "links": [
+        {
+         "label": "Brave Search",
+         "url": "https://search.brave.com/"
+        }
+       ]
+      },
+      {
+       "title": "DuckDuckGo",
+       "text": "Private search that doesn't build a profile of you.",
+       "links": [
+        {
+         "label": "DuckDuckGo",
+         "url": "https://duckduckgo.com/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "VPNs",
+     "items": [
+      {
+       "title": "Proton VPN",
+       "text": "Our pick. Swiss VPN with a genuinely free plan and no data limit, on one device at a time. Open-source apps.",
+       "links": [
+        {
+         "label": "Proton VPN",
+         "url": "https://protonvpn.com/"
+        }
+       ]
+      },
+      {
+       "title": "Mullvad VPN",
+       "text": "Paid VPN with one flat price (5 euros a month) and no email needed. You can even pay in cash. Open-source apps.",
+       "links": [
+        {
+         "label": "Mullvad VPN",
+         "url": "https://mullvad.net/en"
+        }
+       ]
+      },
+      {
+       "title": "IVPN",
+       "text": "Paid VPN with open-source apps.",
+       "links": [
+        {
+         "label": "IVPN",
+         "url": "https://www.ivpn.net/"
+        }
+       ]
+      },
+      {
+       "title": "Windscribe",
+       "text": "VPN with a free plan (10 GB a month once you confirm your email) and paid plans. Open-source apps.",
+       "links": [
+        {
+         "label": "Windscribe",
+         "url": "https://windscribe.com/"
+        }
+       ]
+      },
+      {
+       "title": "What a VPN will and won't do",
+       "text": "A VPN hides what you do online from your internet provider and from public Wi-Fi, and hides where you are from websites. It doesn't make you anonymous, and it can't stop tracking by sites you're signed in to. Avoid other free VPNs: many make their money from your data.",
+       "links": []
+      }
+     ]
+    },
+    {
+     "heading": "Cloud storage",
+     "items": [
+      {
+       "title": "Proton Drive",
+       "text": "Our pick. Encrypted cloud storage for files and photos, with a free plan. Only you can open your files.",
+       "links": [
+        {
+         "label": "Proton Drive",
+         "url": "https://proton.me/drive"
+        }
+       ]
+      },
+      {
+       "title": "Cryptomator",
+       "text": "Locks your files before they go into Google Drive, OneDrive or Dropbox, so those companies can't read them. Open source, and free on computers.",
+       "links": [
+        {
+         "label": "Cryptomator",
+         "url": "https://cryptomator.org/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "App stores",
+     "items": [
+      {
+       "title": "F-Droid",
+       "text": "Our pick. Free app store for Android with only open-source apps. No account, no ads. It's how you get our apps.",
+       "links": [
+        {
+         "label": "F-Droid",
+         "url": "https://f-droid.org/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Removing your details from data brokers",
+     "items": [
+      {
+       "title": "Optery",
+       "text": "Paid service that asks data brokers and people-search sites to remove your details. Signing up is free and shows you a report of where your details appear.",
+       "links": [
+        {
+         "label": "Optery",
+         "url": "https://www.optery.com/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "DNS: for the more technical",
+     "items": [
+      {
+       "title": "Quad9",
+       "text": "Free DNS from a Swiss-based foundation that blocks known scam and malware sites. Doesn't block ads.",
+       "links": [
+        {
+         "label": "Quad9",
+         "url": "https://quad9.net/"
+        }
+       ]
+      },
+      {
+       "title": "AdGuard DNS",
+       "text": "Free DNS that blocks ads, trackers and known scam sites for your whole phone or home.",
+       "links": [
+        {
+         "label": "AdGuard DNS",
+         "url": "https://adguard-dns.io/en/welcome.html"
+        }
+       ]
+      },
+      {
+       "title": "How to use one",
+       "text": "DNS is the internet's phone book: it turns a website's name into the address your device connects to. By default your internet provider does this, so it can see every site you visit. Set one of these on your phone (Android: Settings, then Private DNS) or on your home router.",
+       "links": []
+      }
+     ]
+    },
+    {
+     "heading": "Find more apps",
+     "items": [
+      {
+       "title": "AlternativeTo",
+       "text": "Search for any app and find alternatives. Run by its community, so check what you pick.",
+       "links": [
+        {
+         "label": "AlternativeTo",
+         "url": "https://alternativeto.net/"
+        }
+       ]
+      },
+      {
+       "title": "Privacy Guides",
+       "text": "Independent recommendations for privacy tools, with the reasons explained.",
+       "links": [
+        {
+         "label": "Privacy Guides",
+         "url": "https://www.privacyguides.org/en/"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "contacts",
+   "title": "Who to contact",
+   "intro": "Official Australian services for reporting, getting help, your rights and your credit. All are free to use unless it says otherwise.",
+   "sections": [
+    {
+     "heading": "Report it",
+     "items": [
+      {
+       "title": "ReportCyber",
+       "text": "Report online crime to police: hacking, online fraud, identity theft, threats. Run by the Australian Signals Directorate's Australian Cyber Security Centre with police. Need help with the form? Call the hotline.",
+       "phone": "1300 CYBER1 (1300 292 371)",
+       "hours": "24 hours a day, 7 days a week",
+       "links": [
+        {
+         "label": "Report a cybercrime",
+         "url": "https://www.cyber.gov.au/submit-a-report"
+        }
+       ]
+      },
+      {
+       "title": "Scamwatch",
+       "text": "Report a scam to the National Anti-Scam Centre so others get warned, and see the latest scams. Scamwatch doesn't get money back for you: call your bank for that.",
+       "links": [
+        {
+         "label": "Scamwatch: report a scam",
+         "url": "https://www.scamwatch.gov.au/report-a-scam"
+        },
+        {
+         "label": "Scamwatch",
+         "url": "https://www.scamwatch.gov.au/"
+        }
+       ]
+      },
+      {
+       "title": "eSafety Commissioner",
+       "text": "Image-based abuse, cyberbullying of children, serious online abuse of adults, and illegal content. eSafety can have content taken down.",
+       "links": [
+        {
+         "label": "eSafety: report online harm",
+         "url": "https://www.esafety.gov.au/report"
+        }
+       ]
+      },
+      {
+       "title": "ACMA: spam",
+       "text": "Complain about spam texts and emails, or just forward them. Forward spam texts to 0429 999 888 and spam emails to report@submit.spam.acma.gov.au. Don't edit the message first.",
+       "links": [
+        {
+         "label": "ACMA: dealing with spam",
+         "url": "https://www.acma.gov.au/dealing-with-spam"
+        }
+       ]
+      },
+      {
+       "title": "Do Not Call Register",
+       "text": "Add your number to stop most telemarketing calls. Free.",
+       "links": [
+        {
+         "label": "Do Not Call Register",
+         "url": "https://www.donotcall.gov.au/"
+        }
+       ]
+      },
+      {
+       "title": "Services Australia scams",
+       "text": "Report a scam pretending to be myGov, Centrelink, Medicare or Child Support by emailing a screenshot to reportascam@servicesaustralia.gov.au. If you clicked or gave details, call the helpdesk.",
+       "phone": "1800 941 126",
+       "hours": "Monday to Friday, 8am to 5pm (AEST, or AEDT during daylight saving)",
+       "links": [
+        {
+         "label": "Services Australia: scams and identity theft",
+         "url": "https://www.servicesaustralia.gov.au/scams-and-identity-theft?context=60271"
+        }
+       ]
+      },
+      {
+       "title": "ATO scams",
+       "text": "Not sure a call, text or email is really from the tax office? Don't respond. Call the ATO to check.",
+       "phone": "1800 008 540",
+       "links": [
+        {
+         "label": "ATO: verify or report a scam",
+         "url": "https://www.ato.gov.au/online-services/scams-cyber-safety-and-identity-protection/verify-or-report-an-ato-scam"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Get help",
+     "items": [
+      {
+       "title": "Emergency",
+       "text": "Police, fire or ambulance when someone is in danger.",
+       "phone": "000",
+       "hours": "24 hours, 7 days",
+       "links": [
+        {
+         "label": "About Triple Zero",
+         "url": "https://www.infrastructure.gov.au/media-communications/phone/triple-zero"
+        }
+       ]
+      },
+      {
+       "title": "Australian Cyber Security Hotline",
+       "text": "Help during and after a hack or cybercrime, from the Australian Signals Directorate's Australian Cyber Security Centre.",
+       "phone": "1300 CYBER1 (1300 292 371)",
+       "hours": "24 hours a day, 7 days a week",
+       "links": [
+        {
+         "label": "cyber.gov.au: help during a cybercrime",
+         "url": "https://www.cyber.gov.au/guidance/help-during-a-cybercrime"
+        }
+       ]
+      },
+      {
+       "title": "IDCARE",
+       "text": "Australia and New Zealand's national identity and cyber support service. A case manager helps you make a plan after identity theft, a scam or a data breach, for free.",
+       "phone": "1800 595 160",
+       "hours": "Monday to Friday, 7am to 7pm AEST",
+       "links": [
+        {
+         "label": "IDCARE: get help",
+         "url": "https://www.idcare.org/get_help/help_main"
+        }
+       ]
+      },
+      {
+       "title": "AFCA",
+       "text": "The Australian Financial Complaints Authority. If your bank, insurer or super fund won't sort out a problem (including a scam loss), complain to them first, then to AFCA. Free and independent.",
+       "phone": "1800 931 678",
+       "hours": "Monday to Friday, 9am to 5pm",
+       "links": [
+        {
+         "label": "AFCA: make a complaint",
+         "url": "https://www.afca.org.au/make-a-complaint"
+        },
+        {
+         "label": "Moneysmart: how to complain",
+         "url": "https://moneysmart.gov.au/publications-and-resources/how-to-complain"
+        }
+       ]
+      },
+      {
+       "title": "National Debt Helpline",
+       "text": "Free financial counsellors, if a scam has left you with debts you can't pay.",
+       "phone": "1800 007 007",
+       "hours": "Weekdays, 9.30am to 4.30pm",
+       "links": [
+        {
+         "label": "National Debt Helpline",
+         "url": "https://ndh.org.au/"
+        }
+       ]
+      },
+      {
+       "title": "Lifeline",
+       "text": "Crisis support, any time. You can also text 0477 13 11 14.",
+       "phone": "13 11 14",
+       "hours": "24 hours, 7 days",
+       "links": [
+        {
+         "label": "Lifeline",
+         "url": "https://www.lifeline.org.au/"
+        }
+       ]
+      },
+      {
+       "title": "Kids Helpline",
+       "text": "Free, confidential phone and online counselling for anyone 25 or younger.",
+       "phone": "1800 55 1800",
+       "hours": "24 hours, 7 days",
+       "links": [
+        {
+         "label": "Kids Helpline",
+         "url": "https://www.kidshelpline.com.au/"
+        }
+       ]
+      },
+      {
+       "title": "1800RESPECT",
+       "text": "Free support for people affected by domestic, family or sexual violence. You can also text 0458 737 732.",
+       "phone": "1800 737 732",
+       "hours": "24 hours a day, 7 days a week",
+       "links": [
+        {
+         "label": "1800RESPECT",
+         "url": "https://1800respect.org.au/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Your details and your rights",
+     "items": [
+      {
+       "title": "OAIC",
+       "text": "The Office of the Australian Information Commissioner, the privacy regulator: privacy complaints, your rights, and data breaches.",
+       "phone": "1300 363 992",
+       "hours": "Monday to Thursday, 10am to 4pm (AEST or AEDT)",
+       "links": [
+        {
+         "label": "OAIC: privacy complaints",
+         "url": "https://www.oaic.gov.au/privacy/privacy-complaints"
+        },
+        {
+         "label": "OAIC: contact us",
+         "url": "https://www.oaic.gov.au/contact-us"
+        }
+       ]
+      },
+      {
+       "title": "Have I Been Pwned",
+       "text": "Check if your email was in a data breach, and get told about the next one.",
+       "links": [
+        {
+         "label": "Have I Been Pwned",
+         "url": "https://haveibeenpwned.com/"
+        }
+       ]
+      },
+      {
+       "title": "JustDeleteMe",
+       "text": "How to delete your account on most websites.",
+       "links": [
+        {
+         "label": "JustDeleteMe",
+         "url": "https://justdeleteme.xyz/"
+        }
+       ]
+      },
+      {
+       "title": "Google Takeout",
+       "text": "See and download what Google keeps on you. You need to sign in to your Google account.",
+       "links": [
+        {
+         "label": "Google Takeout",
+         "url": "https://takeout.google.com/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Protect your credit",
+     "items": [
+      {
+       "title": "Equifax",
+       "text": "Ban your credit file, or get a free copy of your credit report. The ban form can pass your request on to the other credit reporting body.",
+       "links": [
+        {
+         "label": "Equifax: place, extend or remove a ban",
+         "url": "https://www.equifax.com.au/eform/submit/credit_ban03"
+        },
+        {
+         "label": "Equifax: free credit report",
+         "url": "https://www.equifax.com.au/personal/get-my-equifax-credit-report"
+        }
+       ]
+      },
+      {
+       "title": "Experian",
+       "text": "Ban your credit file, or get a free copy of your credit report. illion is now part of Experian. A ban lasts 21 days and can be extended by 12 months, as many times as you need. It's free.",
+       "links": [
+        {
+         "label": "Experian: request a ban",
+         "url": "https://www.experian.com.au/consumer/request-a-ban"
+        },
+        {
+         "label": "Experian: free credit report",
+         "url": "https://www.experian.com.au/consumer/order-credit-report"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Check before you pay",
+     "items": [
+      {
+       "title": "ABN Lookup",
+       "text": "Check a business is real before you send money.",
+       "links": [
+        {
+         "label": "ABN Lookup",
+         "url": "https://abr.business.gov.au/"
+        }
+       ]
+      },
+      {
+       "title": "Moneysmart",
+       "text": "From ASIC. Check an investment offer against the investor alert list, and learn the signs of money scams.",
+       "links": [
+        {
+         "label": "Moneysmart: investor alert list",
+         "url": "https://moneysmart.gov.au/check-and-report-scams/investor-alert-list"
+        },
+        {
+         "label": "Moneysmart: check and report scams",
+         "url": "https://moneysmart.gov.au/check-and-report-scams"
+        }
+       ]
+      },
+      {
+       "title": "Cyber security alerts",
+       "text": "Free emails from the Australian Signals Directorate when there's a new threat you need to act on.",
+       "links": [
+        {
+         "label": "cyber.gov.au: sign up for alerts",
+         "url": "https://www.cyber.gov.au/sign-up-for-alerts"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "learn",
+   "title": "Learn more",
+   "intro": "Free guides and courses worth your time. Australian sources first.",
+   "sections": [
+    {
+     "heading": "Australian guides",
+     "items": [
+      {
+       "title": "Personal cyber security handbook",
+       "text": "The Australian Signals Directorate's own guide for people and families: two-step sign-in, passkeys, passwords, updates, backups, Wi-Fi and spotting scams.",
+       "links": [
+        {
+         "label": "cyber.gov.au: personal cyber security handbook",
+         "url": "https://www.cyber.gov.au/publication/personal-cyber-security-handbook"
+        }
+       ]
+      },
+      {
+       "title": "Cyber health check",
+       "text": "A free, anonymous check from cyber.gov.au that takes less than 5 minutes and tells you what to fix first.",
+       "links": [
+        {
+         "label": "cyber.gov.au: cyber health check",
+         "url": "https://www.cyber.gov.au/cyberhealthcheck"
+        }
+       ]
+      },
+      {
+       "title": "Scamwatch: Stop. Check. Protect.",
+       "text": "The National Anti-Scam Centre's guide to spotting, avoiding and reporting scams, with alerts on the latest ones.",
+       "links": [
+        {
+         "label": "Scamwatch: Stop. Check. Protect.",
+         "url": "https://www.scamwatch.gov.au/stop-check-protect"
+        }
+       ]
+      },
+      {
+       "title": "The eSafety Guide",
+       "text": "Privacy settings and reporting for common apps, games and sites, from the eSafety Commissioner.",
+       "links": [
+        {
+         "label": "The eSafety Guide",
+         "url": "https://www.esafety.gov.au/key-topics/esafety-guide"
+        }
+       ]
+      },
+      {
+       "title": "Be Connected",
+       "text": "Free Australian Government courses for older Australians, run by eSafety, on using the internet safely.",
+       "links": [
+        {
+         "label": "Be Connected",
+         "url": "https://beconnected.esafety.gov.au/"
+        }
+       ]
+      },
+      {
+       "title": "IDCARE learning centre",
+       "text": "Fact sheets and videos on identity theft, scams, credit bans and replacing ID documents.",
+       "links": [
+        {
+         "label": "IDCARE: learning centre",
+         "url": "https://www.idcare.org/learning-centre"
+        }
+       ]
+      },
+      {
+       "title": "Moneysmart",
+       "text": "ASIC's free money guidance, including how to check and report financial scams.",
+       "links": [
+        {
+         "label": "Moneysmart",
+         "url": "https://moneysmart.gov.au/"
+        }
+       ]
+      },
+      {
+       "title": "OAIC: your privacy rights",
+       "text": "What the Privacy Act gives you, in the regulator's own words.",
+       "links": [
+        {
+         "label": "OAIC: your privacy rights",
+         "url": "https://www.oaic.gov.au/privacy/your-privacy-rights"
+        }
+       ]
+      },
+      {
+       "title": "CHOICE",
+       "text": "Australia's consumer group, on privacy and scams.",
+       "links": [
+        {
+         "label": "CHOICE",
+         "url": "https://www.choice.com.au/"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Going further",
+     "items": [
+      {
+       "title": "Surveillance Self-Defense",
+       "text": "Clear guides from the Electronic Frontier Foundation.",
+       "links": [
+        {
+         "label": "Surveillance Self-Defense",
+         "url": "https://ssd.eff.org/"
+        }
+       ]
+      },
+      {
+       "title": "Privacy Guides",
+       "text": "Plain explanations of privacy threats, and tool recommendations with the reasons explained.",
+       "links": [
+        {
+         "label": "Privacy Guides",
+         "url": "https://www.privacyguides.org/en/"
+        }
+       ]
+      },
+      {
+       "title": "Techlore",
+       "text": "Videos, and the Go Incognito course on security and privacy.",
+       "links": [
+        {
+         "label": "Techlore",
+         "url": "https://techlore.tech/"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+name: Preview
+# Builds a branch exactly as Deploy builds main, and publishes it to a separate Cloudflare Worker
+# (plentysoftware-org-preview) at https://preview.plentysoftware.org, so a change can be looked at before it is merged.
+# It never touches the live site: that is only ever published by deploy.yml, from main.
+# Runs on a push to a branch named redesign-… or preview-…, or by hand on any branch but main.
+# The preview tells search engines not to list it. If plenty-fdroid has a branch of the same name, its words are used,
+# so changes in both repos can be tried together.
+on:
+  push:
+    branches: ['redesign-**', 'preview-**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: preview
+  cancel-in-progress: true
+env:
+  PREVIEW_HOST: preview.plentysoftware.org   # the same address as in wrangler.preview.jsonc
+jobs:
+  preview:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Which plenty-fdroid branch (the same name if there is one, else main)
+        id: fd
+        run: |
+          if git ls-remote --exit-code --heads https://github.com/plentysoftware/plenty-fdroid "refs/heads/$GITHUB_REF_NAME" >/dev/null; then
+            echo "ref=$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=main" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: plentysoftware/plenty-fdroid
+          ref: ${{ steps.fd.outputs.ref }}
+          path: plenty-fdroid
+          sparse-checkout: |
+            tools
+            site
+            brand
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: plentysoftware/plenty-core
+          path: plenty-core
+          sparse-checkout: |
+            README.md
+            CHANGES.md
+            SECURITY.md
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Build every page for the preview address, and check it
+        env:
+          PRIVATE_WORDS: ${{ secrets.PRIVATE_WORDS }}
+          SITE_URL: https://${{ env.PREVIEW_HOST }}
+        run: |
+          tools/build.sh plenty-fdroid plenty-core
+          rm -rf plenty-fdroid plenty-core
+          # search engines are told not to list the preview
+          sed -i '0,/^\/\*$/s//\/*\n  X-Robots-Tag: noindex, nofollow/' public/_headers
+          printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
+          grep -q 'X-Robots-Tag: noindex' public/_headers
+      - name: Publish to the preview Worker (never the live site)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::The CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets aren't set."
+            exit 1
+          fi
+          npx --yes wrangler@4 deploy --config wrangler.preview.jsonc
+          echo "Preview: https://$PREVIEW_HOST/ (branch $GITHUB_REF_NAME, plenty-fdroid ${{ steps.fd.outputs.ref }})" >> "$GITHUB_STEP_SUMMARY"

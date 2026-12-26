@@ -1,4 +1,14 @@
 node_modules/
 .wrangler/
 .DS_Store
+__pycache__/
+# everything tools/build_site.py writes (the Deploy workflow builds it; only pictures, fonts and settings are kept here)
+public/**/*.html
+public/site.css
+public/site.js
+public/_redirects
+public/sitemap.xml
+public/news/
+public/docs/
 public/apps/
+public/_og/

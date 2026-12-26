@@ -1,0 +1,82 @@
+/* plentysoftware.org: the one script. Look and accessibility choices (kept on this device only, never sent anywhere),
+   the menu, the larger picture view, the feature pop-ups, the app, help and docs searches, and the F-Droid links.
+   It is loaded in the <head> so the saved theme is set before the page is drawn; the rest waits for the page. */
+(function(){
+"use strict";
+var d=document,root=d.documentElement,store={};
+try{store=window.localStorage}catch(e){}
+function get(k){try{return store.getItem("plenty-"+k)}catch(e){return null}}
+function put(k,v){try{v==null?store.removeItem("plenty-"+k):store.setItem("plenty-"+k,v)}catch(e){}}
+var sysLight=false; /* dark first; set to matchMedia("(prefers-color-scheme: light)").matches to follow the device instead */
+var prefs={theme:get("theme")||(sysLight?"light":"dark"),size:get("size")||"standard",contrast:get("contrast"),motion:get("motion"),links:get("links"),lines:get("lines")};
+/* ?static shows everything at once with no motion, and ?theme=light picks a theme for this visit (for pictures and checks) */
+root.classList.add("js"); /* pieces only start hidden, to slide in, when this script is running */
+var qs=location.search||"";
+if(qs.indexOf("static")>=0)root.classList.add("static");
+var tm=qs.match(/theme=(dark|black|light)/);if(tm)prefs.theme=tm[1];
+function apply(){
+  root.dataset.theme=prefs.theme;root.dataset.size=prefs.size;
+  ["contrast","motion","links","lines"].forEach(function(k){if(prefs[k])root.dataset[k]=prefs[k];else delete root.dataset[k]});
+  d.querySelectorAll("[data-set]").forEach(function(b){var p=b.dataset.set.split(":");b.setAttribute("aria-pressed",String(prefs[p[0]]===p[1]))});
+  d.querySelectorAll("[data-toggle]").forEach(function(c){var p=c.dataset.toggle.split(":");c.checked=prefs[p[0]]===p[1]});
+}
+apply();
+function ready(){
+apply();
+var lb=d.getElementById("lb"),lbset=[],lbi=0;
+function lbshow(i){lbi=i;var b=lbset[i],s=d.getElementById("lbshot"),im=b.querySelector("img");
+  s.removeAttribute("srcset");s.src=im.getAttribute("src");if(im.getAttribute("srcset"))s.setAttribute("srcset",im.getAttribute("srcset"));s.alt=b.dataset.note;
+  s.parentNode.className="dev"+(b.classList.contains("real")?" real":"");
+  d.getElementById("lbcap").textContent=b.dataset.cap+" ("+(i+1)+" of "+lbset.length+")";d.getElementById("lbnote").textContent=b.dataset.note;
+  lb.querySelectorAll("[data-lb='-1'],[data-lb='1']").forEach(function(x){x.hidden=lbset.length<2})}
+d.addEventListener("click",function(e){
+  var b=e.target.closest("[data-set]");if(b){var p=b.dataset.set.split(":");prefs[p[0]]=p[1];put(p[0],p[1]);apply();}
+  var o=e.target.closest("[data-open]");if(o){var t=d.getElementById(o.dataset.open);var open=!t.classList.contains("open");t.classList.toggle("open",open);
+    d.querySelectorAll("[data-open='"+o.dataset.open+"'][aria-expanded]").forEach(function(x){x.setAttribute("aria-expanded",String(open))});if(open){var f=t.querySelector("button,a,input");f&&f.focus()}}
+  var r=e.target.closest("[data-reset]");if(r){["theme","size","contrast","motion","links","lines"].forEach(function(k){put(k,null)});prefs={theme:sysLight?"light":"dark",size:"standard"};apply()}
+  var g=e.target.closest("button[data-shot]");if(g&&lb){lbset=[].slice.call(g.closest(".shots").querySelectorAll("button[data-shot]"));lbshow(lbset.indexOf(g));lb.showModal()}
+  var n=e.target.closest("[data-lb]");if(n&&lb){var st=+n.dataset.lb;if(st)lbshow((lbi+st+lbset.length)%lbset.length);else lb.close()}
+  if(lb&&(e.target===lb||(e.target.parentNode===lb&&e.target.tagName==="DIV")))lb.close();
+  var dg=e.target.closest("[data-dialog]");if(dg){var dl=d.getElementById(dg.dataset.dialog);if(dl&&dl.showModal){dl.showModal();var bd=dl.querySelector(".fdlg-body");if(bd)bd.scrollTop=0}}
+  var cl=e.target.closest("[data-close]");if(cl){cl.closest("dialog").close()}
+  if(e.target.tagName==="DIALOG"&&e.target.classList.contains("fdlg"))e.target.close(); /* a tap on the backdrop */
+  var cp=e.target.closest("[data-copy]");if(cp){var inp=d.getElementById(cp.dataset.copy),msg=d.getElementById("copied");
+    var done=function(ok){if(msg)msg.textContent=ok?"Copied. Paste it into your news app as a new feed.":"Select the address and copy it."};
+    inp.select();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(inp.value).then(function(){done(true)},function(){done(false)})}else{try{done(d.execCommand("copy"))}catch(x){done(false)}}}
+  var f=e.target.closest("[data-filter]");if(f){var v=f.dataset.filter;f.parentNode.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===f))});d.querySelectorAll("[data-cat]").forEach(function(c){c.hidden=!(v==="all"||c.dataset.cat===v)})}
+});
+d.addEventListener("change",function(e){var c=e.target.closest("[data-toggle]");if(c){var p=c.dataset.toggle.split(":");prefs[p[0]]=c.checked?p[1]:null;put(p[0],prefs[p[0]]);apply()}});
+d.addEventListener("keydown",function(e){if(lb&&lb.open&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){lbshow((lbi+(e.key==="ArrowLeft"?-1:1)+lbset.length)%lbset.length)}
+  if(e.key==="Escape"){d.querySelectorAll(".panel.open,.drawer.open").forEach(function(p){p.classList.remove("open");d.querySelectorAll("[data-open='"+p.id+"'][aria-expanded]").forEach(function(x){x.setAttribute("aria-expanded","false")})})}});
+/* F-Droid: Android phones get the link that opens F-Droid */
+if(/Android/i.test(navigator.userAgent))d.querySelectorAll("a[data-fdroid]").forEach(function(a){a.href=a.dataset.fdroid});
+/* app search */
+var q=d.getElementById("appsearch");
+if(q)q.addEventListener("input",function(){var v=q.value.trim().toLowerCase(),n=0;d.querySelectorAll("#route-apps .filters button").forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.filter==="all"))});
+  d.querySelectorAll("#route-apps .acard").forEach(function(t){t.hidden=!!v&&t.textContent.toLowerCase().indexOf(v)<0;if(!t.hidden)n++});
+  d.querySelectorAll("#route-apps [data-cat]").forEach(function(c){c.hidden=!c.querySelector(".acard:not([hidden])")});d.getElementById("appnone").hidden=n>0});
+/* help search */
+var hq=d.getElementById("helpsearch");
+if(hq)hq.addEventListener("input",function(){var v=hq.value.trim().toLowerCase(),n=0;
+  d.querySelectorAll("#route-help .qa details").forEach(function(t){t.hidden=!!v&&t.textContent.toLowerCase().indexOf(v)<0;if(!t.hidden)n++});
+  d.querySelectorAll("#route-help .qa-group").forEach(function(c){if(c.querySelector(".qa"))c.hidden=!c.querySelector("details:not([hidden])")});d.getElementById("helpnone").hidden=n>0});
+/* docs search: the words of every doc come in /docs/search-index.js, a file of this site's own, and are searched here in the browser */
+var ds=d.getElementById("docsearch"),dr=d.getElementById("docresults");
+if(ds)ds.addEventListener("input",function(){
+  var docs=window.PLENTY_DOCS||[],v=ds.value.trim();dr.textContent="";if(v.length<2)return;var lv=v.toLowerCase(),n=0;
+  docs.forEach(function(o){var i=o.x.toLowerCase().indexOf(lv);if(i<0||n>9)return;n++;
+    var a=d.createElement("a");a.href=o.r;var b=d.createElement("b");b.textContent=o.t;var s=d.createElement("span");
+    var pre=o.x.slice(Math.max(0,i-60),i),hit=o.x.slice(i,i+v.length),post=o.x.slice(i+v.length,i+v.length+80);
+    s.append((i>60?"…":"")+pre);var m=d.createElement("mark");m.textContent=hit;s.append(m,post+"…");a.append(b,s);dr.append(a)});
+  if(!n){var p=d.createElement("p");p.className="quiet";p.textContent="Nothing found for “"+v+"”. Try fewer words.";dr.append(p)}
+});
+/* pieces slide in as they come into view, unless motion is reduced */
+var io=("IntersectionObserver" in window)&&!root.classList.contains("static")?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"}):null;
+d.querySelectorAll(".reveal").forEach(function(r){if(io)io.observe(r);else r.classList.add("in")});
+/* a link to a place on the page (such as the install card) opens any folded answer it sits in */
+function place(){var h=location.hash.slice(1);if(!h)return;var el;try{el=d.getElementById(decodeURIComponent(h))}catch(x){}if(el){var dt=el.closest("details");if(dt)dt.open=true}}
+window.addEventListener("hashchange",place);place();
+if(qs.indexOf("popup")>=0){var pg=d.querySelector("dialog.fdlg");if(pg)pg.showModal()}
+}
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",ready);else ready();
+})();
