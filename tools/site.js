@@ -11,6 +11,7 @@ var sysLight=false; /* dark first; set to matchMedia("(prefers-color-scheme: lig
 var prefs={theme:get("theme")||(sysLight?"light":"dark"),size:get("size")||"standard",contrast:get("contrast"),motion:get("motion"),links:get("links"),lines:get("lines")};
 /* ?static shows everything at once with no motion, and ?theme=light picks a theme for this visit (for pictures and checks) */
 root.classList.add("js"); /* pieces only start hidden, to slide in, when this script is running */
+if(get("topnote")==="google-2027")root.classList.add("topnote-off"); /* the top notice, once hidden on this device */
 var qs=location.search||"";
 if(qs.indexOf("static")>=0)root.classList.add("static");
 var tm=qs.match(/theme=(dark|black|light)/);if(tm)prefs.theme=tm[1];
@@ -30,6 +31,7 @@ function lbshow(i){lbi=i;var b=lbset[i],s=d.getElementById("lbshot"),im=b.queryS
   d.getElementById("lbcap").textContent=b.dataset.cap+" ("+(i+1)+" of "+lbset.length+")";d.getElementById("lbnote").textContent=b.dataset.note;
   lb.querySelectorAll("[data-lb='-1'],[data-lb='1']").forEach(function(x){x.hidden=lbset.length<2})}
 d.addEventListener("click",function(e){
+  var tn=e.target.closest("[data-dismiss='topnote']");if(tn){put("topnote","google-2027");root.classList.add("topnote-off")}
   var b=e.target.closest("[data-set]");if(b){var p=b.dataset.set.split(":");prefs[p[0]]=p[1];put(p[0],p[1]);apply();}
   var o=e.target.closest("[data-open]");if(o){var t=d.getElementById(o.dataset.open);var open=!t.classList.contains("open");t.classList.toggle("open",open);
     d.querySelectorAll("[data-open='"+o.dataset.open+"'][aria-expanded]").forEach(function(x){x.setAttribute("aria-expanded",String(open))});if(open){var f=t.querySelector("button,a,input");f&&f.focus()}}

@@ -191,6 +191,11 @@ def in_dev(v):
     return not m or int(m.group(1)) < 1
 def dev_banner(words):
     return '<p class="devbanner" role="note">%s<span>%s</span></p>' % (ic('warn'), words)
+def beta_note():
+    """The family-wide red notice (home and Download), shown while any app is below 1.0: it goes by itself at 1.0."""
+    if not any(in_dev(version(a['slug'])) for a in APPS):
+        return ''
+    return dev_banner("These apps are in development and not recommended for daily&nbsp;use&nbsp;yet.")
 
 # ------------------------------------------------------------------ screenshots
 MAN = json.load(open(p('shots.json')))
@@ -377,6 +382,7 @@ def home():
                   'To-do and shopping lists that stay on your phone, work offline, and can be shared at home.',
                   ['<b>Share a list</b> with the household or just some people: each can tick it, or only see it.', '<b>Shopping lists</b> get their own tab, with ticked items sliding to the bottom.', '<b>Due dates and reminders,</b> with a Done button right on the notification.'], flip=True))
     looks = ''.join('<div><i style="width:%dpx;height:%dpx"></i><b>%s</b></div>' % (w, h, t) for (t, _), (w, h) in zip(C['LOOKS'], [(26, 48), (26, 48), (22, 40), (22, 40), (56, 42), (48, 26), (26, 48)]))
+    BETA_NOTE = beta_note()
     body = f'''
 <div class="hero home-hero"><div class="wrap one top" style="padding-bottom:0">
  <div>
@@ -408,7 +414,7 @@ def home():
   <div class="vis looks seven">{looks}</div></div>
 </div></div>
 
-<div class="band"><div class="wrap section"><div class="cat-head reveal"><div class="head" style="margin:0"><span class="kicker">{ai('plenty-apps', 's')} Plenty Apps</span><h2>{n_apps} apps, one&nbsp;look</h2><p class="lede">The same bars, buttons, menus and Settings, in the same order. Take one, or take them&nbsp;all.</p></div>
+<div class="band"><div class="wrap section">{BETA_NOTE}<div class="cat-head reveal"><div class="head" style="margin:0"><span class="kicker">{ai('plenty-apps', 's')} Plenty Apps</span><h2>{n_apps} apps, one&nbsp;look</h2><p class="lede">The same bars, buttons, menus and Settings, in the same order. Take one, or take them&nbsp;all.</p></div>
 <a class="btn" href="#/apps">See all {n_apps} apps {ic('arrow', 'arr')}</a></div>
 <div class="groups stagger" style="margin-top:36px">{groups}</div></div></div>
 
@@ -418,7 +424,7 @@ def home():
 <div class="band"><div class="wrap section"><div class="split">
  <div class="reveal"><span class="kicker">{ic('server')} Plenty Connect</span><h2>Your household in step, on a server you&nbsp;control</h2>
  <p class="lede">One small server at home shares calendars, lists, contacts and recipes, and keeps each person's own things on every phone they use.</p>
- <ul class="ticks"><li><div><b>Everyone has their own space.</b> Share with everyone at home, with chosen people, or nobody.</div></li><li><div><b>Encrypted</b> between your phone and your server, and on the server's disk.</div></li><li><div><b>Optional.</b> Every app works fully without it, and two phones can sync straight to each other.</div></li></ul>
+ <ul class="ticks"><li><div><b>You choose who sees what.</b> Share with everyone at home, with chosen people, or nobody. The household's admins can still see and download people's data until end-to-end encryption&nbsp;arrives.</div></li><li><div><b>Encrypted</b> between your phone and your server, and on the server's disk.</div></li><li><div><b>Optional.</b> Every app works fully without it, and two phones can sync straight to each other.</div></li></ul>
  <div class="btns"><a class="btn main" href="#/connect">{ai('connect', 'btnlogo')} Meet Plenty Connect</a><a class="btn" href="#/docs/connect-guide">Set it up</a></div></div>
  <div class="reveal">{household_svg()}</div>
 </div></div></div>
@@ -582,6 +588,19 @@ def family_strip():
 def trust_line(items):
     return '<div class="trust">%s</div>' % ''.join('<span>%s %s</span>' % (ic('check'), t) for t in items)
 
+def safety_block(slug):
+    """The plain safety section (content.py SAFETY) for apps with health, child-care or safety information."""
+    if slug not in C['SAFETY']:
+        return ''
+    title, points, sources = C['SAFETY'][slug]
+    src = ''
+    if sources:
+        src = '<h3>Where the information comes&nbsp;from</h3><ul class="safelist">%s</ul>' % ''.join(
+            '<li><a href="%s" rel="noopener">%s</a>: %s.</li>' % (esc(u), esc(n), esc(w)) for n, u, w in sources)
+    return ('<div class="wrap section tight" id="safety"><div class="head reveal"><span class="kicker">%s Safety</span><h2>%s</h2></div>'
+            '<div class="card safety reveal"><ul class="safelist">%s</ul>%s<p class="small quiet">%s</p></div></div>') % (
+        ic('shield'), nb(title), ''.join('<li>%s</li>' % esc(x) for x in points), src, esc(C['FAMILY_STATEMENT']))
+
 def app_page(a):
     slug, name, colour = a['slug'], a['name'], a['colour']
     glow = '#3B4A57' if colour.lower() in ('#000000', '#2a2823', '#2a2f36') else colour
@@ -626,6 +645,7 @@ def app_page(a):
 <div><div class="icotile">{ic('sync')}</div><h3>What syncs through Plenty&nbsp;Connect</h3><p>{esc(sync)}</p><p class="small">Optional. Without a server, two phones can sync straight to each other over Wi-Fi, or through a folder.</p></div>
 <div><div class="icotile info">{ic('globe')}</div><h3>What goes&nbsp;online</h3><p>{esc(online)}</p><p class="small">Every outside service is listed in the app's Privacy and security settings and its <a href="{GH}/{repo}/blob/main/SECURITY.md">SECURITY.md</a>.</p></div>
 </div></div>
+{safety_block(slug)}
 <div class="wrap section tight"><div class="head reveal"><span class="kicker">What it does</span><h2>{nb('Where %s stands out' % name)}</h2></div>{standouts(a, flist)}
 <div class="btns" style="margin-top:28px"><button class="btn main" type="button" data-dialog="feat-{slug}" aria-haspopup="dialog">{nb('Find out more about what %s can do' % name)}</button></div>{feature_dialog(slug, name, flist)}{notes}</div>
 <div class="band"><div class="wrap section tight"><div class="head reveal" style="margin-bottom:24px"><span class="kicker">The family</span><h2 style="font-size:clamp(1.5rem,2.4vw,1.9rem)">Like every Plenty&nbsp;app</h2></div><div class="family-strip">{family_strip()}</div></div></div>
@@ -675,9 +695,9 @@ def brand_page(slug):
         verdicts = '<div class="wrap section tight"><div class="head"><span class="kicker">What it tells you</span><h2>Is this special worth&nbsp;it?</h2><p class="lede">A yellow ticket doesn\'t tell you whether the price is actually low. Restock keeps the price history of the things you buy, at the shops you use, and answers in plain words. Each colour always comes with its word.</p></div><div class="grid g3">%s</div></div>' % ''.join(
             '<div class="card flat"><span class="chip" style="background:color-mix(in srgb,%s 20%%,var(--surf-1));color:var(--text)"><span class="dot" style="color:%s"></span>%s</span><p class="quiet" style="margin-top:14px">%s</p></div>' % (c, c, t, x) for t, x, c in b['verdicts'])
     rk = b['fdroid']
-    extra = ''
+    extra = safety_block(slug)
     if slug == 'restock':
-        extra = '<div class="wrap"><div class="infocard" style="margin-top:28px"><span class="i" aria-hidden="true">i</span><p><b>Moving to Plenty Connect.</b> Restock is being rebuilt on Plenty Core, and will sync through Plenty Connect. The separate Restock server is being retired: people using one will see a notice in the app explaining the move, with nothing lost. Without a server, phones keep sharing straight over Wi-Fi. Restock on iPhone and iPad is installed from a computer for now.</p></div></div>'
+        extra += '<div class="wrap"><div class="infocard" style="margin-top:28px"><span class="i" aria-hidden="true">i</span><p><b>Moving to Plenty Connect.</b> Restock is being rebuilt on Plenty Core, and will sync through Plenty Connect. The separate Restock server is being retired: people using one will see a notice in the app explaining the move, with nothing lost. Without a server, phones keep sharing straight over Wi-Fi. Restock on iPhone and iPad is installed from a computer for now.</p></div></div>'
     body = '''<div class="apphero" style="--c:%s"><div class="wrap"><div>
 %s<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Plenty Software</a><span aria-hidden="true">›</span><span>%s</span></nav>
 <div class="apptitle">%s<div><h1>%s</h1></div></div><p class="tag">%s</p>
@@ -719,14 +739,14 @@ def connect_page():
 <div class="btns" style="margin-top:28px"><a class="btn main lg" href="#run-it">{ic('server')} Run it at home</a><a class="btn" href="#install-apps-plenty-connect" data-fdroid="{fdroid_link('apps')}">{FDROID} Get the phone app</a><a class="btn ghost" href="{GH}/plenty-connect">{ic('github')} GitHub</a></div>
 {trust_line(['Runs at home', 'Encrypted link and disk', 'Optional', 'Open source'])}</div>
 {hero_duo('connect', 'Plenty Connect', '#0F1F3A')}</div></div>
-<div class="wrap section"><div class="head center"><span class="kicker">How a household works</span><h2>Everyone has their own&nbsp;space</h2><p class="lede">One person sets the server up and becomes its first admin. Everyone else joins with one scan, and every Plenty app on their phone joins with a&nbsp;tap.</p></div>
+<div class="wrap section"><div class="head center"><span class="kicker">How a household works</span><h2>One server for the whole&nbsp;household</h2><p class="lede">One person sets the server up and becomes its first admin. Everyone else joins with one scan, and every Plenty app on their phone joins with a&nbsp;tap.</p></div>
 <div class="grid g4 stagger">
 <div class="card reveal"><div class="icotile">{ic('phone')}</div><h3>Join once</h3><p class="quiet">Scan the QR code in any Plenty app and tick the others on the phone: they all join. An app installed later says Welcome back.</p></div>
 <div class="card reveal"><div class="icotile">{ic('people')}</div><h3>Share what you&nbsp;choose</h3><p class="quiet">Keep things to yourself, share with everyone at home, or with picked people, each "can edit" or "view only".</p></div>
 <div class="card reveal"><div class="icotile">{ic('lock')}</div><h3>Sealed where it&nbsp;matters</h3><p class="quiet">Locked notes and folders, locked backups, and files sent between people are sealed on the phone: even the server can't open them.</p></div>
 <div class="card reveal"><div class="icotile">{ic('download')}</div><h3>Nightly backups</h3><p class="quiet">A copy of everything every night, kept as long as you choose, and put back in a tap.</p></div>
 </div>
-<div class="infocard reveal" style="margin-top:24px"><span class="i" aria-hidden="true">i</span><p><b>The web page is for the household's admins only.</b> Everyone else uses the Plenty Connect app, or each app, to see, download or delete their own things. Admins can download a copy of anyone's data, and each download is logged and shows in that person's own "Who saw what"; downloading your own tells nobody. Public links you choose to make (a view-only calendar, a shared folder of bookmarks) still open in any browser.</p></div></div>
+<div class="infocard reveal" style="margin-top:24px"><span class="i" aria-hidden="true">i</span><p><b>The web page is for the household's admins only.</b> Everyone else uses the Plenty Connect app, or each app, to see, download or delete their own things. Admins can download a copy of anyone's data, and each download is logged and shows in that person's own "Who saw what"; downloading your own tells nobody. Public links you choose to make (a view-only calendar, a shared folder of bookmarks) still open in any browser.</p></div><div class="infocard reveal" style="margin-top:16px"><span class="i" aria-hidden="true">i</span><p><b>What admins can see.</b> Until end-to-end encryption arrives, the household's admins can see and download people's data, apart from the things sealed on the phone (locked notes and folders, locked backups and files sent between people). That's why a household server is run by someone the family trusts. End-to-end encryption is planned as a step in setting up the server, turned on unless the admin turns it off; then admins can't read people's things either.</p></div></div>
 <div class="band"><div class="wrap section"><div class="split"><div><span class="kicker">What it keeps in step</span><h2>Every app, one&nbsp;server</h2><p class="lede">Your phone, your partner's phone and the kids' tablet, all in step. Contacts, calls and texts, calendars, notes, lists, alarms, cards, recordings, recipes, warranties, plants, bookmarks, health, news, places and more, each app switched on the first time anyone uses it.</p></div><div>{household_svg()}</div></div></div></div>
 <div class="wrap section tight" style="padding-top:clamp(48px,6vw,80px)">{gallery('connect', 'the Plenty Connect app', '#0F1F3A')}</div>
 <div class="wrap section tight"><div class="head"><span class="kicker">Features</span><h2>What it does</h2></div><div class="masonry">{feats}</div></div>
@@ -816,7 +836,8 @@ def dev_page():
     body = f'''{subnav(CORE_TABS, '/development', 'Core and development')}<div class="hero"><div class="wrap one"><div><span class="kicker">{ic('code')} Development</span><h1>Made in the open, checked before it&nbsp;ships.</h1>
 <p class="lede">The principles we hold to, the checks every update passes, how releases are signed, what's coming, and how you can&nbsp;help.</p>
 <div class="btns" style="margin-top:28px"><a class="btn main" href="{GH}">{ic('github')} Plenty Software on GitHub</a><a class="btn" href="#/core">Inside Plenty Core</a><a class="btn ghost" href="#/docs">Read the docs</a></div></div></div></div>
-<div class="wrap section tight"><div class="head"><span class="kicker">How a change gets to your phone</span><h2>Five steps, every&nbsp;time</h2></div><ol class="pipe">{pipe}</ol></div>
+<div class="wrap section tight"><div class="head"><span class="kicker">How a change gets to your phone</span><h2>Five steps, every&nbsp;time</h2></div><ol class="pipe">{pipe}</ol>
+<div class="infocard" style="margin-top:24px" id="how-its-made"><span class="i" aria-hidden="true">i</span><p><b>How it's made.</b> AI helps speed up the work, and helps with the privacy and security checks. Every change still goes through the same automatic checks on GitHub: the build and its tests, the screen walk on seven kinds of screen, the layout check, a fresh install restored, a household syncing and, for Plenty Core and the server, a check of every library against published security advisories. A person decides what goes in, and uses and tests the apps every day on real phones. No outside security audit has been done yet: paid, independent audits are planned once the software matures.</p></div></div>
 <div class="wrap section tight"><div class="head"><span class="kicker">Principles</span><h2>What every decision is weighed&nbsp;against</h2></div><div class="grid g3 stagger">{pr}</div></div>
 <div class="band"><div class="wrap section"><div class="head"><span class="kicker">Process</span><h2>Every update, checked seven&nbsp;ways</h2>
 <p class="lede">Every check runs on GitHub. The screen walk opens every page and presses every button, on seven kinds of screen, and the layout check fails the build if any words are cut off or run over each other.</p></div>
@@ -988,10 +1009,32 @@ def help_page():
 <div class="btns" style="margin-top:28px"><a class="btn" href="#/apps/talk">About Plenty Talk</a><a class="btn ghost" href="#/help">All questions</a></div></div>''' % ''.join('<p>%s</p>' % inline(x) for x in rcs.split('\n\n'))
     return section('/help', 'Help', body) + section('/help/rcs', 'Why no RCS?', rcsbody)
 
+# Google's developer verification (checked 27 Dec 2026 against Google's own pages: developer.android.com/developer-verification,
+# its FAQ, the 19 Nov 2026 post "Expanding Android developer verification in 2027" and support.google.com/android/answer/17588095;
+# F-Droid's open letter of 24 Feb 2026; keepandroidopen.org). Check again whenever Google changes its plans.
+def google_section():
+    steps = ''.join('<li><div>%s</div></li>' % x for x in [
+        '<b>Turn on Developer options.</b> Open Settings, then About phone, and tap <b>Build number</b> seven times. (Some phone makers put it somewhere else.)',
+        '<b>Allow apps from unverified developers.</b> In Settings, open System, then Developer options, and turn on <b>Allow apps from unverified developers</b>. Android asks a quick question to check nobody is talking you into it, then asks you to restart the phone and unlock it again.',
+        '<b>Wait one day.</b> Android makes you wait 24 hours, once, so nobody can rush you.',
+        '<b>Confirm, and choose how long.</b> Come back to the same setting and confirm with your fingerprint, face or PIN. Then choose 7 days or <b>indefinitely</b>. Choose indefinitely if you want F-Droid to keep installing our updates: while the setting is off, updates to apps from unverified developers fail.',
+        '<b>Install as usual.</b> Android still warns that the app is from an unverified developer: tap <b>Install anyway</b>. You can turn Developer options off again afterwards, and the setting stays on.'])
+    return '''<div class="section tight" id="google-verification"><div class="head"><span class="kicker">%s Google's change</span><h2>Google's developer verification, and what it means for&nbsp;you</h2>
+<p class="lede">Google is changing Android so that, on most phones, an app can only be installed if its developer has registered with Google. It covers every way of getting apps, F-Droid and downloads from websites included.</p></div>
+<div class="grid g2">
+<div class="card"><h3>What's changing, and&nbsp;when</h3><p class="quiet">Developers must give Google their identity, with government ID and a fee, and register each app and the key it's signed with. Google's checks started on 30 September 2026 in Brazil, Indonesia, Singapore and Thailand, for installs from seven big app stores. From January 2027 Google says they will spread to every country and every way of installing apps, over several months. Google hasn't said when they reach Australia. Until they do, nothing changes for you.</p></div>
+<div class="card"><h3>Who isn't&nbsp;affected</h3><p class="quiet">The checks run only on Google-certified phones: the ones that come with Google Play (Android 8 and newer). GrapheneOS, and other systems without Google's certification such as CalyxOS, LineageOS and /e/OS, aren't affected, and our apps install on them as they do today.</p></div></div>
+<div class="infocard" style="margin-top:20px"><span class="i" aria-hidden="true">i</span><p><b>Plenty Software hasn't registered yet.</b> We will register at a later date, once the apps are mature. Until then, once Google's checks reach Australia, a Google-certified phone needs Google's one-time "advanced flow" to install apps from unverified developers, ours included.</p></div>
+<h3 style="margin-top:32px">The advanced flow, step by&nbsp;step</h3><p class="quiet">As Google describes it in December 2026. The names can differ a little between phone makers, and Google may change them: <a href="https://support.google.com/android/answer/17588095" rel="noopener">Google's own steps</a>.</p>
+<ol class="steps" style="margin-top:16px">%s</ol>
+<p class="small quiet" style="margin-top:16px">If you're comfortable with a computer, installing with adb isn't affected by the checks or the wait.</p>
+<div class="card" style="margin-top:24px"><h3>Our view</h3><p class="quiet">Scams are real, and Android already warns before it installs an app from outside its own store. But making every developer register with one company, for every app from every source, takes away people's freedom to choose what runs on the phone they own. It shuts out developers who can't, or won't, hand over their identity. F-Droid and more than 70 organisations, among them the Electronic Frontier Foundation and the Free Software Foundation Europe, have asked Google to change course.</p>
+<div class="btns" style="margin-top:20px"><a class="btn main sm" href="https://keepandroidopen.org/" rel="noopener">Keep Android Open</a><a class="btn sm" href="https://www.change.org/p/stop-google-from-limiting-apk-file-usage/" rel="noopener">Sign the petition</a><a class="btn sm" href="https://f-droid.org/en/2026/02/24/open-letter-opposing-developer-verification.html" rel="noopener">F-Droid's open letter</a></div></div></div>''' % (ic('warn'), steps)
+
 def download_page():
     body = subnav(HELP_TABS, '/download', 'Help') + '''<div class="hero"><div class="wrap one" style="padding-bottom:40px"><div><span class="kicker">%s Download</span><h1>Get the apps in three&nbsp;steps</h1>
 <p class="lede">Every Plenty app comes through F-Droid, a free app store for open-source Android apps. Set it up once, add the apps you want, and updates turn up on their own after that.</p></div></div></div>
-<div class="wrap" style="padding-bottom:40px"><div class="three">
+<div class="wrap" style="padding-bottom:40px">%s<div class="three">
 <div><h3>Get F-Droid</h3><p>Run by volunteers since 2010, it only carries free, open-source apps: no account, no ads and no tracking. When your phone asks whether your browser can install apps, say yes.</p><a class="btn main sm" href="https://f-droid.org/F-Droid.apk">%s Download F-Droid</a></div>
 <div><h3>Add the repo you&nbsp;want</h3><p>On your phone, tap Add to F-Droid. On a computer, scan the code with your phone. Or paste the address into F-Droid under Settings, Repositories, +.</p></div>
 <div><h3>Install, and that's&nbsp;it</h3><p>Search for the app in F-Droid and tap Install. F-Droid checks for new versions and lets you know when there's an update.</p></div></div>
@@ -1000,12 +1043,13 @@ def download_page():
 <div class="grid g2" style="margin-top:20px">
 <div class="card"><h3>Price Tracker has&nbsp;moved</h3><p class="quiet">From 0.21.0 Price Tracker is in the Plenty Apps repo. Had it from its own repo? Add the Plenty Apps repo and it updates from there, keeping everything. Then remove the old repo.</p><a class="more" href="#/apps/price-tracker">See Price Tracker %s</a></div>
 <div class="card"><h3>Rather install by&nbsp;hand?</h3><p class="quiet">Every release is on GitHub too, with one APK per phone processor (most phones want arm64). The files are exactly the same and signed with the same key, so you can switch any time.</p><a class="more" href="%s">Plenty Software on GitHub %s</a></div></div>
-<div class="card" style="margin-top:20px"><h3>We don't make every&nbsp;app</h3><p class="quiet">Looking for privacy-friendly apps for the things we don't make? See the apps we recommend for passwords, email, browsing and more.</p><a class="more" href="#/protect">Apps we recommend %s</a></div></div>''' % (
-        ic('download'), FDROID, install_block('apps', 'plenty-fdroid', 'Plenty Apps: %d apps and Plenty Connect' % len(APPS), 'install-download'),
+<div class="card" style="margin-top:20px"><h3>We don't make every&nbsp;app</h3><p class="quiet">Looking for privacy-friendly apps for the things we don't make? See the apps we recommend for passwords, email, browsing and more.</p><a class="more" href="#/protect">Apps we recommend %s</a></div>
+%s</div>''' % (
+        ic('download'), beta_note(), FDROID, install_block('apps', 'plenty-fdroid', 'Plenty Apps: %d apps and Plenty Connect' % len(APPS), 'install-download'),
         ''.join('<div class="card"><div style="display:flex;gap:16px;align-items:center">%s<div><h3 style="margin:0">%s</h3><p class="quiet small" style="margin:2px 0 0">%s</p></div></div><div style="display:flex;gap:18px;align-items:center;margin-top:20px;flex-wrap:wrap"><div class="qr" style="width:120px;padding:10px;border-radius:16px;justify-self:start"><img src="%s" alt="QR code for the %s repo"></div><a class="btn main sm" href="#/%s" data-fdroid="%s">%s Add to F-Droid</a></div><details class="tech"><summary>Repo link</summary><div class="fp">%s?fingerprint=%s</div></details></div>' % (
             ai(s, 'm'), n, d, QR[k], n, s, fdroid_link(k), FDROID, C['REPO'][k][0], C['REPO'][k][1])
             for s, n, d, k in [('restock', 'Restock', 'Groceries. Watches Coles, Woolworths and Aldi.', 'restock'), ('little-joey', 'Little Joey', 'Baby tracker, shared live between parents.', 'littlejoey'), ('refuel', 'Plenty Refuel', 'Fuel and chargers across Australia.', 'refuel')]),
-        ic('arrow'), GH, ic('arrow'), ic('arrow'))
+        ic('arrow'), GH, ic('arrow'), ic('arrow'), google_section())
     return section('/download', 'Download', body)
 
 def privacy_page():
@@ -1018,10 +1062,10 @@ def privacy_page():
 <h2>The apps</h2><p><b>What we collect: nothing.</b> The Plenty apps have no accounts, no ads, no analytics, no crash reporting and no tracking of any kind. They never send anything to Plenty Software, and we have no servers that could receive it.</p>
 <p><b>Where your data is:</b> on your phone, in each app's private storage, which other apps can't read. Android's cloud backup is switched off for the apps, so your data doesn't end up in a cloud you didn't pick.</p>
 <p><b>When it leaves your phone:</b> only when you send it, and only to where you choose: your own Plenty Connect server, your other phone, an account you added, or a person you share with.</p>
-<h2>Plenty Connect</h2><p>Plenty Connect is a server you or your household run. What your phones sync goes to your server, and nowhere else. Nobody at Plenty Software can see it. The people who run your server (its admins) can download a copy of your data; each download is logged, and shows in your own "Who saw what". The link between phone and server is encrypted, and so is the data on the server's disk. Locked notes, locked folders and locked backups are sealed on your phone, so the server can't open them.</p>
+<h2>Plenty Connect</h2><p>Plenty Connect is a server you or your household run. What your phones sync goes to your server, and nowhere else. Nobody at Plenty Software can see it. The link between phone and server is encrypted, and so is the data on the server's disk. But until end-to-end encryption arrives, the people who run your server (its admins) can see and download your data. Each download is logged and shows in your own "Who saw what" (someone reading the server's files directly wouldn't show there). A household server is run by someone the family trusts. Locked notes, locked folders and locked backups are sealed on your phone, so the server can't open them. End-to-end encryption is planned as a step in setting up the server, on unless the admin turns it off.</p>
 <h2>Email</h2><p>If you email support@plentysoftware.org, we use your message only to reply to you. We never share it or add you to a mailing list. When you use Send feedback in a Plenty app, the app's version, your phone's model and its Android version go in only if you tick the box, and the email shows exactly what's added before you send it.</p>
 <h2>More</h2><ul><li><a href="%s/Restock/blob/main/PRIVACY.md">Restock's privacy policy</a></li><li><a href="%s/.github/blob/main/SECURITY.md">Reporting a security problem</a>; each app's own SECURITY.md says how it keeps its promises</li><li><a href="#/docs/standard">The Plenty Software Standard</a>, the promises every app keeps</li></ul>
-<p class="quiet small">Questions: <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a>. Last updated 26 December 2026.</p></div></div>''' % (ic('shield'), GH, GH)
+<p class="quiet small">Questions: <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a>. Last updated 27 December 2026.</p></div></div>''' % (ic('shield'), GH, GH)
     return section('/privacy', 'Privacy', body)
 
 def about_page():
@@ -1296,6 +1340,12 @@ def live_links(text, route):
     return text
 
 # ================================================================== frame
+# A slim notice across the top of every page about Google's developer verification. site.js hides it on this device
+# once its x is tapped (remembered as plenty-topnote); without the script it simply stays, with no x.
+TOPNOTE = ('<div class="topnote" role="note"><div class="wrap"><p><b>Google is changing how Android installs apps.</b> '
+           '<span>From 2027, most Android phones will need an extra one-time step to install our apps.</span> '
+           '<a href="/download/#google-verification">What it means for&nbsp;you</a></p>'
+           '<button class="topnote-x" type="button" data-dismiss="topnote" aria-label="Hide this notice">%s</button></div></div>') % ic('x')
 TAB_OF = {'development': 'core', 'docs': 'help', 'download': 'help'}  # pages that share a menu tab
 def frame(route, ver):
     """One whole page: the head (with its own link-preview tags), the header, the page, the footer."""
@@ -1342,7 +1392,7 @@ def frame(route, ver):
 %s
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css?v=%s"><script src="/site.js?v=%s"></script>%s</head><body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>%s
 <header class="nav"><div class="wrap"><a class="brand" href="#/"><img src="%s" alt="" width="40" height="40">Plenty Software</a><nav class="navlinks" aria-label="Main">%s</nav>
 <div class="navend"><button class="iconbtn" type="button" data-open="lookpanel" aria-expanded="false" aria-controls="lookpanel" aria-label="Look and accessibility">%s</button><a class="btn main sm" href="#/download">%s Get the apps</a>
 <button class="iconbtn menubtn" type="button" data-open="drawer" aria-expanded="false" aria-controls="drawer" aria-label="Menu">%s</button></div></div>
@@ -1350,7 +1400,7 @@ def frame(route, ver):
 <main id="main" tabindex="-1"><section data-route="%s" id="route-%s" class="on">%s</section></main>%s%s
 </body></html>
 ''' % (esc(t), esc(d), robots, SOFTWARE_SVG, canonical, SITE + '/news/feed.xml', SITE + '/news/atom.xml', og_tags(route), ver['css'], ver['js'], extra,
-       SOFTWARE_LOGO, nav, ic('access'), FDROID, ic('menu'), drawer, panel, route, route.strip('/').replace('/', '-') or 'home', body, foot, lightbox)
+       TOPNOTE, SOFTWARE_LOGO, nav, ic('access'), FDROID, ic('menu'), drawer, panel, route, route.strip('/').replace('/', '-') or 'home', body, foot, lightbox)
     return no_inline(live_links(page, route))
 
 # ================================================================== old addresses

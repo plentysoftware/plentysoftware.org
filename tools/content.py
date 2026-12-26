@@ -135,3 +135,40 @@ COMING = {
                   ('Light on your server', 'Plays files as they are where your device can, so the server converts only what it must.'),
                   ('Casting without Google', 'Open-source casting only, with nothing that needs Google Play services.')]),
 }
+
+# Safety pages (Declan, 27 Dec 2026): every app that gives health, medical, child-care or safety information says
+# plainly what it is and isn't, sends people to a professional, names its sources, and carries the family statement.
+# (title, points, sources as (name, link, what it's used for))
+FAMILY_STATEMENT = ('Every Plenty app is free and open source. They\'re built to help you, not to do things for you, '
+                    'and like any tool they come with risks. Please read this before you rely on one.')
+SAFETY = {
+    'health': ('Plenty Health is not a doctor', [
+        'Plenty Health isn\'t a doctor, a nurse or any kind of medical professional. It\'s for your own tracking: it writes down what you tell it and shows it back to you.',
+        'It never diagnoses anything, and never gives medical, diet or fitness advice. Your goals are the numbers you type in.',
+        'Cycle tracking is not contraception. Its estimates of the next start and fertile days are guesses from your own entries: never rely on them to prevent or plan a pregnancy.',
+        'Do your own research, and take any question or worry to your GP, a pharmacist or another healthcare professional. The best people to know you are you and your doctor. For free health advice in Australia, see healthdirect.gov.au. In an emergency, call 000.'],
+        [('Australian Food Composition Database, Release 3, Food Standards Australia New Zealand', 'https://www.foodstandards.gov.au/', 'the built-in food list'),
+         ('Open Food Facts', 'https://world.openfoodfacts.org', 'food searches and barcodes, while they\'re switched on. Written by volunteers, so check the label'),
+         ('The 2024 Adult Compendium of Physical Activities', 'https://pacompendium.com/', 'the energy a workout uses, as an estimate')]),
+    'little-joey': ('Little Joey is not a doctor', [
+        'Little Joey isn\'t a doctor, a nurse, a midwife or a child health nurse. It\'s for your own records: it writes down feeds, sleeps, nappies, growth and medicines, and shows them back to you.',
+        'It never gives medical advice, never works out doses, and never says an amount is right or wrong.',
+        'Do your own research, and take any question or worry about your baby to your child health nurse, GP or Healthdirect. The best people to know your family are you and your doctor. If your baby is very unwell, call 000.'],
+        [('WHO Child Growth Standards, from the WHO\'s own anthro package', 'https://www.who.int/tools/child-growth-standards', 'the growth chart\'s middle line and band'),
+         ('Healthdirect', 'https://www.healthdirect.gov.au', 'free health advice, linked from the app'),
+         ('Red Nose', 'https://rednose.org.au', 'safe sleep, linked from the app'),
+         ('ASCIA', 'https://www.allergy.org.au', 'allergies, linked from the app'),
+         ('PANDA', 'https://panda.org.au', 'support for parents\' mental health, linked from the app')]),
+    'plants': ('Plenty Plants is a guide, not an expert', [
+        'Plenty Plants isn\'t a vet, a doctor or a botanist. It\'s for keeping track of your plants.',
+        'Naming a plant from a photo can be wrong. Never eat a plant, or let a child or a pet near one, because the app named it.',
+        'Pet and child safety comes from published lists: a plant is listed as toxic, listed as safe, or not listed. A plant that isn\'t listed is not known to be safe.',
+        'Do your own research. If someone may have eaten something poisonous, call the Poisons Information Centre or 000. For a pet, call your vet straight away.'],
+        [('ASPCA Toxic and Non-Toxic Plants list', 'https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants', 'pet safety. It\'s an American list, so some Australian plants aren\'t on it'),
+         ('Biosecurity Queensland, restricted invasive plants', 'https://www.business.qld.gov.au/industries/farms-fishing-forestry/agriculture/land-management/health-pests-weeds-diseases/weeds-diseases/invasive-plants/restricted', 'the weed list'),
+         ('Pl@ntNet, Wikipedia and GBIF', 'https://plantnet.org', 'naming plants and their summaries, only when you switch them on')]),
+    'find': ('Plenty Find is not an emergency service', [
+        'Crash detection can miss a crash, or mistake a bump for one. It never calls emergency services by itself: it rings your phone, and tells your family if you don\'t answer.',
+        'Where someone is can be late or wrong when their phone is off, out of signal or saving battery.',
+        'In an emergency, call 000 yourself.'], []),
+}
