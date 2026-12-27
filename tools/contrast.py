@@ -17,6 +17,8 @@ T={'dark':dict(page='#0F1724',s1='#1B2433',s2='#232E40',s3='#2D394D',text='#F2F5
 import os, runpy, sys
 FD = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'plenty-fdroid')
 A = runpy.run_path(os.path.join(FD, 'tools', 'apps.py'))['APPS']
+# the apps in development have their cards too (content.py DEVELOPING)
+A = A + [dict(slug=s, colour=c['colour']) for s, c in runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content.py'))['DEVELOPING'].items()]
 bad=0
 for n,t in T.items():
     P=[('quiet/page',t['quiet'],t['page']),('quiet/s1',t['quiet'],t['s1']),('quiet/s2',t['quiet'],t['s2']),('quiet/s3 (.fp)',t['quiet'],t['s3']),
@@ -30,7 +32,8 @@ for n,t in T.items():
     P+=[('dev banner white/red','#FFFFFF','#B3261E'),('sub-nav link',mix(t['text'],.82,sub),sub),('sub-nav current',t['page'],t['text']),
         ('available now/tile',t['ta'],in2),('coming soon/tile',t['quiet'],in2),('look name/tile',t['text'],in2),('meet small/tile',t['quiet'],in2),
         ('standout words/s1',t['quiet'],t['s1']),('pop-up group/s1',t['ta'],t['s1']),('pop-up card words',t['quiet'],in2),('feed address',t['text'],t['s3']),
-        ('urgent link/s1',t['ta'],t['s1']),('chip warn Beta',t['warn'],mix(t['warn'],.17,t['s1']))]
+        ('urgent link/s1',t['ta'],t['s1']),('chip warn Beta',t['warn'],mix(t['warn'],.17,t['s1'])),('chip In development','#FFFFFF','#B3261E'),
+        ('not-found title',t['text'],t['s1']),('not-found address',t['quiet'],t['s1'])]
     for a in A:
         bg=mix(a['colour'],t['tint'],t['s1'])
         P.append(('acard quiet '+a['slug'],t['quiet'],bg)); P.append(('acard tagline '+a['slug'],mix(t['text'],.74,bg),bg)); P.append(('acard dot/accent '+a['slug'],t['text'],bg))

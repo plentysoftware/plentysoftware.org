@@ -21,6 +21,8 @@ release is typed in here by hand.
 | Each app's version, and so the red "in development" banner and the Beta chip (shown while the version is below 1.0) | the F-Droid repos' indexes, fetched at build time |
 | Plenty Core's pages and release history | [plenty-core](https://github.com/plentysoftware/plenty-core) `README.md`, `CHANGES.md`, `SECURITY.md` |
 | Home, Development, About, Download, Privacy, Restock, Little Joey, Refuel, Watch, Browser, the roadmap | `tools/content.py` and the templates in `tools/build_site.py` |
+| The apps in development (Docs, Launcher, Keyboard, Tools, Pets, Garage) and Plenty Scan's new name | `DEVELOPING` and `SCAN` in `tools/content.py`; their logos are `public/brand/<app>.svg` |
+| The not-found page's "Were you looking for…?" | every page, plus the other names in `ALIASES` in `tools/content.py`, matched in `site.js` |
 | News, with `/news/feed.xml` (RSS) and `/news/atom.xml` | `NEWS` in `tools/content.py`: big milestones only, added by hand |
 | Privacy Tools (for people in Australia) | `tools/protect.json`, with the date it was last checked against each organisation's own website |
 | The public docs (the Standard, Core in plain words) | `tools/docs/` |
@@ -46,14 +48,17 @@ has no link-preview tags, if a news feed isn't well-formed, or if something priv
 - `public/img/`, `public/brand/`, `public/fonts/`: pictures, logos and the self-hosted fonts (Inter, Space Grotesk).
 - `public/.well-known/security.txt`: where to report security problems. Renew `Expires` each year.
 - `wrangler.jsonc`: the Cloudflare Workers settings for the live site (static files only, no server code).
-- Pages that moved keep their old address: `MOVED` in `tools/build_site.py` writes `public/_redirects`.
+- Pages that moved keep their old address: `MOVED` in `tools/build_site.py` writes `public/_redirects` (always 301).
+- `tools/urls.txt`: every address the site has ever published. `check_site.py` fails if one is no longer served and has
+  no redirect, if a `#place` listed there is gone, or if a new page isn't in the list yet. Add to it; never take away.
 
 ## Trying a change before it goes live
 
 Push it to a branch named `redesign-…` or `preview-…` (or start the **Preview** workflow by hand on any branch). It
 builds the branch the same way and publishes it to a separate Worker at https://preview.plentysoftware.org
-(`wrangler.preview.jsonc`), which search engines are told not to list. Only `main` is ever published to
-plentysoftware.org.
+(`wrangler.preview.jsonc`), which search engines are told not to list. Then it checks the colour contrast
+(`tools/contrast.py`) and every page at four widths in headless Firefox (`tools/overflow_check.py`), and fails if either
+finds anything. Only `main` is ever published to plentysoftware.org.
 
 Contact: support@plentysoftware.org
 

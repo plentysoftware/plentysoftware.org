@@ -704,3 +704,22 @@ mark{background:color-mix(in srgb,var(--gold) 45%,transparent);color:inherit;bor
 .safety .safelist li{margin:0 0 10px;line-height:1.55}
 .safety h3{margin:20px 0 10px}
 .safety .small{margin:16px 0 0}
+
+/* In development: the red pill in the top pill spot (white on #B3261E, the same pair as the red banner) */
+.chip.dev{background:#B3261E;color:#fff}.chip.dev .dot{color:#fff}
+.acard .v.dev .dot{color:var(--danger)}
+/* without the script: the menu opens as a place on the page, and the controls that need the script are hidden */
+.drawer:target{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+html:not(.js) [data-open="lookpanel"],html:not(.js) label.search,html:not(.js) .filters,html:not(.js) [data-copy]{display:none}
+a.iconbtn{text-decoration:none;color:inherit}
+/* the not-found page */
+.nf .head{margin-bottom:8px}
+.nf-sugg{max-width:720px;margin:48px auto 0}
+.nf-sugg h2,.nf-h{font-size:clamp(1.4rem,2.4vw,1.8rem);text-align:center;margin:0 0 18px}
+.nf-h{margin-top:56px}
+.nf-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.nf-list a,.nf-main a{display:grid;gap:2px;padding:16px 20px;border-radius:20px;background:var(--surf-1);border:1px solid var(--line);color:var(--text);text-decoration:none}
+.nf-list a:hover,.nf-main a:hover{border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
+.nf-list b,.nf-main b{font:700 1.06rem/1.3 var(--display)}
+.nf-list span,.nf-main span{color:var(--quiet);font-size:.9rem;overflow-wrap:anywhere}
+.nf-main{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;max-width:980px;margin:0 auto}

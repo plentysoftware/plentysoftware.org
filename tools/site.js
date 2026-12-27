@@ -13,6 +13,8 @@ var prefs={theme:get("theme")||(sysLight?"light":"dark"),size:get("size")||"stan
 root.classList.add("js"); /* pieces only start hidden, to slide in, when this script is running */
 if(get("topnote")==="google-2027")root.classList.add("topnote-off"); /* the top notice, once hidden on this device */
 var qs=location.search||"";
+/* an old link written the one-page way (plentysoftware.org/#/apps/talk) goes to the page itself */
+var oh=location.hash.match(/^#(\/[a-z0-9\/-]*)$/);if(oh)location.replace(oh[1].replace(/\/?$/,"/"));
 if(qs.indexOf("static")>=0)root.classList.add("static");
 var tm=qs.match(/theme=(dark|black|light)/);if(tm)prefs.theme=tm[1];
 function apply(){
@@ -33,7 +35,7 @@ function lbshow(i){lbi=i;var b=lbset[i],s=d.getElementById("lbshot"),im=b.queryS
 d.addEventListener("click",function(e){
   var tn=e.target.closest("[data-dismiss='topnote']");if(tn){put("topnote","google-2027");root.classList.add("topnote-off")}
   var b=e.target.closest("[data-set]");if(b){var p=b.dataset.set.split(":");prefs[p[0]]=p[1];put(p[0],p[1]);apply();}
-  var o=e.target.closest("[data-open]");if(o){var t=d.getElementById(o.dataset.open);var open=!t.classList.contains("open");t.classList.toggle("open",open);
+  var o=e.target.closest("[data-open]");if(o){if(o.tagName==="A")e.preventDefault();var t=d.getElementById(o.dataset.open);var open=!t.classList.contains("open");t.classList.toggle("open",open);
     d.querySelectorAll("[data-open='"+o.dataset.open+"'][aria-expanded]").forEach(function(x){x.setAttribute("aria-expanded",String(open))});if(open){var f=t.querySelector("button,a,input");f&&f.focus()}}
   var r=e.target.closest("[data-reset]");if(r){["theme","size","contrast","motion","links","lines"].forEach(function(k){put(k,null)});prefs={theme:sysLight?"light":"dark",size:"standard"};apply()}
   var g=e.target.closest("button[data-shot]");if(g&&lb){lbset=[].slice.call(g.closest(".shots").querySelectorAll("button[data-shot]"));lbshow(lbset.indexOf(g));lb.showModal()}
@@ -55,7 +57,7 @@ if(/Android/i.test(navigator.userAgent))d.querySelectorAll("a[data-fdroid]").for
 /* app search */
 var q=d.getElementById("appsearch");
 if(q)q.addEventListener("input",function(){var v=q.value.trim().toLowerCase(),n=0;d.querySelectorAll("#route-apps .filters button").forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.filter==="all"))});
-  d.querySelectorAll("#route-apps .acard").forEach(function(t){t.hidden=!!v&&t.textContent.toLowerCase().indexOf(v)<0;if(!t.hidden)n++});
+  d.querySelectorAll("#route-apps .acard").forEach(function(t){t.hidden=!!v&&(t.textContent+" "+(t.dataset.k||"")).toLowerCase().indexOf(v)<0;if(!t.hidden)n++});
   d.querySelectorAll("#route-apps [data-cat]").forEach(function(c){c.hidden=!c.querySelector(".acard:not([hidden])")});d.getElementById("appnone").hidden=n>0});
 /* help search */
 var hq=d.getElementById("helpsearch");
@@ -72,6 +74,28 @@ if(ds)ds.addEventListener("input",function(){
     s.append((i>60?"…":"")+pre);var m=d.createElement("mark");m.textContent=hit;s.append(m,post+"…");a.append(b,s);dr.append(a)});
   if(!n){var p=d.createElement("p");p.className="quiet";p.textContent="Nothing found for “"+v+"”. Try fewer words.";dr.append(p)}
 });
+/* the not-found page: "Were you looking for…?", from the words in the address asked for, matched against every page's
+   title, address and other names (the hidden #nfall list, written by build_site.py). Nothing is sent anywhere. */
+var nfall=d.getElementById("nfall"),nfl=d.getElementById("nflist");
+if(nfall&&nfl){
+  var asked=location.pathname+" "+location.hash;try{asked=decodeURIComponent(asked)}catch(x){}
+  var ask=asked.toLowerCase().replace(/\.html?$/,"").split(/[^a-z0-9]+/).filter(function(w){return w.length>1&&["www","html","index","plenty","org","plentysoftware","the","and","app","apps","page"].indexOf(w)<0});
+  var joined=[];for(var j=0;j+1<ask.length;j++)joined.push(ask[j]+" "+ask[j+1]);
+  function near(a,b){if(Math.abs(a.length-b.length)>2)return 9;var p=[],i,k;for(k=0;k<=b.length;k++)p[k]=k;
+    for(i=1;i<=a.length;i++){var c=[i];for(k=1;k<=b.length;k++)c[k]=Math.min(p[k]+1,c[k-1]+1,p[k-1]+(a[i-1]===b[k-1]?0:1));p=c}return p[b.length]}
+  var scored=[];
+  nfall.querySelectorAll("a").forEach(function(a,idx){
+    var text=" "+a.dataset.k+" ",keys=a.dataset.k.split(" "),s=0;
+    joined.forEach(function(w){if(text.indexOf(" "+w+" ")>=0)s+=4});
+    ask.forEach(function(w){var best=0;keys.forEach(function(k){if(!k)return;var v=0;
+      if(k===w)v=3;else if(w.length>2&&(k.indexOf(w)===0||w.indexOf(k)===0)&&k.length>2)v=2;else if(w.length>3&&near(w,k)<=(w.length>6?2:1))v=1.5;if(v>best)best=v});s+=best});
+    if(s>0)scored.push({a:a,s:s-idx/1e4})});
+  scored.sort(function(x,y){return y.s-x.s});
+  scored.slice(0,4).forEach(function(x){var li=d.createElement("li"),a=d.createElement("a");a.href=x.a.getAttribute("href");
+    var b=d.createElement("b");b.textContent=x.a.textContent;var sp=d.createElement("span");sp.textContent="plentysoftware.org"+x.a.getAttribute("href");
+    a.append(b,sp);li.append(a);nfl.append(li)});
+  if(scored.length)d.getElementById("nfsugg").hidden=false;
+}
 /* pieces slide in as they come into view, unless motion is reduced */
 var io=("IntersectionObserver" in window)&&!root.classList.contains("static")?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"}):null;
 d.querySelectorAll(".reveal").forEach(function(r){if(io)io.observe(r);else r.classList.add("in")});

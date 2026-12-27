@@ -11,6 +11,8 @@
 5. Nothing private: no home folders, private network addresses, test devices or working notes. More words to refuse
    can be given in PRIVATE_WORDS (one per line, kept as a secret, never in this repo).
 6. No phone numbers outside Privacy Tools (which lists Australia's official helplines).
+7. Addresses never break: every address in tools/urls.txt (every one this site has ever published) is still served or
+   redirected, with any #place it lists, and every page the build wrote is in that list.
 """
 import html, os, re, sys
 import xml.etree.ElementTree as ET
@@ -41,11 +43,15 @@ for d, _, files in os.walk(ROOT):
             pages[f] = open(f, encoding='utf-8').read()
 ids = {f: set(re.findall(r'\sid="([^"]+)"', t)) for f, t in pages.items()}
 redirects = set()
+moved = {}
 if os.path.exists(os.path.join(ROOT, '_redirects')):
     for line in open(os.path.join(ROOT, '_redirects')):
         parts = line.split()
         if len(parts) >= 2 and not line.startswith('#'):
             redirects.add(parts[0].rstrip('/'))
+            moved[parts[0].rstrip('/')] = parts[1]
+            if len(parts) > 2 and parts[2] != '301':
+                fault('_redirects', '%s moves with a %s: a page that moved moves for good (301)' % (parts[0], parts[2]))
             if not target(parts[1]):
                 fault('_redirects', '%s goes to %s, which does not exist' % (parts[0], parts[1]))
 
@@ -131,6 +137,33 @@ for f, text in sorted(pages.items()):
         m = PHONE.search(words)
         if m:
             fault(rel, 'a phone number outside Privacy Tools: ' + m.group(0))
+
+# 7. addresses never break
+URLS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'urls.txt')
+listed = set()
+for n, line in enumerate(open(URLS, encoding='utf-8'), 1):
+    line = line.strip()
+    if not line or line.startswith('#'):
+        continue
+    path, _, place = line.partition('#')
+    listed.add(path.rstrip('/') or '/')
+    where = 'tools/urls.txt line %d' % n
+    f = target(path)
+    if not f:
+        dest = moved.get(path.rstrip('/'))
+        if not dest:
+            fault(where, '%s is no longer served and has no redirect: add it to MOVED in build_site.py, never take it away' % path)
+            continue
+        f = target(dest)
+    if place and f in ids and place not in ids[f]:
+        fault(where, 'no place called #%s on %s' % (place, path))
+for f in pages:
+    rel = '/' + os.path.relpath(f, ROOT)
+    if rel == '/404.html' or not rel.endswith('/index.html'):
+        continue
+    route = rel[:-len('index.html')].rstrip('/') or '/'
+    if route not in listed:
+        fault(rel, 'a new page: add %s/ to tools/urls.txt, so its address is kept from now on' % ('' if route == '/' else route))
 
 # 4. the feeds
 for name, item, need in (('news/feed.xml', './channel/item', ('title', 'link', 'pubDate', 'guid', 'description')),

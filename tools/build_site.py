@@ -34,8 +34,20 @@ sys.path.insert(0, os.path.join(FD, 'tools'))
 _A = runpy.run_path(os.path.join(FD, 'tools', 'apps.py'))
 _H = runpy.run_path(os.path.join(FD, 'tools', 'help.py'))
 # through JSON, so tuples and lists read the same everywhere below
-A = json.loads(json.dumps({'apps': _A['APPS'], 'connect': _A['CONNECT'], 'groups': _A['GROUPS']}, default=str))
-H = json.loads(json.dumps({k: _H[k] for k in ('COMMON', 'TALK_FAMILY', 'FAQ', 'CONNECT_FAQ')}, default=str))
+# Plenty Code Scanner is Plenty Scan on this site (content.py SCAN): plenty-fdroid keeps its old slug and name, for
+# F-Droid, until the redesign is released, so the name is changed in the words here as they're read.
+SC = C['SCAN']
+def scan_words(s): return re.sub(r'\bCode Scanner\b', 'Scan', s.replace('Plenty Code Scanner', SC['name']))
+A = json.loads(scan_words(json.dumps({'apps': _A['APPS'], 'connect': _A['CONNECT'], 'groups': _A['GROUPS']}, default=str)))
+H = json.loads(scan_words(json.dumps({k: _H[k] for k in ('COMMON', 'TALK_FAMILY', 'FAQ', 'CONNECT_FAQ')}, default=str)))
+for _a in A['apps']:
+    if _a['slug'] == SC['old']:
+        _a.update(slug=SC['slug'], name=SC['name'], tagline=SC['tagline'], shots=SC['old'])
+for _g in A['groups']:
+    _g[2] = [SC['slug'] if s == SC['old'] else s for s in _g[2]]
+if SC['old'] in H['FAQ']:
+    H['FAQ'][SC['slug']] = H['FAQ'].pop(SC['old'])
+DEV = C['DEVELOPING']  # the new apps in development: a page and a card each, no APK yet
 SHARED_BUILT_WITH = json.loads(json.dumps(_A.get('SHARED_BUILT_WITH', []), default=str))
 APPS = A['apps']; BY = {a['slug']: a for a in APPS}
 CONNECT = A['connect']
@@ -111,9 +123,10 @@ JS = open(p('site.js')).read()
 # every logo is a file: /img/logo/<slug>.webp (168 px), or an SVG in /brand for the apps that are coming later
 ICON_CSS = []
 LOGO_SLUGS = [a['slug'] for a in APPS] + ['connect', 'restock', 'refuel', 'little-joey', 'software', 'plenty-apps']
+SVG_LOGOS = set(C['COMING']) | set(DEV) | {SC['slug']}  # these logos are SVGs in /brand, from their design pages
 def logo_uri(slug):
-    return '/brand/%s.svg' % slug if slug in C['COMING'] else '/img/logo/%s.webp' % slug
-for slug in LOGO_SLUGS + list(C['COMING']):
+    return '/brand/%s.svg' % slug if slug in SVG_LOGOS else '/img/logo/%s.webp' % slug
+for slug in LOGO_SLUGS + list(C['COMING']) + list(DEV):
     if not os.path.exists(os.path.join(OUT, logo_uri(slug).lstrip('/'))):
         sys.exit('no logo for %s: add %s' % (slug, 'public' + logo_uri(slug)))
     ICON_CSS.append('.i-%s{background-image:url(%s)}' % (slug, logo_uri(slug)))
@@ -189,22 +202,26 @@ def in_dev(v):
     """True until an app's official release (1.0). Drives the red banner, so it goes by itself when the version reaches 1.0."""
     m = re.match(r'(\d+)\.', v or '')
     return not m or int(m.group(1)) < 1
+def rel_word(slug, fallback=''):
+    """'Beta' below 1.0, 'Full release' from 1.0, from the version F-Droid serves."""
+    return 'Beta' if in_dev(version(slug) or fallback) else 'Full release'
 def dev_banner(words):
     return '<p class="devbanner" role="note">%s<span>%s</span></p>' % (ic('warn'), words)
 def beta_note():
     """The family-wide red notice (home and Download), shown while any app is below 1.0: it goes by itself at 1.0."""
     if not any(in_dev(version(a['slug'])) for a in APPS):
         return ''
-    return dev_banner("These apps are in development and not recommended for daily&nbsp;use&nbsp;yet.")
+    return dev_banner("These apps are still in development, so we don't recommend relying on them every day just&nbsp;yet.")
 
 # ------------------------------------------------------------------ screenshots
 MAN = json.load(open(p('shots.json')))
 def shots(slug):
     """The pictures for one app (tools/shots.json): files in public/img/shots/<slug>/, 460 px wide and 756 px wide."""
-    m = MAN.get(slug) or {}
+    sd = BY[slug].get('shots', slug) if slug in BY else slug  # Scan's pictures are still in code-scanner/
+    m = MAN.get(sd) or {}
     res = []
     for s in m.get('shots', [])[:5]:
-        n = s['file'].split('.')[0]; src = '/img/shots/%s/%s.webp' % (slug, n)
+        n = s['file'].split('.')[0]; src = '/img/shots/%s/%s.webp' % (sd, n)
         if os.path.exists(os.path.join(OUT, src.lstrip('/'))):
             big = src[:-5] + '-756.webp'
             res.append(dict(cls='sh-%s-%s' % (slug, n), src=src, big=big if os.path.exists(os.path.join(OUT, big.lstrip('/'))) else '',
@@ -245,14 +262,15 @@ def label_chips(label, ss):
 def hero_duo(slug, name, colour):
     label, ss = shots(slug)
     if not ss:
-        return '<div class="duo single">%s</div>' % mock_phone(slug, colour, name, [('Pictures coming', 'From the next screen check'), ('Made-up data only', 'Never anyone real')])
+        rows = [('Pictures to come', 'Once the app is built'), ('Made-up data only', 'Never anyone real')] if slug in DEV else [('Pictures coming', 'From the next screen check'), ('Made-up data only', 'Never anyone real')]
+        return '<div class="duo single">%s</div>' % mock_phone(slug, colour, name, rows)
     return '<div class="duo%s">%s</div>' % (' single' if len(ss) == 1 else '', ''.join(dev(s, eager=True) for s in ss[:2]))
 
 def gallery(slug, name, colour, heading=True):
     label, ss = shots(slug)
     head = '<div class="head"><span class="kicker">A look inside</span><h2>%s</h2></div>' % nb('See %s' % name) if heading else ''
     if not ss:
-        return head + '<p class="quiet">New pictures are on the way. Each one is taken from the app\'s automatic screen checks, with made-up data.</p>'
+        return head + '<p class="quiet">Pictures are on the way. Each one comes from the app\'s automatic screen checks, with made-up data.</p>'
     def fig(s):
         tag = '<span class="chip %s">%s</span>' % ('info' if s['tag'] != 'Now' else 'ok', s['tag']) if s['tag'] else ''
         return '<figure class="reveal">%s<figcaption>%s%s</figcaption></figure>' % (dev(s, button=True), esc(s['cap']), tag)
@@ -276,7 +294,7 @@ def install_block(repo_key, gh_repo, what, anchor=None):
 <div><span class="kicker">%s Get it on F-Droid</span><h2>%s</h2>
 <ol class="steps"><li><div><b>Get F-Droid</b>, the free, open-source app store. <a href="https://f-droid.org/F-Droid.apk">Download F-Droid</a> from f-droid.org and open it once.</div></li>
 <li><div><b>Add the %s repo.</b> On your phone, tap the button below. On a computer, scan the code with your phone.</div></li>
-<li><div><b>Install, and that's it.</b> F-Droid keeps it up to date from then on.</div></li></ol>
+<li><div><b>Install, and you're done.</b> F-Droid keeps it up to date from then on.</div></li></ol>
 <div class="btns" style="margin-top:26px"><a class="btn main" href="#%s" data-fdroid="%s">%s Add to F-Droid</a><a class="btn" href="%s/%s/releases">%s Releases on GitHub</a></div>
 <details class="tech"><summary>Repo link and signing key</summary>
 <p class="small quiet" style="margin:10px 0 0">Or in F-Droid: Settings, Repositories, +, and paste this link.</p><div class="fp">%s?fingerprint=%s</div>
@@ -314,7 +332,7 @@ def section(route, title, body, cls=''):
     PAGES[route] = (title, body)
     return ''
 
-def cta_band(title='Get the apps on F-Droid', text='One repo for the whole family. Add it once, install the apps you want, and updates turn up by themselves.'):
+def cta_band(title='Get the apps on F-Droid', text='One repo for the whole family. Add it once, install the apps you want, and updates arrive by themselves from then on.'):
     return '''<div class="wrap section tight"><div class="cta reveal"><div class="in"><div><h2>%s</h2><p class="lede" style="color:#D3DCE8">%s</p>
 <div class="btns" style="margin-top:28px"><a class="btn main lg" href="#/download">%s Get started</a><a class="btn lg" href="#/apps">Browse the apps</a></div></div>
 <div><div class="qr"><img src="%s" alt="QR code for the Plenty Apps F-Droid repo"></div><p class="qrcap">Have F-Droid already? Scan to add the&nbsp;repo</p></div></div></div></div>''' % (
@@ -333,25 +351,37 @@ GROUPS = [(g[0], g[1], list(g[2])) for g in A['groups']]
 placed = {s for g in GROUPS for s in g[2]}
 for s in [a['slug'] for a in APPS if a['slug'] not in placed]:
     GROUPS[-1][2].append(s)
+for _s, _c in DEV.items():
+    next((g for g in GROUPS if g[0] == _c['group']), GROUPS[-1])[2].append(_s)
 GROUPS[-1][2].append('browser')
+def gname(s): return (BY[s]['name'] if s in BY else DEV[s]['name'] if s in DEV else C['COMING'][s]['name'])
 
+# other words for each page (content.py ALIASES, turned round): the app search and the not-found page find them too
+ALSO = {}
+for _w, _routes in C['ALIASES'].items():
+    for _r in _routes:
+        ALSO.setdefault(_r, []).append(_w.replace('-', ' '))
 def acard(href, slug, name, tag, colour, meta, kind='ok'):
-    return ('<a class="acard" href="#%s" style="--c:%s">%s<b>%s</b><span class="s">%s</span>'
+    k = ' data-k="%s"' % esc(' '.join(ALSO[href])) if href in ALSO else ''
+    return ('<a class="acard" href="#%s" style="--c:%s"%s>%s<b>%s</b><span class="s">%s</span>'
             '<span class="meta"><span class="v %s"><span class="dot"></span>%s</span><span class="go" aria-hidden="true">%s</span></span></a>') % (
-        href, colour, ai(slug), esc(name), esc(tag), kind, esc(meta), ic('arrow'))
+        href, colour, k, ai(slug), esc(name), esc(tag), kind, esc(meta), ic('arrow'))
 
 def tile(slug):
+    if slug in DEV:
+        c = DEV[slug]
+        return acard('/apps/' + slug, slug, c['name'], c['tag'], c['colour'], 'In development', 'dev')
     if slug in C['COMING']:
         c = C['COMING'][slug]
         return acard('/apps/' + slug if c['family'] else '/' + slug, slug, c['name'], c['tag'], c['colour'], 'Coming later', 'later')
     a = BY[slug]
     old = status(slug)[1] == 'old'
-    return acard('/apps/' + slug, slug, a['name'], a['tagline'], a['colour'], '%s · beta%s' % (version(slug), ' · older code' if old else ''), 'old' if old else 'ok')
+    return acard('/apps/' + slug, slug, a['name'], a['tagline'], a['colour'], '%s · %s%s' % (version(slug), rel_word(slug).lower(), ' · older code' if old else ''), 'old' if old else 'ok')
 
 # ================================================================== HOME
 def home():
     fan = ''.join(dev(shot1(s, n), eager=True) for s, n in [('music', 2), ('talk', 1), ('messages', 1), ('calendar', 1), ('recipes', 1)])
-    n_apps = len(APPS)
+    n_apps = len(APPS); n_all = len(APPS) + len(DEV)
     all_slugs = [s for g in GROUPS for s in g[2] if s in BY]
     half = len(all_slugs) // 2
     def track(slugs, cls=''):
@@ -360,7 +390,7 @@ def home():
     marquee = '<div class="marquee" aria-hidden="true">%s%s</div>' % (track(all_slugs[:half] + ['connect']), track(all_slugs[half:] + ['restock', 'refuel', 'little-joey'], 'rev'))
     groups = ''
     for title, sub, slugs in GROUPS:
-        icons = ''.join('<a href="#/apps/%s">%s%s</a>' % (s, ai(s, ''), esc((BY[s]['name'] if s in BY else C['COMING'][s]['name']).replace('Plenty ', ''))) for s in slugs)
+        icons = ''.join('<a href="#/apps/%s">%s%s</a>' % (s, ai(s, ''), esc(gname(s).replace('Plenty ', ''))) for s in slugs)
         groups += '<div class="group reveal"><h3>%s</h3><p>%s</p><div class="iconrow">%s</div></div>' % (nb(title), esc(sub), icons)
     def spot(slug, picks, head, text, ticks, flip=False):
         a = BY[slug]
@@ -388,7 +418,7 @@ def home():
  <div>
   <div class="herobrand"><img src="{SOFTWARE_SVG}" alt="The Plenty Software logo: a tree drawn like a network, inside a shield" width="104" height="104"><span>Plenty Software</span></div>
   <h1>Everyday apps that <em>stay&nbsp;yours.</em></h1>
-  <p class="lede">{n_apps} free, open-source apps for your calls, texts, calendar, notes, photos and music. They look and work the same, and keep your things on your&nbsp;phone.</p>
+  <p class="lede">{n_apps} free, open-source apps for your calls, texts, calendar, notes, photos, music and more, with {len(DEV)} more in development. They all look and work the same way, and your things stay on your&nbsp;phone.</p>
   <div class="btns"><a class="btn main lg" href="#/download">{FDROID} Get it on F-Droid</a><a class="btn ghost lg" href="#/apps">Browse Plenty Apps {ic('arrow', 'arr')}</a></div>
   <div class="promise-line"><span>{ic('check')} No account</span><span>{ic('check')} No ads</span><span>{ic('check')} No tracking</span><span>{ic('check')} No Google services needed</span></div>
  </div></div>
@@ -398,32 +428,32 @@ def home():
 </div>
 
 <div class="wrap section"><div class="head center reveal"><span class="kicker">What you can count on</span><h2>Private by&nbsp;design</h2>
-<p class="lede">Every Plenty app keeps these promises. If one doesn't, that's a fault, and we want to hear about&nbsp;it.</p></div>
+<p class="lede">Every Plenty app keeps these promises. If one ever doesn't, that's a bug, and we'd like to hear about&nbsp;it.</p></div>
 <div class="bento stagger">
- <div class="b w3 glow reveal"><h3>Nothing to sign up&nbsp;for</h3><p>No accounts and no ads. We don't collect anything, so there's nothing to&nbsp;sell.</p>
+ <div class="b w3 glow reveal"><h3>Nothing to sign up&nbsp;for</h3><p>No accounts and no ads. We don't collect anything about you, so there's nothing to&nbsp;sell.</p>
   <div class="vis zeros"><div><b>0</b><span>accounts</span></div><div><b>0</b><span>ads</span></div><div><b>0</b><span>trackers</span></div></div></div>
  <div class="b w3 glow blue reveal"><h3>Works without&nbsp;signal</h3><p>Your things are kept on your phone, so the apps work anywhere, with or without the&nbsp;internet.</p>
   <div class="vis zeros nosig"><div>{ic('wifi-off')}<span>No Wi-Fi</span></div><div>{ic('signal-off')}<span>No mobile signal</span></div><div>{ic('check', 'ok')}<span>Still works</span></div></div></div>
- <div class="b w3 glow reveal"><h3>Your own server, if you&nbsp;like</h3><p>Plenty Connect keeps the house in step on a server you control. Nothing goes to anyone else's&nbsp;cloud.</p>
+ <div class="b w3 glow reveal"><h3>Your own server, if you&nbsp;like</h3><p>Plenty Connect keeps everyone at home in sync, on a server you control. Nothing goes to anyone else's&nbsp;cloud.</p>
   <div class="vis"><a class="meet" href="#/connect">{ai('connect', 'm', 'The Plenty Connect logo')}<span><b>Meet Plenty&nbsp;Connect</b><small>The household server, and the app that runs&nbsp;it</small></span>{ic('arrow')}</a></div></div>
  <div class="b w3 glow gold reveal"><h3>Open for anyone to&nbsp;check</h3><p>Every line of code is on GitHub. Read it, build it yourself, or tell us what's&nbsp;wrong.</p>
   <div class="vis"><div class="term"><i>$</i> <b>git clone</b> github.com/plentysoftware/plenty-talk
 <u>licence</u>  GPL-3.0-or-later</div></div></div>
- <div class="b full glow blue reveal"><div class="sevenhead"><div><h3>One look, checked 7&nbsp;ways</h3><p>Learn one app and you know them all. Before an update goes out, every screen is opened and every button pressed in seven&nbsp;looks:</p></div>
+ <div class="b full glow blue reveal"><div class="sevenhead"><div><h3>Familiar everywhere, checked seven&nbsp;ways</h3><p>Once you know one app, you'll find your way around the rest. Before an update goes out, every screen is opened and every button pressed in seven&nbsp;looks:</p></div>
   <ul class="plats" aria-label="Where the apps run"><li>{ic('phone')}<span><b>Android</b><small class="now">Available now</small></span></li><li>{ic('tablet')}<span><b>iPhone and iPad</b><small>Coming soon</small></span></li><li>{ic('desktop')}<span><b>Linux desktop</b><small>Coming soon</small></span></li></ul></div>
   <div class="vis looks seven">{looks}</div></div>
 </div></div>
 
-<div class="band"><div class="wrap section">{BETA_NOTE}<div class="cat-head reveal"><div class="head" style="margin:0"><span class="kicker">{ai('plenty-apps', 's')} Plenty Apps</span><h2>{n_apps} apps, one&nbsp;look</h2><p class="lede">The same bars, buttons, menus and Settings, in the same order. Take one, or take them&nbsp;all.</p></div>
-<a class="btn" href="#/apps">See all {n_apps} apps {ic('arrow', 'arr')}</a></div>
+<div class="band"><div class="wrap section">{BETA_NOTE}<div class="cat-head reveal"><div class="head" style="margin:0"><span class="kicker">{ai('plenty-apps', 's')} Plenty Apps</span><h2>{n_all} apps, one&nbsp;look</h2><p class="lede">The same look and feel, with a simple, familiar design across every app. Start with one, or use them&nbsp;all.</p></div>
+<a class="btn" href="#/apps">See all {n_all} apps {ic('arrow', 'arr')}</a></div>
 <div class="groups stagger" style="margin-top:36px">{groups}</div></div></div>
 
-<div class="wrap section"><div class="head center reveal"><span class="kicker">A closer look</span><h2>The apps you open most, done&nbsp;properly</h2></div>
+<div class="wrap section"><div class="head center reveal"><span class="kicker">A closer look</span><h2>The apps you'll use most, up&nbsp;close</h2></div>
 {spots}</div>
 
 <div class="band"><div class="wrap section"><div class="split">
  <div class="reveal"><span class="kicker">{ic('server')} Plenty Connect</span><h2>Your household in step, on a server you&nbsp;control</h2>
- <p class="lede">One small server at home shares calendars, lists, contacts and recipes, and keeps each person's own things on every phone they use.</p>
+ <p class="lede">One small server at home shares calendars, lists, contacts and recipes with the people you choose, and keeps each person's own things on every phone they&nbsp;use.</p>
  <ul class="ticks"><li><div><b>You choose who sees what.</b> Share with everyone at home, with chosen people, or nobody. The household's admins can still see and download people's data until end-to-end encryption&nbsp;arrives.</div></li><li><div><b>Encrypted</b> between your phone and your server, and on the server's disk.</div></li><li><div><b>Optional.</b> Every app works fully without it, and two phones can sync straight to each other.</div></li></ul>
  <div class="btns"><a class="btn main" href="#/connect">{ai('connect', 'btnlogo')} Meet Plenty Connect</a><a class="btn" href="#/docs/connect-guide">Set it up</a></div></div>
  <div class="reveal">{household_svg()}</div>
@@ -437,19 +467,19 @@ def home():
 </div></div>
 
 <div class="band"><div class="wrap section"><div class="head center reveal"><span class="kicker">Also from Plenty Software</span><h2>Made for Australia, and for&nbsp;families</h2>
-<p class="lede">Some apps have their own home: their own F-Droid repo, their own look, and the same&nbsp;promises.</p></div>
+<p class="lede">A few apps have a home of their own, with their own F-Droid repo and their own look, and they keep the same&nbsp;promises.</p></div>
 <div class="appgrid stagger">
- {acard('/restock', 'restock', 'Restock', 'Half price? Prove it. Watches Coles, Woolworths and Aldi, and tells you when a special is real.', '#1E7A4F', 'Full release')}
- {acard('/little-joey', 'little-joey', 'Little Joey', 'A baby tracker that stays with your family. Feeds, sleeps and nappies in a tap, made for 3am.', '#B4532F', 'Beta')}
- {acard('/refuel', 'refuel', 'Plenty Refuel', "The cheapest fuel and the nearest chargers across Australia, from each state's own price scheme.", '#17538A', 'Beta · Australia')}
- {acard('/watch', 'watch', 'Plenty Watch', 'Your own Jellyfin, on phones, tablets and Android TV. Designed, and waiting its turn.', '#2A3F8F', 'Coming later', 'later')}
+ {acard('/restock', 'restock', 'Restock', 'Half price? Prove it. Watches Coles, Woolworths and Aldi, and tells you when a special is real.', '#1E7A4F', rel_word('restock', C['BRANDS']['restock']['version']))}
+ {acard('/little-joey', 'little-joey', 'Little Joey', 'A baby tracker that stays with your family. Feeds, sleeps and nappies in a tap, made for 3am.', '#B4532F', rel_word('little-joey', C['BRANDS']['little-joey']['version']))}
+ {acard('/refuel', 'refuel', 'Plenty Refuel', "The cheapest fuel and the nearest chargers across Australia, from each state's own price scheme.", '#17538A', rel_word('refuel', C['BRANDS']['refuel']['version']) + ' · Australia')}
+ {acard('/watch', 'watch', 'Plenty Watch', 'Your own Jellyfin, on phones, tablets and Android TV. Designed, and coming after the other apps.', '#2A3F8F', 'Coming later', 'later')}
 </div>
-<a class="card reveal" href="#/protect" style="margin-top:20px;display:flex;gap:24px;align-items:center;flex-wrap:wrap"><img src="{PROTECT_LOGO}" alt="" width="56" height="56" style="border-radius:16px"><span style="flex:1;min-width:240px"><h3>Privacy Tools: stay safe&nbsp;online</h3><span class="quiet">Plain-English privacy and security help for people in Australia: where to start, who to call, and the first steps after a data breach, scam or hack.</span></span><span class="more" style="margin:0">Learn more {ic('arrow')}</span></a>
+<a class="card reveal" href="#/protect" style="margin-top:20px;display:flex;gap:24px;align-items:center;flex-wrap:wrap"><img src="{PROTECT_LOGO}" alt="" width="56" height="56" style="border-radius:16px"><span style="flex:1;min-width:240px"><h3>Privacy Tools: stay safe&nbsp;online</h3><span class="quiet">Privacy and security help in plain English, for people in Australia: where to start, who to call, and what to do first after a data breach, a scam or a hack.</span></span><span class="more" style="margin:0">Learn more {ic('arrow')}</span></a>
 </div></div>
 
-<div class="wrap section"><div class="head center reveal"><span class="kicker">{FDROID_K} Get the apps</span><h2>On your phone in three&nbsp;steps</h2><p class="lede">Every Plenty app comes through F-Droid, the free app store for open-source apps.</p></div>
+<div class="wrap section"><div class="head center reveal"><span class="kicker">{FDROID_K} Get the apps</span><h2>On your phone in three&nbsp;steps</h2><p class="lede">Every Plenty app comes through F-Droid, the free app store for open-source&nbsp;apps.</p></div>
 <div class="three stagger"><div class="reveal"><h3>Get F-Droid</h3><p>Download it from f-droid.org and open it once. No account needed.</p><a class="more" href="https://f-droid.org/F-Droid.apk" style="margin:0">Download F-Droid {ic('arrow')}</a></div>
-<div class="reveal"><h3>Add the Plenty Apps&nbsp;repo</h3><p>One tap on your phone, or scan a code from your computer.</p><a class="more" href="#/download" style="margin:0">Add the repo {ic('arrow')}</a></div>
+<div class="reveal"><h3>Add the Plenty Apps&nbsp;repo</h3><p>It's one tap on your phone, or scan the code on your computer's screen.</p><a class="more" href="#/download" style="margin:0">Add the repo {ic('arrow')}</a></div>
 <div class="reveal"><h3>Install what you&nbsp;want</h3><p>Pick your apps. F-Droid keeps them up to date from then on.</p><a class="more" href="#/apps" style="margin:0">Browse the apps {ic('arrow')}</a></div></div></div>
 {cta_band()}'''
     return section('/', '', body)
@@ -481,7 +511,7 @@ def household_svg():
 
 def core_svg(compact=False):
     SVGN[0]+=1; n=SVGN[0]
-    apps = ['Talk', 'Calendar', 'Notes', 'Music', 'Bookmarks', '…and 25 more']
+    apps = ['Talk', 'Calendar', 'Notes', 'Music', 'Bookmarks', '…and %d more' % (len(APPS) - 5)]
     pieces = [('plenty-ui', 'The Plenty look'), ('plenty-sync', 'Sync and joining'), ('plenty-crypto', 'Signing and sealing'), ('plenty-backup', 'Backups and Move'),
               ('plenty-store', 'Storage, recycle bin'), ('plenty-privacy', 'Privacy pieces'), ('plenty-protocol', 'Every request'), ('plenty-model', 'Shared data shapes')]
     W = 1000 if not compact else 620
@@ -499,7 +529,7 @@ def core_svg(compact=False):
         s.append('<text class="dg-s" x="20" y="490">The same Core runs inside Plenty Connect, the household server.</text></svg></div>')
         return ''.join(s)
     # full diagram
-    s.append('<text class="dg-s" x="20" y="28">THE APPS (each in its own repo, written in Rust)</text>')
+    s.append('<text class="dg-s" x="20" y="28">THE APPS (each in its own repo, almost all in Rust)</text>')
     for i, a in enumerate(apps):
         x = 20 + i * 160
         s.append('<rect class="dg-info" x="%d" y="40" width="148" height="56" rx="16"/><text class="dg-t" x="%d" y="74" text-anchor="middle">%s</text>' % (x, x + 74, a))
@@ -528,22 +558,23 @@ def apps_page():
     for i, (title, sub, slugs) in enumerate(GROUPS):
         cats += '<div class="cat" data-cat="%d"><div class="cat-head"><div><h2>%s</h2><p>%s</p></div><span class="count">%d apps</span></div><div class="appgrid">%s</div></div>' % (
             i, nb(title), esc(sub), len(slugs), ''.join(tile(s) for s in slugs))
-    cats += '''<div class="cat" data-cat="x"><div class="cat-head"><div><h2>The household server</h2><p>Optional, and at home. Every app above works without it.</p></div></div>
-<div class="appgrid">%s</div></div>''' % acard('/connect', 'connect', 'Plenty Connect', "Your household's own server, and the app that runs it.", '#13305A', '%s · beta' % version('connect'))
-    cats += '''<div class="cat" data-cat="y"><div class="cat-head"><div><h2>From Plenty Software, with their own&nbsp;repos</h2><p>Not part of Plenty Apps, with the same promises.</p></div></div>
+    cats += '''<div class="cat" data-cat="x"><div class="cat-head"><div><h2>The household server</h2><p>It's optional, and it runs at home. Every app above works without it.</p></div></div>
+<div class="appgrid">%s</div></div>''' % acard('/connect', 'connect', 'Plenty Connect', "Your household's own server, and the app that runs it.", '#13305A', '%s · %s' % (version('connect'), rel_word('connect').lower()))
+    cats += '''<div class="cat" data-cat="y"><div class="cat-head"><div><h2>From Plenty Software, with their own&nbsp;repos</h2><p>They aren't part of Plenty Apps, but they keep the same promises.</p></div></div>
 <div class="appgrid">%s%s%s%s</div></div>''' % (
-        acard('/restock', 'restock', 'Restock', 'Half price? Prove it.', '#1E7A4F', '%s · full release' % version('restock')),
-        acard('/little-joey', 'little-joey', 'Little Joey', 'A baby tracker that stays with your family.', '#B4532F', '%s · beta' % version('little-joey')),
-        acard('/refuel', 'refuel', 'Plenty Refuel', 'Fuel prices and chargers near you.', '#17538A', '%s · beta · Australia' % version('refuel')),
+        acard('/restock', 'restock', 'Restock', 'Half price? Prove it.', '#1E7A4F', '%s · %s' % (version('restock') or C['BRANDS']['restock']['version'], rel_word('restock', C['BRANDS']['restock']['version']).lower())),
+        acard('/little-joey', 'little-joey', 'Little Joey', 'A baby tracker that stays with your family.', '#B4532F', '%s · %s' % (version('little-joey') or C['BRANDS']['little-joey']['version'], rel_word('little-joey', C['BRANDS']['little-joey']['version']).lower())),
+        acard('/refuel', 'refuel', 'Plenty Refuel', 'Fuel prices and chargers near you.', '#17538A', '%s · %s · Australia' % (version('refuel') or C['BRANDS']['refuel']['version'], rel_word('refuel', C['BRANDS']['refuel']['version']).lower())),
         acard('/watch', 'watch', 'Plenty Watch', 'Your own Jellyfin, on every screen.', '#2A3F8F', 'Coming later', 'later'))
     body = '''<div class="hero"><div class="wrap one" style="padding-bottom:36px">
-<div>%s<span class="kicker">Plenty Apps</span><h1>Everyday apps, one&nbsp;look.</h1>
-<p class="lede">%d apps for the things you do every day. They look and work the same, back up the same way, and can share one server at home. Every app is in beta (versions 0.x): working, and still being built and&nbsp;checked.</p>
+<div>%s<span class="kicker">Plenty Apps</span><h1>Everyday apps that feel&nbsp;familiar.</h1>
+<p class="lede">%d apps for the things you do every day, with %d more in development. They look and work the same way, back up the same way, and can share one server at home. Every app is still in beta (version 0.x): it works, and we're still building and checking&nbsp;it.</p>
 <div class="btns" style="margin-top:28px"><a class="btn main" href="#install-apps-plenty-fdroid" data-fdroid="%s">%s Add the Plenty Apps repo</a><a class="btn ghost" href="#/download">How to install</a></div>
 </div></div></div>
 <div class="toolbar"><div class="wrap">%s<label class="search">%s<span class="sr">Find an app</span><input id="appsearch" type="search" placeholder="Find an app, like music" autocomplete="off"></label></div></div>
-<div class="wrap" style="padding-bottom:40px">%s<p class="none" id="appnone" hidden>No app matches that. Try fewer letters.</p>
-<div class="section tight" id="install" style="margin-top:32px">%s</div></div>''' % (dev_banner("All these apps are in development and aren't recommended for daily&nbsp;use&nbsp;yet."), len(APPS), fdroid_link('apps'), FDROID, filt, ic('search'), cats,
+<div class="wrap" style="padding-bottom:40px">%s<p class="none" id="appnone" hidden>No app matches that. Try a shorter word, like "music" or "texts".</p>
+<div class="section tight" id="install" style="margin-top:32px">%s</div>
+<p class="quiet" id="help" style="margin-top:8px">Questions? <a href="#/help">Help</a> has the answers that apply to every app, and each app's page has its own. Or email <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a>.</p></div>''' % (dev_banner("All these apps are still in development, so we don't recommend relying on them every day just&nbsp;yet."), len(APPS), len(DEV), fdroid_link('apps'), FDROID, filt, ic('search'), cats,
         install_block('apps', 'plenty-fdroid', 'One repo for every Plenty app'))
     return section('/apps', 'Plenty Apps', body)
 
@@ -609,7 +640,7 @@ def app_page(a):
     group = next((g[0] for g in GROUPS if slug in g[2]), 'Plenty Apps')
     short = name.replace('Plenty ', '')
     flist = [f for f in a['features'] if isinstance(f, list)]
-    banner = dev_banner("%s is in development and isn't recommended for daily&nbsp;use&nbsp;yet." % esc(name)) if in_dev(v) else ''
+    banner = dev_banner("%s is still in development, so we don't recommend relying on it every day just&nbsp;yet." % esc(name)) if in_dev(v) else ''
     relchip = ('<span class="chip warn"><span class="dot"></span>Beta</span>' if in_dev(v) else '<span class="chip ok"><span class="dot"></span>Full release</span>')
     lang = 'Rust, on Plenty Core' if a.get('lang') == 'rust' else 'Kotlin, moving to Rust later'
     sync = a.get('sync') or 'Its own things, with your household\'s server if you join one.'
@@ -621,23 +652,28 @@ def app_page(a):
         notes = ('<div class="infocard reveal" style="margin-top:12px"><span class="i" aria-hidden="true">i</span><p><b>Why no RCS?</b> RCS needs a carrier\'s or Google\'s server to let an app in, and Android keeps it for apps that come with the phone. Apps from F-Droid can\'t get in, and we won\'t send your texts through Google Messages. Talk uses ordinary texts and picture messages, which reach everyone. <a href="#/help/rcs">Read the full answer</a>.</p></div>'
                  '<div class="infocard reveal" style="margin-top:16px"><span class="i" aria-hidden="true">i</span><p><b>Making it your default app.</b> On Android 15 and newer: Settings, Apps, %s, the ⋮ menu, Allow restricted settings. Then choose it under Default apps.</p></div>' % esc(name))
     if slug == 'news':
-        notes = ('<div class="infocard reveal" style="margin-top:24px"><span class="i" aria-hidden="true">i</span><p><b>Planned: Plenty Software\'s own news, already there.</b> When you first open Plenty News, the Plenty Software feed (the milestones on <a href="#/news">the News page</a>) will already be added, so there\'s something to read straight away. It\'s an ordinary feed: delete it like any other and it stays gone. Until that update, add it yourself with the address on the News page.</p></div>')
+        notes = ('<div class="infocard reveal" style="margin-top:24px"><span class="i" aria-hidden="true">i</span><p><b>Plenty Software\'s news, already there.</b> Open Plenty News for the first time and the Plenty Software feed (the milestones on <a href="#/news">the News page</a>) is already added, so there\'s something to read straight away. It\'s an ordinary feed: remove it like any other and it stays gone.</p></div>')
+    redesign = ''
+    if slug == SC['slug']:
+        redesign = '<div class="infocard reveal" style="margin:0 0 24px"><span class="i" aria-hidden="true">i</span><p><b>A redesign with new features, in development.</b> %s</p></div>' % esc(SC['redesign'])
     credits = ''.join('<a class="chip" href="%s" rel="noopener">%s</a>' % (esc(u), esc(t)) for t, u in a.get('credits', []))
     built = ''.join('<a class="chip" href="%s" rel="noopener">%s · %s</a>' % (esc(u), esc(t), esc(l)) for t, u, l in a.get('built_with', []))
     repo = a['repo']
-    faq_html = ('<div class="wrap section tight"><div class="head"><span class="kicker">Help</span><h2>%s</h2></div>%s<p class="small quiet" style="margin-top:16px">Settings, backups, moving phones, sharing and Plenty Connect work the same in every app: see <a href="#/help">Help</a>. <a href="%s/%s/issues">Report a problem or share an idea</a>.</p></div>' % (nb('Questions about %s' % short), qa_list(faq), GH, repo)) if faq else ''
+    # id="help": every app's "More help on the web" (plenty-core plenty-ui help.rs) opens /apps/<app>/#help
+    faq_html = ('<div class="wrap section tight" id="help"><div class="head"><span class="kicker">Help</span><h2>%s</h2></div>%s<p class="small quiet" style="margin-top:16px">Settings, backups, moving phones, sharing and Plenty Connect work the same way in every app: see <a href="#/help">Help</a>. <a href="%s/%s/issues">Report a problem or share an idea</a>.</p></div>' % (
+        nb('Questions about %s' % short), qa_list(faq) if faq else '', GH, repo))
     body = f'''<div class="apphero" style="--c:{glow}"><div class="wrap"><div>
 {banner}<nav class="crumbs" aria-label="Breadcrumb"><a href="#/apps">Plenty Apps</a><span aria-hidden="true">›</span><span>{esc(group)}</span></nav>
 <div class="apptitle">{ai(slug, 'xl', name + ' icon')}<div><h1>{esc(name)}</h1></div></div>
 <p class="tag">{esc(a['tagline'])}</p>
-<div class="chips" style="margin-bottom:20px">{relchip}<span class="chip">Version {esc(v)}</span>{'<span class="chip warn">Older code, moving to Rust later</span>' if kind == 'old' else ''}</div>
+<div class="chips" style="margin-bottom:20px">{'<span class="chip dev"><span class="dot"></span>Redesign in development</span>' if redesign else ''}{relchip}<span class="chip">Version {esc(v)}</span>{'<span class="chip warn">Older code, moving to Rust later</span>' if kind == 'old' else ''}</div>
 <p class="intro">{inline(a['intro'])}</p>
 <div class="btns" style="margin-top:28px"><a class="btn main lg" href="#install-apps-{repo}" data-fdroid="{fdroid_link('apps')}">{FDROID} Get it on F-Droid</a><a class="btn" href="{GH}/{repo}">{ic('github')} Source code</a><a class="btn ghost" href="{GH}/{repo}/releases">What's new</a></div>
 {trust_line(['No account', 'No ads or tracking', 'Works offline', 'Open source'])}
 </div>
 {hero_duo(slug, name, colour)}
 </div></div>
-<div class="wrap"><dl class="facts reveal"><div><dt>Version</dt><dd>{esc(v)} · beta</dd></div><div><dt>Built with</dt><dd>{esc(lang)}</dd></div><div><dt>Android</dt><dd>8 and newer, no Google services</dd></div><div><dt>Licence</dt><dd>{esc(a.get('licence', 'GPL-3.0-or-later'))}</dd></div><div><dt>App ID</dt><dd class="mono">{esc(a['id'])}</dd></div><div><dt>Group</dt><dd>{esc(group)}</dd></div></dl></div>
+<div class="wrap">{redesign}<dl class="facts reveal"><div><dt>Version</dt><dd>{esc(v)} · {rel_word(slug).lower()}</dd></div><div><dt>Built with</dt><dd>{esc(lang)}</dd></div><div><dt>Android</dt><dd>8 and newer, no Google services</dd></div><div><dt>Licence</dt><dd>{esc(a.get('licence', 'GPL-3.0-or-later'))}</dd></div><div><dt>App ID</dt><dd class="mono">{esc(a['id'])}</dd></div><div><dt>Group</dt><dd>{esc(group)}</dd></div></dl></div>
 <div class="wrap section tight" style="padding-top:clamp(48px,6vw,80px)">{gallery(slug, name, colour)}</div>
 <div class="wrap section tight"><div class="head reveal"><span class="kicker">Privacy facts</span><h2>What stays, what syncs, what goes&nbsp;online</h2></div>
 <div class="pfacts reveal">
@@ -648,10 +684,10 @@ def app_page(a):
 {safety_block(slug)}
 <div class="wrap section tight"><div class="head reveal"><span class="kicker">What it does</span><h2>{nb('Where %s stands out' % name)}</h2></div>{standouts(a, flist)}
 <div class="btns" style="margin-top:28px"><button class="btn main" type="button" data-dialog="feat-{slug}" aria-haspopup="dialog">{nb('Find out more about what %s can do' % name)}</button></div>{feature_dialog(slug, name, flist)}{notes}</div>
-<div class="band"><div class="wrap section tight"><div class="head reveal" style="margin-bottom:24px"><span class="kicker">The family</span><h2 style="font-size:clamp(1.5rem,2.4vw,1.9rem)">Like every Plenty&nbsp;app</h2></div><div class="family-strip">{family_strip()}</div></div></div>
+<div class="band"><div class="wrap section tight"><div class="head reveal" style="margin-bottom:24px"><span class="kicker">The family</span><h2 style="font-size:clamp(1.5rem,2.4vw,1.9rem)">What every Plenty app&nbsp;has</h2></div><div class="family-strip">{family_strip()}</div></div></div>
 {faq_html}
 <div class="wrap section tight">{install_block('apps', repo, 'Get %s' % name)}</div>
-<div class="wrap section tight"><h2 style="font-size:1.4rem">Thank you</h2><p class="quiet">{esc(name)} wouldn't exist without these open-source projects.</p><div class="chips">{built}{credits}<a class="chip" href="#/about">Every library and its licence</a></div></div>
+<div class="wrap section tight"><h2 style="font-size:1.4rem">Thank you</h2><p class="quiet">{esc(name)} is built with these open-source projects. Thank you to everyone who makes them.</p><div class="chips">{built}{credits}<a class="chip" href="#/about">Every library and its licence</a></div></div>
 '''
     return section('/apps/' + slug, name, body)
 
@@ -665,26 +701,44 @@ def coming_page(slug):
     extra = ''
     if slug == 'browser':
         extra = '''<div class="wrap section tight"><div class="head"><span class="kicker">Hardened by default</span><h2>A little more private, out of the&nbsp;box</h2>
-<p class="lede">The usual Firefox hardening (the kind LibreWolf, Arkenfox and Brave's defaults are known for), chosen so nothing gets awkward. Everything can be changed in Settings.</p></div>
+<p class="lede">The usual Firefox hardening, chosen so that nothing gets awkward. Everything can be changed in Settings.</p></div>
 <div class="tablewrap"><table class="table"><tr><th>Setting</th><th>Out of the box</th></tr>
 <tr><td>Telemetry, studies, experiments</td><td>Removed from the app</td></tr><tr><td>Sponsored tiles, stories, promotions</td><td>Removed; a clean home screen</td></tr>
 <tr><td>Ads and trackers</td><td>Blocked, with daily lists</td></tr><tr><td>Cross-site tracking protection</td><td>On (Firefox's own)</td></tr>
 <tr><td>Cookies</td><td>On, so sign-ins and searches work</td></tr><tr><td>Delete cookies when Browser closes</td><td>Off, a setting</td></tr>
 <tr><td>Passwords, passkeys, cards, addresses</td><td>Your phone's password manager; the browser saves none unless you turn it on</td></tr>
 <tr><td>Mozilla account and sync</td><td>Not in the app; sync is through your own Plenty Connect</td></tr></table></div>
-<p class="small quiet" style="margin-top:16px">The full list of what's on by default goes here, in the repo's README and in its docs, before the first release.</p></div>'''
+<p class="small quiet" style="margin-top:16px">Before the first release, the full list of defaults will be here and in the app's README.</p></div>'''
     body = '''<div class="apphero" style="--c:%s"><div class="wrap"><div>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="#/apps">%s</a><span aria-hidden="true">›</span><span>Coming later</span></nav>
 <div class="apptitle">%s<div><h1>%s</h1></div></div><p class="tag">%s</p>
 <div class="chips" style="margin-bottom:20px"><span class="chip later"><span class="dot"></span>Coming later</span><span class="chip">Designed, not built yet</span></div>
-<p class="intro">%s</p><p class="quiet" style="max-width:38rem">%s It's last in the queue, after every other app is fixed and published.</p>
+<p class="intro">%s</p><p class="quiet" style="max-width:38rem">%s We'll build it once the other apps are finished and out.</p>
 <div class="btns" style="margin-top:24px"><a class="btn" href="%s/plenty-%s">%s Follow it on GitHub</a><a class="btn ghost" href="#/development">See the roadmap</a></div></div>
 %s</div></div>
 %s
-<div class="wrap section tight"><div class="head"><span class="kicker">The plan</span><h2>What it will&nbsp;do</h2></div><div class="masonry">%s</div></div>%s''' % (
+<div class="wrap section tight"><div class="head"><span class="kicker">The design</span><h2>What it will&nbsp;do</h2></div><div class="masonry">%s</div></div>%s''' % (
         c['colour'], 'Plenty Apps' if c['family'] else 'Plenty Software', ai(slug, 'xl', c['name'] + ' icon'), c['name'], esc(c['tag']), esc(c['intro']), where,
         GH, slug, ic('github'), hero_duo(slug, c['name'], c['colour']), gal, feats, extra)
     return section('/apps/' + slug if c['family'] else '/' + slug, c['name'], body)
+
+def developing_page(slug):
+    """A new app that's designed and being built (content.py DEVELOPING): the red In development pill where the version
+    would be, what it's for, and what it does. It has no APK yet, so there's nothing to install."""
+    c = DEV[slug]
+    feats = feat_cards(c['features'])
+    body = '''<div class="apphero" style="--c:%s"><div class="wrap"><div>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="#/apps">Plenty Apps</a><span aria-hidden="true">›</span><span>%s</span></nav>
+<div class="apptitle">%s<div><h1>%s</h1></div></div><p class="tag">%s</p>
+<div class="chips" style="margin-bottom:20px"><span class="chip dev"><span class="dot"></span>In development</span><span class="chip">%s</span></div>
+<p class="intro">%s</p><p class="quiet" style="max-width:38rem">It isn't out yet. When it is, it comes from the Plenty Apps F-Droid repo like the rest of the family, signed with the same key, and it'll be announced on the <a href="#/news">News page</a>.</p>
+<div class="btns" style="margin-top:24px"><a class="btn" href="#/apps">Browse the apps</a><a class="btn ghost" href="#/development#roadmap">See what's coming</a></div></div>
+%s</div></div>
+<div class="wrap section tight"><div class="head"><span class="kicker">What it does</span><h2>%s</h2></div><div class="masonry">%s</div></div>
+<div class="band"><div class="wrap section tight"><div class="head reveal" style="margin-bottom:24px"><span class="kicker">The family</span><h2 style="font-size:clamp(1.5rem,2.4vw,1.9rem)">What every Plenty app&nbsp;has</h2></div><div class="family-strip">%s</div></div></div>''' % (
+        c['colour'], esc(c['group']), ai(slug, 'xl', c['name'] + ' icon'), esc(c['name']), esc(c['tag']), esc(c['built']), esc(c['intro']),
+        hero_duo(slug, c['name'], c['colour']), nb('What %s is being built to do' % c['name']), feats, family_strip())
+    return section('/apps/' + slug, c['name'], body)
 
 def brand_page(slug):
     b = C['BRANDS'][slug]
@@ -701,7 +755,7 @@ def brand_page(slug):
     body = '''<div class="apphero" style="--c:%s"><div class="wrap"><div>
 %s<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Plenty Software</a><span aria-hidden="true">›</span><span>%s</span></nav>
 <div class="apptitle">%s<div><h1>%s</h1></div></div><p class="tag">%s</p>
-<div class="chips" style="margin-bottom:20px"><span class="chip ok"><span class="dot"></span>%s</span><span class="chip">Its own F-Droid repo</span></div>
+<div class="chips" style="margin-bottom:20px"><span class="chip %s"><span class="dot"></span>%s</span><span class="chip">Its own F-Droid repo</span></div>
 <p class="intro">%s</p>
 <div class="btns" style="margin-top:28px"><a class="btn main lg" href="#install-%s-%s" data-fdroid="%s">%s Get it on F-Droid</a><a class="btn" href="%s/%s">%s GitHub</a></div>
 %s</div>
@@ -709,12 +763,14 @@ def brand_page(slug):
 <div class="wrap"><dl class="facts four reveal"><div><dt>Version</dt><dd>%s</dd></div><div><dt>Made by</dt><dd>Plenty Software</dd></div><div><dt>Android</dt><dd>8 and newer, no Google services</dd></div><div><dt>Licence</dt><dd>GPL-3.0-or-later</dd></div></dl></div>%s
 <div class="wrap section tight" style="padding-top:clamp(48px,6vw,80px)">%s</div>%s
 <div class="wrap section tight"><div class="head"><span class="kicker">What's in it</span><h2>Made for how you really&nbsp;use&nbsp;it</h2></div><div class="masonry">%s</div><p class="small quiet" style="margin-top:16px">%s</p></div>
-<div class="wrap section tight">%s</div>''' % (
-        b['colour'], dev_banner("%s is in development and isn't recommended for daily&nbsp;use&nbsp;yet." % esc(b['name'])) if in_dev(version(slug) or b['version']) else '',
-        b['name'], ai(slug, 'xl', b['name'] + ' icon'), b['name'], esc(b['tag']), esc(b['status']), esc(b['intro']),
+<div class="wrap section tight">%s</div>
+<div class="wrap section tight" id="help"><div class="head"><span class="kicker">Help</span><h2>%s</h2></div><p class="quiet">Open an issue on <a href="%s/%s/issues">%s's GitHub page</a>: say what you did, what you expected and what happened, with the app and Android versions. Or email <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a>. Settings, backups and sharing work much the same as in every Plenty app: see <a href="#/help">Help</a>.</p></div>''' % (
+        b['colour'], dev_banner("%s is still in development, so we don't recommend relying on it every day just&nbsp;yet." % esc(b['name'])) if in_dev(version(slug) or b['version']) else '',
+        b['name'], ai(slug, 'xl', b['name'] + ' icon'), b['name'], esc(b['tag']), 'warn' if in_dev(version(slug) or b['version']) else 'ok', esc(b['status']), esc(b['intro']),
         rk, b['repo'], fdroid_link(rk), FDROID, GH, b['repo'], ic('github'),
         trust_line(['No account', 'No ads or tracking', 'Open source']), hero_duo(slug, b['name'], b['colour']),
-        esc(version(slug) or b['version']), extra, gal, verdicts, feats, esc(b['note']), install_block(rk, b['repo'], 'Get %s' % b['name']))
+        esc(version(slug) or b['version']), extra, gal, verdicts, feats, esc(b['note']), install_block(rk, b['repo'], 'Get %s' % b['name']),
+        nb('Help with %s' % b['name']), GH, b['repo'], esc(b['name']))
     return section('/' + slug, b['name'], body)
 
 # ================================================================== CONNECT
@@ -732,19 +788,19 @@ def connect_page():
     volumes:
       - ./data:/data'''
     body = f'''<div class="apphero" style="--c:#13305A"><div class="wrap"><div>
-{dev_banner("Plenty Connect is in development and isn't recommended for daily&nbsp;use&nbsp;yet.") if in_dev(version('connect')) else ''}<nav class="crumbs" aria-label="Breadcrumb"><a href="#/apps">Plenty Apps</a><span aria-hidden="true">›</span><span>The household server</span></nav>
+{dev_banner("Plenty Connect is still in development, so we don't recommend relying on it every day just&nbsp;yet.") if in_dev(version('connect')) else ''}<nav class="crumbs" aria-label="Breadcrumb"><a href="#/apps">Plenty Apps</a><span aria-hidden="true">›</span><span>The household server</span></nav>
 <div class="apptitle">{ai('connect', 'xl', 'Plenty Connect icon')}<div><h1>Plenty Connect</h1></div></div><p class="tag">Your household's own&nbsp;server.</p>
-<div class="chips" style="margin-bottom:20px"><span class="chip warn"><span class="dot"></span>Beta</span><span class="chip">Server and app {esc(version('connect'))}</span><span class="chip">Rust, on Plenty Core</span></div>
+<div class="chips" style="margin-bottom:20px"><span class="chip {'warn' if in_dev(version('connect')) else 'ok'}"><span class="dot"></span>{rel_word('connect')}</span><span class="chip">Server and app {esc(version('connect'))}</span><span class="chip">Rust, on Plenty Core</span></div>
 <p class="intro">{inline(c['intro'])}</p>
 <div class="btns" style="margin-top:28px"><a class="btn main lg" href="#run-it">{ic('server')} Run it at home</a><a class="btn" href="#install-apps-plenty-connect" data-fdroid="{fdroid_link('apps')}">{FDROID} Get the phone app</a><a class="btn ghost" href="{GH}/plenty-connect">{ic('github')} GitHub</a></div>
 {trust_line(['Runs at home', 'Encrypted link and disk', 'Optional', 'Open source'])}</div>
 {hero_duo('connect', 'Plenty Connect', '#0F1F3A')}</div></div>
-<div class="wrap section"><div class="head center"><span class="kicker">How a household works</span><h2>One server for the whole&nbsp;household</h2><p class="lede">One person sets the server up and becomes its first admin. Everyone else joins with one scan, and every Plenty app on their phone joins with a&nbsp;tap.</p></div>
+<div class="wrap section"><div class="head center"><span class="kicker">How a household works</span><h2>One server for the whole&nbsp;household</h2><p class="lede">One person sets up the server and becomes its first admin. Everyone else joins with one scan, and then every Plenty app on their phone joins with a&nbsp;tap.</p></div>
 <div class="grid g4 stagger">
-<div class="card reveal"><div class="icotile">{ic('phone')}</div><h3>Join once</h3><p class="quiet">Scan the QR code in any Plenty app and tick the others on the phone: they all join. An app installed later says Welcome back.</p></div>
+<div class="card reveal"><div class="icotile">{ic('phone')}</div><h3>Join once, from any&nbsp;app</h3><p class="quiet">Scan the QR code in any Plenty app and tick the others on the phone, and they all join together. An app you install later just says Welcome back.</p></div>
 <div class="card reveal"><div class="icotile">{ic('people')}</div><h3>Share what you&nbsp;choose</h3><p class="quiet">Keep things to yourself, share with everyone at home, or with picked people, each "can edit" or "view only".</p></div>
-<div class="card reveal"><div class="icotile">{ic('lock')}</div><h3>Sealed where it&nbsp;matters</h3><p class="quiet">Locked notes and folders, locked backups, and files sent between people are sealed on the phone: even the server can't open them.</p></div>
-<div class="card reveal"><div class="icotile">{ic('download')}</div><h3>Nightly backups</h3><p class="quiet">A copy of everything every night, kept as long as you choose, and put back in a tap.</p></div>
+<div class="card reveal"><div class="icotile">{ic('lock')}</div><h3>Locked where it&nbsp;counts</h3><p class="quiet">Locked notes and folders, locked backups, and files sent between people are sealed on the phone: even the server can't open them.</p></div>
+<div class="card reveal"><div class="icotile">{ic('download')}</div><h3>Nightly backups</h3><p class="quiet">A copy of everything, every night, kept for as long as you choose and put back with a tap.</p></div>
 </div>
 <div class="infocard reveal" style="margin-top:24px"><span class="i" aria-hidden="true">i</span><p><b>The web page is for the household's admins only.</b> Everyone else uses the Plenty Connect app, or each app, to see, download or delete their own things. Admins can download a copy of anyone's data, and each download is logged and shows in that person's own "Who saw what"; downloading your own tells nobody. Public links you choose to make (a view-only calendar, a shared folder of bookmarks) still open in any browser.</p></div><div class="infocard reveal" style="margin-top:16px"><span class="i" aria-hidden="true">i</span><p><b>What admins can see.</b> Until end-to-end encryption arrives, the household's admins can see and download people's data, apart from the things sealed on the phone (locked notes and folders, locked backups and files sent between people). That's why a household server is run by someone the family trusts. End-to-end encryption is planned as a step in setting up the server, turned on unless the admin turns it off; then admins can't read people's things either.</p></div></div>
 <div class="band"><div class="wrap section"><div class="split"><div><span class="kicker">What it keeps in step</span><h2>Every app, one&nbsp;server</h2><p class="lede">Your phone, your partner's phone and the kids' tablet, all in step. Contacts, calls and texts, calendars, notes, lists, alarms, cards, recordings, recipes, warranties, plants, bookmarks, health, news, places and more, each app switched on the first time anyone uses it.</p></div><div>{household_svg()}</div></div></div></div>
@@ -755,7 +811,7 @@ def connect_page():
 <ol class="steps" style="margin-top:24px"><li><div><b>Start the container</b> with Dockge, Portainer or a compose.yaml.</div></li><li><div><b>Open the web page</b> on port 8787, enter the set-up code from the container's log, name your household and set your passphrase. You're the first admin.</div></li><li><div><b>Add people and phones.</b> Each new phone scans a QR code in the Plenty Connect app.</div></li><li><div><b>Keep data/keys.json safe,</b> somewhere off the server: without it, the data and backups can't be read.</div></li></ol>
 <div class="btns" style="margin-top:28px"><a class="btn main" href="#/docs/connect-guide">Read the guide</a><a class="btn" href="{GH}/plenty-connect/blob/main/docs/guide.md">The full guide on GitHub</a></div></div>
 <div><div class="card" style="padding:22px"><div class="term" style="border:0;padding:4px 6px"><div class="bar"><s></s><s></s><s></s></div><u>compose.yaml</u></div><pre aria-label="compose.yaml" style="border:0;background:none;padding:0 6px;margin:0"><code>{esc(compose)}</code></pre></div><p class="small quiet" style="margin-top:16px">Phones try the home address first, then an away address you give it: a Cloudflare Tunnel, your own reverse proxy, or Tailscale. Updates are a tap on the web page or in the app, with the small updater container.</p></div></div></div></div>
-<div class="wrap section tight"><div class="head"><span class="kicker">Help</span><h2>Questions about running&nbsp;it</h2></div>{qa_list(H['CONNECT_FAQ'])}</div>
+<div class="wrap section tight" id="help"><div class="head"><span class="kicker">Help</span><h2>Questions about running&nbsp;it</h2></div>{qa_list(H['CONNECT_FAQ'])}</div>
 <div class="wrap section tight">{install_block('apps', 'plenty-connect', 'Get the Plenty Connect app')}</div>'''
     return section('/connect', 'Plenty Connect', body)
 
@@ -779,9 +835,10 @@ def core_page():
                ('Bundle 4', 'Messages', 'Swipe actions, reactions, link previews, voice messages in words.'),
                ('Bundle 5', 'Calls, contacts and widgets', 'New widgets, Quick Settings tiles, call statistics, scanning a business card.'),
                ('Bundle 6', 'The rest of Connect', 'Off-site backup, test restores, away from home, guests, CalDAV and CardDAV.')]
+    bundles[0] = ('Bundle 2 · out now',) + bundles[0][1:]  # 0.34.8, 26 Dec (bundle 1 was 0.34.7)
     bund = ''.join('<div class="card"><div class="when">%s</div><h3>%s</h3><p class="quiet">%s</p></div>' % (a, nb(b), esc(c)) for a, b, c in bundles)
-    body = f'''{subnav(CORE_TABS, '/core', 'Core and development')}<div class="hero"><div class="wrap"><div><span class="kicker">{ic('code')} Plenty Core</span><h1>The engine under every Plenty&nbsp;app.</h1>
-<p class="lede">One shared library, written once in Rust and used everywhere: in every app, and inside the Plenty Connect server. It syncs, seals, backs up, stores, and draws the Plenty&nbsp;look.</p>
+    body = f'''{subnav(CORE_TABS, '/core', 'Core and development')}<div class="hero"><div class="wrap"><div><span class="kicker">{ic('code')} Plenty Core</span><h1>The shared engine inside every Plenty&nbsp;app.</h1>
+<p class="lede">One shared library, written once in Rust and used everywhere: in every app, and inside the Plenty Connect server. It handles sync, sealing, backups and storage, and it draws the Plenty&nbsp;look.</p>
 <div class="btns" style="margin-top:28px"><a class="btn main" href="#/docs/core-plain">Read it in plain words</a><a class="btn" href="#/development">How it's developed</a><a class="btn ghost" href="{GH}/plenty-core">{ic('github')} plenty-core on GitHub</a></div>
 <div class="chips" style="margin-top:24px"><span class="chip ok"><span class="dot"></span>Released {CORE_VER}</span><span class="chip warn">Beta</span><span class="chip">GPL-3.0-or-later</span></div></div>
 <div>{core_term()}</div></div></div>
@@ -795,7 +852,7 @@ def core_page():
 <div class="band"><div class="wrap section"><div class="head"><span class="kicker">The pieces</span><h2>{len(rows)} crates, one&nbsp;workspace</h2><p class="lede">Each piece does one job. An app uses only what it needs.</p></div>{table}</div></div>
 <div class="wrap section"><div class="head"><span class="kicker">The family's rules, in code</span><h2>What each app must&nbsp;do</h2><p class="lede">Every app that moves to the current Core goes down this list, and an automatic check guards each line wherever it can.</p></div><ol class="checklist">{must}</ol>
 <p style="margin-top:20px"><a href="#/docs/standard">The Plenty Software Standard</a> has the rest.</p></div>
-<div class="band"><div class="wrap section"><div class="split" style="align-items:start"><div><span class="kicker">What's next</span><h2>Six bundles, not a stream of small&nbsp;updates</h2><p class="lede">The work goes out in big, well-checked releases, each covering Core, Talk and Plenty Connect together. The first is out.</p></div>
+<div class="band"><div class="wrap section"><div class="split" style="align-items:start"><div><span class="kicker">What's next</span><h2>A few big updates, not lots of little&nbsp;ones</h2><p class="lede">The work goes out in six big, well-checked releases, each covering Core, Talk and Plenty Connect together. The first two are&nbsp;out.</p></div>
 <div class="timeline">{bund}</div></div></div></div>
 <div class="wrap section"><div class="cat-head"><div><span class="kicker">Release history</span><h2 style="font-size:clamp(1.9rem,3.4vw,2.9rem)">Recent&nbsp;releases</h2></div><a class="btn" href="#/docs/core-changes">Every release {ic('arrow', 'arr')}</a></div><div class="timeline" style="margin-top:12px;max-width:860px">{hist}</div></div>'''
     return section('/core', 'Plenty Core', body)
@@ -833,12 +890,12 @@ def dev_page():
         ('The change', 'Made on GitHub, in the open.'), ('Every check', 'Every screen on seven kinds of screen, every button, the layout, a fresh install restored, a household syncing.'),
         ('A real phone', 'Tried by hand, with made-up data.'), ('Signed', 'Released when everything is green, with the one family key.'),
         ('Your phone', 'F-Droid and this site update by themselves. The app updates in place, with everything kept.')])
-    body = f'''{subnav(CORE_TABS, '/development', 'Core and development')}<div class="hero"><div class="wrap one"><div><span class="kicker">{ic('code')} Development</span><h1>Made in the open, checked before it&nbsp;ships.</h1>
-<p class="lede">The principles we hold to, the checks every update passes, how releases are signed, what's coming, and how you can&nbsp;help.</p>
+    body = f'''{subnav(CORE_TABS, '/development', 'Core and development')}<div class="hero"><div class="wrap one"><div><span class="kicker">{ic('code')} Development</span><h1>Made in the open, and checked before it reaches your&nbsp;phone.</h1>
+<p class="lede">What we hold to, the checks every update has to pass, how releases are signed, what's coming next, and how you can&nbsp;help.</p>
 <div class="btns" style="margin-top:28px"><a class="btn main" href="{GH}">{ic('github')} Plenty Software on GitHub</a><a class="btn" href="#/core">Inside Plenty Core</a><a class="btn ghost" href="#/docs">Read the docs</a></div></div></div></div>
-<div class="wrap section tight"><div class="head"><span class="kicker">How a change gets to your phone</span><h2>Five steps, every&nbsp;time</h2></div><ol class="pipe">{pipe}</ol>
+<div class="wrap section tight"><div class="head"><span class="kicker">How a change gets to your phone</span><h2>The same five steps, every&nbsp;time</h2></div><ol class="pipe">{pipe}</ol>
 <div class="infocard" style="margin-top:24px" id="how-its-made"><span class="i" aria-hidden="true">i</span><p><b>How it's made.</b> AI helps speed up the work, and helps with the privacy and security checks. Every change still goes through the same automatic checks on GitHub: the build and its tests, the screen walk on seven kinds of screen, the layout check, a fresh install restored, a household syncing and, for Plenty Core and the server, a check of every library against published security advisories. A person decides what goes in, and uses and tests the apps every day on real phones. No outside security audit has been done yet: paid, independent audits are planned once the software matures.</p></div></div>
-<div class="wrap section tight"><div class="head"><span class="kicker">Principles</span><h2>What every decision is weighed&nbsp;against</h2></div><div class="grid g3 stagger">{pr}</div></div>
+<div class="wrap section tight"><div class="head"><span class="kicker">Principles</span><h2>What we keep coming back&nbsp;to</h2></div><div class="grid g3 stagger">{pr}</div></div>
 <div class="band"><div class="wrap section"><div class="head"><span class="kicker">Process</span><h2>Every update, checked seven&nbsp;ways</h2>
 <p class="lede">Every check runs on GitHub. The screen walk opens every page and presses every button, on seven kinds of screen, and the layout check fails the build if any words are cut off or run over each other.</p></div>
 <div class="looks">{looks}</div>
@@ -847,14 +904,14 @@ def dev_page():
 <div class="card flat"><h3>A household, syncing</h3><p class="quiet">A test household of devices syncs together through a real Plenty Connect server, with made-up data.</p></div>
 <div class="card flat"><h3>A fresh install that gets everything&nbsp;back</h3><p class="quiet">An app may only promise your things come back after a fresh install once an automatic check has proved it.</p></div>
 <div class="card flat"><h3>Then a real&nbsp;phone</h3><p class="quiet">Each release is tried by hand on a real phone, with made-up data, before it goes out.</p></div></div></div></div>
-<div class="wrap section"><div class="split" style="align-items:start"><div><span class="kicker">{ic('key')} Releases</span><h2>Signed with one family&nbsp;key</h2>
+<div class="wrap section" id="signing"><div class="split" style="align-items:start"><div><span class="kicker">{ic('key')} Releases</span><h2>Signed with one family&nbsp;key</h2>
 <p class="lede">Every Plenty app is signed with the same key, so F-Droid and GitHub give you exactly the same app, and an update from either installs over the other.</p>
 <p class="small quiet" style="margin-top:24px">App signing certificate (SHA-256)</p><div class="fp">{C['APP_FP']}</div>
 <p class="small quiet" style="margin-top:20px">Releases are built by GitHub Actions from the tagged source and published to our own F-Droid repos, which update by themselves after each release, and to GitHub. Each app comes as one APK per phone processor, and F-Droid picks the right one. We don't yet offer reproducible builds checked by F-Droid's own build servers: that's on the list for after 1.0.</p></div>
 <div class="card"><h3>Version numbers</h3><p class="quiet">Versions starting with 0 are beta: still in development, and not recommended for daily use yet. Every app pins an exact released Plenty Core, so a new Core changes nothing for an app until that app moves to it. Everything leaves beta together at 1.0, tested by hand.</p>
 <h3 style="margin-top:24px">Released in bundles</h3><p class="quiet">A few larger, well-checked updates rather than a constant stream of small ones.</p>
 <h3 style="margin-top:24px">Plain release notes</h3><p class="quiet">Every release says what changed in plain words, and a release stops if its note doesn't name its version.</p></div></div></div>
-<div class="band"><div class="wrap section"><div class="head"><span class="kicker">Roadmap</span><h2>What comes&nbsp;next</h2><p class="lede">In order. No dates: each step goes out when it passes every check.</p></div><div class="timeline" style="max-width:860px">{road}</div></div></div>
+<div class="band"><div class="wrap section" id="roadmap"><div class="head"><span class="kicker">Roadmap</span><h2>What comes&nbsp;next</h2><p class="lede">In order, and without dates: each step goes out once it passes every check.</p></div><div class="timeline" style="max-width:860px">{road}</div></div></div>
 <div class="wrap section"><div class="head"><span class="kicker">{ic('heart')} Get involved</span><h2>Report, suggest, or send a&nbsp;fix</h2></div><div class="grid g3">
 <div class="card"><div class="icotile">{ic('mail')}</div><h3>Report a&nbsp;problem</h3><p class="quiet">In any app: Settings, Send feedback. Email us (no account needed) or open an issue on the app's GitHub page: what you did, what you expected and what happened, with the app and Android versions.</p></div>
 <div class="card"><div class="icotile gold">{ic('shield')}</div><h3>Security problems</h3><p class="quiet">Please don't open a public issue. Follow the app's SECURITY.md, or see <a href="{GH}/.github/blob/main/SECURITY.md">how to report a security problem</a>.</p></div>
@@ -909,7 +966,7 @@ def connect_guide_md():
     return '\n'.join(out)
 
 def app_docs_html():
-    rows = ''.join('<tr><td>%s %s</td><td><a href="%s/%s#readme">README</a> · <a href="%s/%s/blob/main/SECURITY.md">SECURITY.md</a> · <a href="#/apps/%s">Help</a> · <a href="%s/%s/releases">Releases</a></td></tr>' % (
+    rows = ''.join('<tr><td>%s %s</td><td><a href="%s/%s#readme">README</a> · <a href="%s/%s/blob/main/SECURITY.md">SECURITY.md</a> · <a href="#/apps/%s#help">Help</a> · <a href="%s/%s/releases">Releases</a></td></tr>' % (
         ai(a['slug'], 's').replace('class="ai s', 'style="display:inline-block;vertical-align:middle;margin-right:8px" class="ai s'), esc(a['name']), GH, a['repo'], GH, a['repo'], a['slug'], GH, a['repo']) for a in APPS)
     return '<h1>Each app\'s&nbsp;docs</h1><div class="docmeta"><span class="chip ok">Public</span><span class="chip">From each repo</span></div><p class="lede">Every app keeps its own README, its SECURITY.md (what it sends, where, and how each promise is kept) and its release notes in its own GitHub repo, so they\'re always current. Each app\'s questions and answers are on its page here.</p><div class="tablewrap"><table>%s</table></div>' % rows
 
@@ -993,14 +1050,14 @@ def help_page():
     rcs = next(a for q, a in H['FAQ']['talk'] if 'RCS' in q)
     doccards = ''.join('<a href="#%s"><span class="icotile">%s</span><b>%s</b><span>%s</span></a>' % (r, ic(DOC_ICON.get(g, 'book')), esc(t), esc(g)) for r, g, t, *_ in DOCS)
     body = HELPNAV + '''<div class="hero"><div class="wrap one" style="padding-bottom:36px"><div><span class="kicker">Help and docs</span><h1>Questions and&nbsp;answers</h1>
-<p class="lede">Every Plenty app works the same way where it can: the same settings, the same backups, the same sharing. Learn it once here, or go deeper in the docs. Each app's page has its own questions too.</p>
+<p class="lede">Wherever they can, the Plenty apps work the same way: the same settings, the same backups, the same sharing. Find the answer once here, or go deeper in the docs. Each app's page has its own questions too.</p>
 <label class="search" style="margin-top:28px;height:56px">%s<span class="sr">Search the questions</span><input id="helpsearch" type="search" placeholder="Search the questions, like backup" autocomplete="off"></label></div></div></div>
 <div class="wrap" style="padding-bottom:88px"><div class="grid g3">
 <a class="card" href="#/docs"><div class="icotile info">%s</div><h3>Read the&nbsp;docs</h3><p class="quiet">The Standard, the look book, Plenty Core, and each app's own docs.</p></a>
 <a class="card" href="#/download"><div class="icotile">%s</div><h3>Getting the&nbsp;apps</h3><p class="quiet">F-Droid, step by step.</p></a>
 <a class="card" href="#/docs/connect-guide"><div class="icotile gold">%s</div><h3>Running Plenty&nbsp;Connect</h3><p class="quiet">Setting up the household server.</p></a></div>
 <div class="helpgrid" style="margin-top:24px"><nav class="helpnav" aria-label="Help topics" style="margin-top:48px"><h4>Topics</h4>%s<a href="#help-docs">The docs</a><a href="#help-stuck">Still stuck?</a></nav>
-<div>%s<p class="none" id="helpnone" hidden>No question matches that. Try fewer words, or email us.</p>
+<div>%s<p class="none" id="helpnone" hidden>No question matches that. Try fewer words, or email us and we'll help.</p>
 <div class="qa-group" id="help-docs"><h2>The&nbsp;docs</h2><p class="quiet">How Plenty works, in the open, in plain words. <a href="#/docs">Open the docs hub</a> to search them all.</p><div class="doccards" style="margin-top:20px">%s</div></div>
 <div class="qa-group" id="help-stuck"><h2>Still&nbsp;stuck?</h2><p class="quiet">Open an issue on the app's GitHub page: say what you did, what you expected and what happened, with the app and Android versions. Or email <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a>.</p></div></div></div></div>''' % (
         ic('search'), ic('book'), ic('download'), ic('server'), nav, groups, doccards)
@@ -1037,7 +1094,7 @@ def download_page():
 <div class="wrap" style="padding-bottom:40px">%s<div class="three">
 <div><h3>Get F-Droid</h3><p>Run by volunteers since 2010, it only carries free, open-source apps: no account, no ads and no tracking. When your phone asks whether your browser can install apps, say yes.</p><a class="btn main sm" href="https://f-droid.org/F-Droid.apk">%s Download F-Droid</a></div>
 <div><h3>Add the repo you&nbsp;want</h3><p>On your phone, tap Add to F-Droid. On a computer, scan the code with your phone. Or paste the address into F-Droid under Settings, Repositories, +.</p></div>
-<div><h3>Install, and that's&nbsp;it</h3><p>Search for the app in F-Droid and tap Install. F-Droid checks for new versions and lets you know when there's an update.</p></div></div>
+<div><h3>Install, and you're&nbsp;done</h3><p>Search for the app in F-Droid and tap Install. F-Droid checks for new versions and lets you know when there's an update.</p></div></div>
 <div class="section tight">%s</div>
 <div class="head" style="margin-top:24px"><h2>Repos with their own&nbsp;apps</h2></div><div class="grid g3">%s</div>
 <div class="grid g2" style="margin-top:20px">
@@ -1071,12 +1128,12 @@ def privacy_page():
 def about_page():
     # Checked 26 Dec 2026 against plenty-core's Cargo.lock and README ("Thanks"), each crate's licence on crates.io,
     # the apps' own credits (plenty-fdroid tools/apps.py) and the Browser, Watch and casting plans. (name, licence, what it does)
-    started = [('Fossify', 'GPL-3.0', 'Talk, Phone, Messages and Contacts began as Fossify\'s apps, and Calendar, Gallery and Files too; their Rust versions keep what those apps did, without their code. Fossify Commons is still under Mail and Maps.'),
+    # Credit only where code is used (Declan, 28 Dec 2026): no credit for ideas, anywhere.
+    started = [('Fossify Commons', 'GPL-3.0', 'The shared code under Plenty Mail and Plenty Maps, which are still Kotlin apps for now.'),
                ('Thunderbird for Android and K-9 Mail', 'Apache-2.0', 'The whole email engine in Plenty Mail.'),
                ('CoMaps and Organic Maps', 'Apache-2.0', 'The offline map engine, search and directions in Plenty Maps.'),
                ('OpenStreetMap contributors', 'ODbL', 'The map itself, drawn by volunteers all over the world.'),
-               ('F-Droid', 'GPL-3.0-or-later', 'The free app store every Plenty app comes through, and the repo format ours are published in.'),
-               ('Ideas from other open-source apps', 'Credited on each app\'s page', 'Catima and FossWallet (Wallet), Warracker (Warranty), Joplin (Notes), Image Toolbox (Gallery), Feeder and Read You (News) and more: what they do well, written again.')]
+               ('F-Droid', 'GPL-3.0-or-later', 'The free app store every Plenty app comes through, and the repo format ours are published in.')]
     core = [('Slint', 'GPL-3.0-only', 'Draws the screens of every app rebuilt in Rust, with femtovg for drawing and AccessKit for screen readers (both MIT or Apache-2.0).'),
             ('SQLite and rusqlite', 'Public domain and MIT', 'Where every app keeps its things on the phone, and where Plenty Connect keeps the household\'s.'),
             ('RustCrypto and curve25519-dalek', 'MIT, Apache-2.0 and BSD-3-Clause', 'Sealing and signing: AES-GCM, ChaCha20-Poly1305, HKDF, SHA-2, P-256, ML-KEM and X25519.'),
@@ -1101,10 +1158,10 @@ def about_page():
                ('FCast sender library (fcast-sender-sdk), by FUTO', 'MIT · planned', 'Open-source casting with nothing from Google, for Watch, Music and any app that casts.')]
     def crcards(items):
         return ''.join('<div class="card flat"><span class="chip">%s</span><h3 style="margin-top:12px">%s</h3><p class="quiet small">%s</p></div>' % (esc(l), nb(n), esc(d)) for n, l, d in items)
-    cr = ('<h3 class="crhead">Where the apps started, and how they reach you</h3><div class="grid g3">%s</div>'
+    cr = ('<h3 class="crhead">Inside Plenty Mail and Plenty Maps, and how the apps reach you</h3><div class="grid g3">%s</div>'
           '<h3 class="crhead">Inside Plenty Core and the Rust apps</h3><div class="grid g3">%s</div>'
           '<h3 class="crhead">Planned, for apps that are coming later</h3><div class="grid g3">%s</div>') % (crcards(started), crcards(core), crcards(planned))
-    body = '''<div class="hero"><div class="wrap"><div><span class="kicker">About</span><h1>Built in the open, with a lot of&nbsp;help.</h1>
+    body = '''<div class="hero"><div class="wrap"><div><span class="kicker">About</span><h1>Built in the open, on the work of a lot of generous&nbsp;people.</h1>
 <p class="lede">Plenty Software makes free, open-source apps for everyday life, and a small server so a household can share them. We want Plenty to be a real alternative to Google and Microsoft for the apps you use every day: the best ideas from the best apps, in one family that actually connects together.</p>
 <p class="quiet">Made in Australia by Declan Plenty, with every commit on GitHub. Contact: <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a>.</p></div>
 <div class="center"><img src="%s" alt="The Plenty Software logo: a tree drawn like a network, inside a shield" width="260" height="260" style="margin:0 auto;border-radius:64px;box-shadow:var(--shadow)"></div></div></div>
@@ -1116,7 +1173,7 @@ def about_page():
 <p><b>The shield comes first.</b> It's the outline of the whole mark: privacy and security set the boundary, and the features fit within it.</p>
 <p><b>Navy, green and a touch of gold.</b> Gold is kept for the extra piece each part of the family adds, like Plenty Connect's server or the keyhole in Privacy Tools.</p></div>
 <div class="grid g2">%s</div></div></div></div>
-<div class="wrap section"><span class="kicker">Thank you</span><h2>The projects we build&nbsp;on</h2><p class="lede">Some gave us the app to start from, some do a hard job inside an app, and some we simply learned from. Each app's About page names every project it uses, with its licence, and <a href="%s/plenty-core/blob/main/Cargo.lock">Plenty Core's full list</a> is on GitHub.</p>%s
+<div class="wrap section"><span class="kicker">Thank you</span><h2>The projects we build&nbsp;on</h2><p class="lede">These are the projects whose code runs inside the apps, and the open data they show. Each app's About page names every project it uses, with its licence, and <a href="%s/plenty-core/blob/main/Cargo.lock">Plenty Core's full list</a> is on GitHub.</p>%s
 <p style="margin-top:24px">Every Plenty app is free software under the GPL-3.0-or-later, so anything we add is free for others to use in turn.</p></div>''' % (
         SOFTWARE_SVG, len(APPS),
         ''.join('<div class="card flat center">%s<p class="small quiet" style="margin:12px 0 0">%s</p></div>' % (ai(s, 'l').replace('class="ai l', 'style="margin:0 auto" class="ai l'), t) for s, t in [('software', 'Plenty Software: the shield on its own'), ('plenty-apps', 'Plenty Apps: the shield in a wall of apps'), ('connect', 'Plenty Connect: kept in sync, with a server at home')]) +
@@ -1177,13 +1234,13 @@ def news_page():
     rels = ''
     for r, nice in (('plenty-talk', 'Plenty Talk'), ('plenty-connect', 'Plenty Connect')):
         rels += '<a class="card flat" href="%s/%s/releases"><h3>%s releases</h3><p class="quiet small">Every release note, in plain words, on GitHub.</p></a>' % (GH, r, nice)
-    body = '''<div class="wrap section"><span class="kicker">%s News</span><h1 style="font-size:clamp(2.2rem,4.4vw,3.4rem)">What's&nbsp;new</h1><p class="lede">The big milestones: major releases, new apps and things worth knowing. Not every update: each app's full notes are on its GitHub releases page, and in the app under What's new.</p>
+    body = '''<div class="wrap section"><span class="kicker">%s News</span><h1 style="font-size:clamp(2.2rem,4.4vw,3.4rem)">What's&nbsp;new</h1><p class="lede">The big milestones: major releases, new apps and things worth knowing. Not every little update, though: each app's full notes are on its GitHub releases page, and in the app under What's new.</p>
 <div class="split newsgrid" style="align-items:start;margin-top:40px"><div class="timeline">%s</div><div class="grid" style="position:sticky;top:96px">
 <div class="card feedbox" id="feed"><div class="icotile gold">%s</div><h2>Add to your news&nbsp;app</h2><p class="quiet">Follow these milestones in any feed reader. Copy the address and add it as a new feed.</p>
 <label class="small quiet" for="feedurl">RSS feed</label><div class="copyrow"><input id="feedurl" class="fp" type="text" readonly value="%s"><button class="btn sm main" type="button" data-copy="feedurl">%s Copy</button></div>
 <label class="small quiet" for="atomurl">Atom feed</label><div class="copyrow"><input id="atomurl" class="fp" type="text" readonly value="%s"><button class="btn sm" type="button" data-copy="atomurl">%s Copy</button></div>
 <p class="small quiet" role="status" aria-live="polite" id="copied" style="min-height:1.4em;margin:10px 0 0"></p>
-<a class="meet" href="#/apps/news" style="margin-top:6px">%s<span><b>Plenty&nbsp;News</b><small>Our own feed reader. This feed is planned to be there when you first open it, and you can delete it like any&nbsp;other.</small></span>%s</a></div>
+<a class="meet" href="#/apps/news" style="margin-top:6px">%s<span><b>Plenty&nbsp;News</b><small>Our own feed reader. Download it and this feed is already there, ready to read. You can remove it like any other&nbsp;feed.</small></span>%s</a></div>
 %s<a class="card flat" href="#/docs/core-changes"><h3>Plenty Core releases</h3><p class="quiet small">The first paragraph of every Core release.</p></a></div></div></div>''' % (
         ic('rss'), items, ic('rss'), FEED_RSS, ic('copy'), FEED_ATOM, ic('copy'), ai('news', 's', 'The Plenty News logo'), ic('arrow'), rels)
     return section('/news', 'News', body)
@@ -1225,8 +1282,27 @@ def protect_page():
             protect_tabs('/protect/' + t['slug']), esc(t['title']), nb(t['title']), esc(t['intro']), esc(chk), secs, esc(chk)))
     return out
 
+MAIN_SECTIONS = [('/apps', 'Plenty Apps', 'Every app, in one place'), ('/connect', 'Plenty Connect', 'The household server'), ('/core', 'Plenty Core', 'How the apps are built'),
+                 ('/help', 'Help', 'Questions and answers'), ('/news', 'News', 'The big milestones'), ('/download', 'Download', 'Getting the apps on F-Droid'),
+                 ('/protect', 'Privacy Tools', 'Staying safe online, in Australia')]
 def notfound():
-    return section('/404', 'Not found', '<div class="wrap section center"><h1>That page isn\'t&nbsp;here.</h1><p class="lede">It may have moved when the site was redesigned.</p><div class="btns" style="justify-content:center"><a class="btn main" href="#/">Go home</a><a class="btn" href="#/apps">Browse the apps</a></div></div>')
+    """The page Cloudflare shows for any address that isn't here (wrangler.jsonc: not_found_handling 404-page). It works
+    with no script: a button home and the main sections. site.js adds "Were you looking for…?" from #nfall: every page,
+    with its title, its address's words and content.py ALIASES (old names and other words), matched on the words in the
+    address that was asked for, in the browser, with nothing sent anywhere."""
+    pages = [r for r in PAGES if r not in ('/', '/404')]
+    def words(r):
+        title = PAGES[r][0]
+        return ' '.join([title, r.replace('/', ' ').replace('-', ' ')] + ALSO.get(r, [])).lower()
+    allp = ''.join('<li><a href="#%s" data-k="%s">%s</a></li>' % (r, esc(words(r)), esc(PAGES[r][0] or 'Home')) for r in pages)
+    main = ''.join('<a href="#%s"><b>%s</b><span>%s</span></a>' % x for x in MAIN_SECTIONS)
+    body = ('<div class="wrap section nf"><div class="head center"><span class="kicker">Page not found</span><h1>Sorry, we couldn\'t find what you\'re looking&nbsp;for.</h1>'
+            '<p class="lede">The page may have moved, or there may be a small typo in the address. One of these should help.</p>'
+            '<div class="btns" style="justify-content:center;margin-top:28px"><a class="btn main lg" href="#/">Go to the home page</a><a class="btn lg" href="#/apps">Browse the apps</a></div></div>'
+            '<div class="nf-sugg" id="nfsugg" hidden><h2>Were you looking&nbsp;for…?</h2><ul class="nf-list" id="nflist" aria-live="polite"></ul></div>'
+            '<h2 class="nf-h">The main parts of the&nbsp;site</h2><nav class="nf-main" aria-label="The main parts of the site">%s</nav>'
+            '<ul id="nfall" hidden>%s</ul></div>') % (main, allp)
+    return section('/404', 'Not found', body)
 
 def credits_page():
     """/apps/credits/: every project each app is built on and with, and its licence (from plenty-fdroid's apps.py)."""
@@ -1262,7 +1338,7 @@ def page_meta():
     The pictures are in public/og, made by tools/og.py; an app's card is public/og/apps/<slug>.jpg."""
     home = 'Free, open-source apps that stay yours. No accounts, no ads, no tracking. Your things on your phone, or your own Plenty Connect server at home.'
     M = {'/': ('Plenty Software: everyday apps that stay yours', home, 'plenty-software'),
-         '/apps': ('Plenty Apps: %d everyday apps, one look' % len(APPS), 'Free, open-source Android apps for calls, texts, calendar, notes, photos, music and more. No accounts, no ads, no tracking. All in beta.', 'apps'),
+         '/apps': ('Plenty Apps: %d everyday apps, one look' % (len(APPS) + len(DEV)), 'Free, open-source Android apps for calls, texts, calendar, notes, photos, music and more. No accounts, no ads, no tracking. All in beta, with more in development.', 'apps'),
          '/connect': ('Plenty Connect: your household\'s own server', 'A small server you run at home that keeps your household\'s Plenty apps in step, encrypted, with nothing in anyone else\'s cloud.', 'connect'),
          '/core': ('Plenty Core: the engine under every Plenty app', 'One shared library, written once in Rust: sync, sealing, backups, storage and the Plenty look, in every app and in Plenty Connect.', 'core'),
          '/development': ('How Plenty Software is developed', 'Made in the open and checked before it ships: the principles, the seven looks every screen is checked in, signing, and the roadmap.', 'core'),
@@ -1274,7 +1350,7 @@ def page_meta():
          '/privacy': ('Privacy · Plenty Software', 'This website doesn\'t track you, and neither do the apps. No cookies, no analytics, no ads.', 'plenty-software'),
          '/about': ('About Plenty Software', 'Free, open-source apps for everyday life, made in Australia, and the open-source projects they are built on.', 'plenty-software'),
          '/apps/credits': ('Credits · Plenty Apps', 'Every open-source project the Plenty apps are built on and with, and its licence.', 'apps'),
-         '/404': ('Not found · Plenty Software', 'That page isn\'t here. It may have moved when the site was redesigned.', 'plenty-software'),
+         '/404': ('Not found · Plenty Software', 'Sorry, we couldn\'t find what you\'re looking for. The page may have moved, or there may be a typo in the address.', 'plenty-software'),
          '/protect': ('Privacy Tools: stay safe online, in plain English', 'Privacy and security help for people in Australia: where to start, who to call, and the first steps after a scam, hack or data breach.', 'plenty-software')}
     for a in APPS:
         M['/apps/' + a['slug']] = ('%s: %s' % (a['name'], a['tagline'].rstrip('.')), first_sentence(a['intro'])[:200], 'apps/' + a['slug'])
@@ -1282,6 +1358,8 @@ def page_meta():
         M['/' + sl] = ('%s: %s' % (b['name'], b['tag'].rstrip('.')), first_sentence(b['intro'])[:200], 'apps/' + sl)
     for sl, c in C['COMING'].items():
         M[('/apps/' if c['family'] else '/') + sl] = ('%s: %s' % (c['name'], c['tag'].rstrip('.')), first_sentence(c['intro'])[:200], 'apps/' + sl)
+    for sl, c in DEV.items():
+        M['/apps/' + sl] = ('%s: %s' % (c['name'], c['tag'].rstrip('.')), first_sentence(c['intro'])[:200], 'apps/' + sl)
     if PROTECT:
         for t in PROTECT['tabs']:
             M['/protect/' + t['slug']] = ('%s · Privacy Tools, for Australia' % t['title'], t['intro'][:200], 'plenty-software')
@@ -1301,6 +1379,8 @@ def url_of(route):
     return SITE + ('/' if route == '/' else route + '/')
 def og_tags(route):
     t, d, img = meta_for(route)
+    if img.startswith('apps/') and not os.path.exists(os.path.join(OUT, 'og', img + '.jpg')):
+        img = 'apps'  # a new app (or a new name) without its own card yet: the Plenty Apps card, until tools/og.py makes one
     if not os.path.exists(os.path.join(OUT, 'og', img + '.jpg')): sys.exit('no link-preview picture public/og/%s.jpg (make it with tools/og.py)' % img)
     alt = 'The Plenty Software logo, with the words: %s' % t
     return '\n'.join(['<meta property="og:type" content="website">', '<meta property="og:site_name" content="Plenty Software">', '<meta property="og:locale" content="en_AU">',
@@ -1334,8 +1414,8 @@ def style_rules():
 def live_links(text, route):
     """The templates write links the preview's way (#/apps/talk); on the site every page is a real address (/apps/talk/)."""
     def fix(m):
-        t = m.group(1)
-        return 'href="%s"' % ('/' if t == '/' else t.rstrip('/') + '/')
+        t, _, place = m.group(1).partition('#')
+        return 'href="%s%s"' % ('/' if t == '/' else t.rstrip('/') + '/', '#' + place if place else '')
     text = re.sub(r'href="#(/[^"]*)"', fix, text)
     if route != '/news': text = text.replace('href="#feed"', 'href="/news/#feed"')
     return text
@@ -1365,7 +1445,7 @@ def frame(route, ver):
 <label><span>Reduce motion<small>No sliding or floating pictures.</small></span><input class="sw" type="checkbox" data-toggle="motion:reduce"></label>
 <label><span>Underline links<small>Makes every link easy to spot.</small></span><input class="sw" type="checkbox" data-toggle="links:underline"></label>
 <label><span>More space between lines<small>Easier to follow long text.</small></span><input class="sw" type="checkbox" data-toggle="lines:more"></label>
-<p class="small quiet" style="margin:14px 0 0">Remembered on this device only. Your browser and phone settings are followed too.</p>
+<p class="small quiet" style="margin:14px 0 0">Remembered on this device only. Your browser's and phone's own settings are followed too.</p>
 <div class="btns" style="margin-top:14px;justify-content:space-between"><button class="btn sm" type="button" data-reset>Reset</button><button class="btn sm main" type="button" data-open="lookpanel">Done</button></div></div>'''
     lightbox = '''<dialog class="lb" id="lb" aria-label="Picture, larger"><div class="in">
 <button class="nav-b prev" type="button" data-lb="-1" aria-label="Picture before">%s</button><span class="dev"><img class="shot" id="lbshot" alt="" width="756" height="1596" sizes="380px"></span>
@@ -1373,12 +1453,12 @@ def frame(route, ver):
 <p class="cap" aria-live="polite"><span id="lbcap"></span><small id="lbnote"></small></p>
 <button class="nav-b x" type="button" data-lb="0" aria-label="Close">%s</button></div></dialog>''' % (ic('arrow'), ic('arrow'), '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>') if 'data-shot=' in body else ''
     foot = '''<footer class="foot"><div class="wrap"><div class="cols">
-<div><a class="brand" href="#/"><img src="%s" alt="" width="40" height="40">Plenty Software</a><p class="quiet" style="margin-top:16px;max-width:22rem">Free, open-source apps that stay yours. No accounts, no ads, no tracking. Made in Australia.</p>
+<div><a class="brand" href="#/"><img src="%s" alt="" width="40" height="40">Plenty Software</a><p class="quiet" style="margin-top:16px;max-width:22rem">Free, open-source apps that stay yours, with no accounts, no ads and no tracking. Made in Australia.</p>
 <div class="btns" style="margin-top:20px"><a class="btn main sm" href="#/download">%s Get the apps</a><a class="btn sm" href="%s">%s GitHub</a></div></div>
 <div><h4>Apps</h4><a href="#/apps">Plenty Apps</a><a href="#/connect">Plenty Connect</a><a href="#/restock">Restock</a><a href="#/little-joey">Little Joey</a><a href="#/refuel">Plenty Refuel</a><a href="#/watch">Plenty Watch</a></div>
 <div><h4>Build</h4><a href="#/core">Plenty Core</a><a href="#/development">Development</a><a href="#/docs">Docs</a><a href="#/docs/standard">The Standard</a><a href="#/news">News</a><a href="#feed">News feed (RSS)</a></div>
 <div><h4>Help</h4><a href="#/help">Questions and answers</a><a href="#/download">Download</a><a href="#/protect">Privacy Tools</a><a href="mailto:support@plentysoftware.org">Contact</a></div>
-<div><h4>Trust</h4><a href="#/privacy">Privacy</a><a href="%s/.github/blob/main/SECURITY.md">Security</a><a href="#/about">About and credits</a><a href="#/development">Signing key</a></div></div>
+<div><h4>Trust</h4><a href="#/privacy">Privacy</a><a href="%s/.github/blob/main/SECURITY.md">Security</a><a href="#/about">About and credits</a><a href="#/development#signing">Signing key</a></div></div>
 <div class="legal"><span>© 2026 Plenty Software · Free software under the GPL-3.0-or-later</span><span>No cookies, no analytics, no trackers on this site.</span></div></div></footer>''' % (SOFTWARE_LOGO, FDROID, GH, ic('github'), GH)
     t, d, _ = meta_for(route)
     canonical = '' if route == '/404' else '<link rel="canonical" href="%s">' % url_of(route)
@@ -1396,7 +1476,7 @@ def frame(route, ver):
 <a class="skip" href="#main">Skip to content</a>%s
 <header class="nav"><div class="wrap"><a class="brand" href="#/"><img src="%s" alt="" width="40" height="40">Plenty Software</a><nav class="navlinks" aria-label="Main">%s</nav>
 <div class="navend"><button class="iconbtn" type="button" data-open="lookpanel" aria-expanded="false" aria-controls="lookpanel" aria-label="Look and accessibility">%s</button><a class="btn main sm" href="#/download">%s Get the apps</a>
-<button class="iconbtn menubtn" type="button" data-open="drawer" aria-expanded="false" aria-controls="drawer" aria-label="Menu">%s</button></div></div>
+<a class="iconbtn menubtn" href="#drawer" role="button" data-open="drawer" aria-expanded="false" aria-controls="drawer" aria-label="Menu">%s</a></div></div>
 <nav class="drawer" id="drawer" aria-label="Menu">%s</nav></header>%s
 <main id="main" tabindex="-1"><section data-route="%s" id="route-%s" class="on">%s</section></main>%s%s
 </body></html>
@@ -1407,9 +1487,11 @@ def frame(route, ver):
 # ================================================================== old addresses
 # Pages that moved keep their old address: Cloudflare reads public/_redirects. The Privacy Tools guides that were pages of
 # their own are now inside the six fact-checked tabs, so each old guide address goes to the tab that holds it.
+# Every address ever published is in tools/urls.txt, and check_site.py fails if one stops working: when a page moves,
+# add its old address here (always a 301, so links and search engines follow it for good).
 MOVED = [('/apps/connect', '/connect/', 301), ('/apps/privacy', '/privacy/', 301), ('/apps/help', '/help/', 301), ('/standard', '/docs/standard/', 301),
-         ('/price-tracker', '/apps/price-tracker/', 301)]
-MOVED += [('/protect/' + old, '/protect/%s/' % tab, 302) for old, tab in [
+         ('/price-tracker', '/apps/price-tracker/', 301), ('/apps/code-scanner', '/apps/scan/', 301)]
+MOVED += [('/protect/' + old, '/protect/%s/' % tab, 301) for old, tab in [
     ('scammed', 'guides'), ('data-breach', 'guides'), ('sim-swap', 'guides'), ('spot-a-scam', 'guides'), ('home-wifi', 'guides'), ('kids-online', 'guides'),
     ('older-family', 'guides'), ('your-rights', 'guides'), ('passwords', 'start'), ('two-factor', 'start'), ('updates', 'start'), ('less-online', 'start'),
     ('online-payments', 'start'), ('social-media', 'start'), ('email-aliases', 'apps')]]
@@ -1419,6 +1501,9 @@ def copy_old_files():
     the Plenty Apps logos, the repo's QR code, and each app's earlier pictures (/apps/<app>/shots)."""
     apps = os.path.join(OUT, 'apps')
     os.makedirs(os.path.join(apps, 'brand', 'icons'), exist_ok=True)
+    # everything the first site published under /apps/brand (cards, 512 px icons, badges), from plenty-fdroid's site/brand
+    if os.path.isdir(os.path.join(FD, 'site', 'brand')):
+        shutil.copytree(os.path.join(FD, 'site', 'brand'), os.path.join(apps, 'brand'), dirs_exist_ok=True)
     icons = os.path.join(FD, 'brand', 'icons')
     for name in sorted(os.listdir(icons)) if os.path.isdir(icons) else []:
         if name.endswith('.svg') and name != 'connect.svg':
@@ -1428,10 +1513,13 @@ def copy_old_files():
         shutil.copy(os.path.join(FD, 'brand', 'plenty-apps-logo.svg'), os.path.join(apps, 'brand', 'plenty-apps-logo.svg'))
     shutil.copy(os.path.join(OUT, 'brand', 'plenty-apps.svg'), os.path.join(apps, 'brand', 'plenty-apps-icon.svg'))
     shutil.copy(os.path.join(OUT, 'img', 'plenty-fdroid-qr.svg'), os.path.join(apps, 'fdroid-qr.svg'))
+    for slug in sorted(SVG_LOGOS):  # the apps with SVG logos get an icon there too, for their READMEs
+        shutil.copy(os.path.join(OUT, 'brand', slug + '.svg'), os.path.join(apps, 'brand', 'icons', slug + '.svg'))
     for a in APPS:
-        src = os.path.join(FD, 'site', a['slug'], 'shots')
+        old = a.get('shots', a['slug'])  # Scan's earlier pictures stay at /apps/code-scanner/shots
+        src = os.path.join(FD, 'site', old, 'shots')
         if os.path.isdir(src):
-            shutil.copytree(src, os.path.join(apps, a['slug'], 'shots'), dirs_exist_ok=True)
+            shutil.copytree(src, os.path.join(apps, old, 'shots'), dirs_exist_ok=True)
 
 def main():
     for d in ('apps', 'connect', 'core', 'development', 'docs', 'help', 'download', 'privacy', 'about', 'news', 'protect', 'restock',
@@ -1440,6 +1528,7 @@ def main():
     home(); apps_page()
     for a in APPS: app_page(a)
     coming_page('browser'); coming_page('watch')
+    for s in DEV: developing_page(s)
     for s in C['BRANDS']: brand_page(s)
     connect_page(); core_page(); dev_page(); docs_routes(); help_page(); download_page(); privacy_page(); about_page(); news_page(); protect_page()
     credits_page(); notfound()

@@ -17,12 +17,13 @@ STATUS = {  # slug: (status words, kind) kind: rel | old | later | full
 }
 
 ROADMAP = [
-    ('Now', 'The foundation: Plenty Core, Plenty Connect and Plenty Talk', 'Six bundled releases bring redrawn screens, instant sync, Undo everywhere, the family and data-control pages, new messaging and calling features, widgets, and the rest of Plenty Connect. Each bundle is checked on every kind of screen before it goes out.'),
-    ('Next', 'The apps, one or two at a time', 'Each app moves to the newest Plenty Core: Bookmarks and Refuel first, then Health, News, Code Scanner and Find, then Price Tracker, then the rest of the family.'),
+    ('Now', 'The foundation: Plenty Core, Plenty Connect and Plenty Talk', 'Six bundled releases bring redrawn screens, instant sync, Undo everywhere, the family and data-control pages, new messaging and calling features, widgets, and the rest of Plenty Connect. Each bundle is checked on every kind of screen before it goes out, and the first two are already out.'),
+    ('Next', 'The apps, one or two at a time', 'Each app moves to the newest Plenty Core: Bookmarks and Refuel first, then Health, News, Scan and Find, then Price Tracker, then the rest of the family.'),
     ('Then', 'Restock\'s rebuild', 'Restock is rebuilt on Plenty Core and syncs through Plenty Connect. Its own repo, its own section here and its Australian look stay.'),
     ('Later', 'Plenty Mail, Plenty Maps and Plenty Flow', 'Mail and Maps move to Rust. Plenty Flow, a Pilates app, joins the site when it\'s ready.'),
     ('Soon', 'iPhone, iPad and Linux desktop', 'Versions for iPhone and iPad, and desktop apps for Linux, built from the same Rust code on Plenty Core. Android comes first for every new feature.'),
-    ('Last', 'Plenty Browser and Plenty Watch', 'Two new apps, designed and waiting: a privacy-minded browser on Firefox\'s engine, and a front end for your Jellyfin server, on phones, tablets and Android TV.'),
+    ('After that', 'Six new apps', 'Plenty Docs, Launcher, Keyboard, Tools, Pets and Garage are designed and in development. They follow once the rest of the family is up to date.'),
+    ('Last', 'Plenty Browser and Plenty Watch', 'Two more new apps, already designed: a privacy-minded browser on Firefox\'s engine, and a front end for your Jellyfin server, on phones, tablets and Android TV.'),
 ]
 
 PRINCIPLES = [
@@ -30,8 +31,8 @@ PRINCIPLES = [
     ('Private by default', 'No accounts with us, no ads, no analytics, no crash reports sent anywhere. An app reaches an outside service only when you turn it on, and it says where it goes.'),
     ('For everyone', 'We build towards WCAG 2.2 AA: 4.5 to 1 contrast in every theme, 48 dp buttons, TalkBack labels, text that grows without cutting off, and a Simple mode.'),
     ('No Google services needed', 'Nothing needs Google Play services, so the apps run on GrapheneOS, CalyxOS, /e/OS, LineageOS and any Android 8 or newer.'),
-    ('Plain Australian English', 'The way you\'d talk to a neighbour. "People", not "users". No error codes, ever: the app says what happened and offers the one button that fixes it.'),
-    ('One look', 'The same bars, buttons, menus and Settings, in the same order, in every app. Each app has its own colour so you can tell them apart.'),
+    ('Plain Australian English', 'Written the way you\'d talk to a neighbour: "people", not "users", and never an error code. When something goes wrong, the app tells you what happened and gives you the one button that fixes it.'),
+    ('One look', 'The same look and feel in every app, so menus and Settings are always where you expect them. Each app has its own colour, so you can tell them apart at a glance.'),
 ]
 
 # The seven looks every screen is checked in (plenty-core .github/workflows/screens.yml: normal, large-text, small-phone,
@@ -48,12 +49,12 @@ MUST_DO = [
     ('Keeps deletes for 30 days', 'A recycle bin, Undo on every delete, archive or block, and deletes that stay on this phone unless you choose otherwise.'),
     ('Blocks screenshots by default', 'With a notice that lets you keep them blocked, allow just this one, or turn them on.'),
     ('Asks for one permission at a time', 'Only when it\'s needed, saying why, with a Permissions page listing every one.'),
-    ('Every feature can be switched', 'On by default unless it touches privacy, and every switch says what it does and its default.'),
+    ('Every feature can be switched', 'Features are on by default unless they touch your privacy or safety, and every switch says what it does and what it starts as.'),
     ('Starts from your phone\'s settings', 'Time and date format, units, currency, first day of the week, light or dark.'),
     ('Never freezes on a big job', 'Deleting or adding thousands at once runs in the background and says how far it\'s got.'),
     ('Back always goes back', 'Never round in a loop, never to a page you didn\'t come from.'),
-    ('One menu, one width', 'Every menu and dialog opens in the middle, the same width, over a softly blurred page.'),
-    ('No word alone on a line', 'Titles, buttons and short text are balanced, at every text size.'),
+    ('One menu, one width', 'Every menu and dialog opens in the middle of the screen, always the same width, over a softly blurred page.'),
+    ('No word alone on a line', 'Titles, buttons and short lines are kept balanced, whatever the text size.'),
     ('Passes the seven looks', 'Every screen walked and every button pressed on seven kinds of screen, with nothing cut off or overlapping.'),
 ]
 
@@ -70,7 +71,8 @@ NEWS = [
       ('org.plentysoftware.connect', '0.35.6', 'Plenty Connect 0.35.6, built on it too, is out now. ', 'Plenty Connect 0.35.6, built on it too, is on its way. '),
       'Each other app follows as it moves to this Core.'], 'core', 'https://github.com/plentysoftware/plenty-core/releases/tag/v0.34.8'),
     ('2026-12-26', 'ios-linux-coming', 'iPhone, iPad and Linux desktop are coming soon', 'The apps are for Android today. Versions for iPhone and iPad, and desktop apps for Linux, are coming soon. They are built from the same Rust code on Plenty Core, so they will look and work the same.', 'software', 'https://plentysoftware.org/development/'),
-    ('2026-12-26', 'browser-watch-designed', 'Plenty Browser and Plenty Watch are designed', 'Two new apps are designed and waiting their turn. Plenty Browser is a privacy-minded browser on Firefox\'s engine with a built-in blocker. Plenty Watch is a front end for your own Jellyfin server on phones, tablets and Android TV, and open-source casting with nothing from Google is planned for it and for Plenty Music.', 'browser', 'https://plentysoftware.org/apps/browser/'),
+    ('2026-12-28', 'six-new-apps', 'Six new apps, and Code Scanner becomes Plenty Scan', 'Plenty Docs, Plenty Launcher, Plenty Keyboard, Plenty Tools, Plenty Pets and Plenty Garage are designed and now in development, so they have their own pages here. Plenty Code Scanner is being redesigned as Plenty Scan, which scans paper as well as codes.', 'software', 'https://plentysoftware.org/apps/'),
+    ('2026-12-26', 'browser-watch-designed', 'Plenty Browser and Plenty Watch are designed', 'Two new apps are designed and waiting their turn. Plenty Browser is a privacy-minded browser on Firefox\'s engine with a built-in blocker. Plenty Watch is a front end for your own Jellyfin server on phones, tablets and Android TV, with open-source casting that needs nothing from Google, for Watch and for Plenty Music.', 'browser', 'https://plentysoftware.org/apps/browser/'),
     ('2026-12-25', 'talk-0-24-8', 'Plenty Talk 0.24.8 and Plenty Core 0.34.7, the first big release', 'Deleting or adding thousands of contacts, calls or texts at once works in the background and says how far it has got. A new phone joined to Plenty Connect gets everything back, each thing once. Every app\'s screens are now checked automatically for cut-off or overlapping words.', 'talk', 'https://github.com/plentysoftware/plenty-talk/releases/tag/v0.24.8'),
     ('2026-12-24', 'connect-0-35-5', 'Plenty Connect 0.35.5: your data, to download or delete', 'On the household server you can now delete all of one kind of data or one thing at a time, with "Download a copy first" offered every time. The app opens faster too.', 'connect', 'https://github.com/plentysoftware/plenty-connect/releases/tag/v0.35.5'),
     ('2026-12-17', 'rebuilt-in-rust', 'The family is rebuilt in Rust', 'From version 0.21.0 the Plenty apps are rebuilt in Rust on one shared core, with everything they did before. Plenty Mail and Plenty Maps follow later. Price Tracker moved into the Plenty Apps F-Droid repo at the same time.', 'core', 'https://plentysoftware.org/core/'),
@@ -123,12 +125,12 @@ COMING = {
         intro='A browser on Firefox\'s engine, with a built-in blocker and your bookmarks, history and tabs kept in step through your own Plenty Connect. Hardened by default without getting in the way, and every choice can be changed in Settings.',
         features=[('Hardened, not awkward', 'A sensible sweep of the usual Firefox hardening is on from the start. Cookies still work, so searches, sign-ins and saved pages behave as you expect. "Delete cookies when Browser closes" is a setting, off by default.'),
                   ('Nothing calling home', 'Telemetry, studies, sponsored tiles, suggestions from partners, stories and promotions are taken out, not just switched off. The home screen is clean.'),
-                  ('A built-in blocker', 'Ads and trackers blocked with daily lists, the way Brave does it.'),
+                  ('A built-in blocker', 'Ads and trackers are blocked, with the block lists updated every day.'),
                   ('Your password manager', 'Passwords, passkeys, cards and addresses come from the password manager already on your phone (Bitwarden, Google Password Manager and others). The browser saves none of them unless you turn that on.'),
                   ('One bookmark list', 'Shared with Plenty Bookmarks, and in step on every device through Plenty Connect. Delete on one, gone on all.'),
                   ('Private tabs', 'Never written to the disk and never sent to Plenty Connect.')]),
     'watch': dict(name='Plenty Watch', colour='#101C3A', tag='Your own Jellyfin, on every screen.', family=False,
-        intro='A front end for your own Jellyfin server, on phones, tablets and Android TV. Sign-in and everything that talks to Jellyfin is Jellyfin\'s own code; the screens are Rust. Its own F-Droid repo, under Plenty Software, and no Plenty Connect: your Jellyfin server holds your library.',
+        intro='A front end for your own Jellyfin server, on phones, tablets and Android TV. Signing in, and everything that talks to Jellyfin, is Jellyfin\'s own code; the screens are Rust. It has its own F-Droid repo under Plenty Software, and doesn\'t use Plenty Connect: your Jellyfin server already holds your library.',
         features=[('Phones, tablets and TV', 'One app, from one F-Droid repo, with a proper TV launcher entry.'),
                   ('Home and away', 'Your server\'s home address first on Wi-Fi, then the away address, by itself.'),
                   ('Requests', 'Discover and request films and shows through Seerr, with approvals for admins.'),
@@ -171,4 +173,98 @@ SAFETY = {
         'Crash detection can miss a crash, or mistake a bump for one. It never calls emergency services by itself: it rings your phone, and tells your family if you don\'t answer.',
         'Where someone is can be late or wrong when their phone is off, out of signal or saving battery.',
         'In an emergency, call 000 yourself.'], []),
+}
+
+# New apps in development (Declan, 28 Dec 2026): designed and accepted, not built yet, so there's no APK and nothing in
+# any F-Droid repo. Each has a page at /apps/<slug>/ with an "In development" pill, a card in its group on the Plenty
+# Apps page, and its logo at /brand/<slug>.svg (from its design page's chosen logo; Tools' is a first version).
+# (group is the title of one of plenty-fdroid's GROUPS; built says what it's written in)
+DEVELOPING = {
+    'tools': dict(name='Plenty Tools', colour='#6B6A1A', group='Everyday tools', repo='plenty-tools',
+        tag='Torch, level, ruler, compass and dozens more, on your phone\'s own sensors.',
+        built='Rust, on Plenty Core',
+        intro='The drawer of handy things: torch, screen light, ruler, level, angle, sound meter, compass, altitude, speed, sun and moon, magnifier, mirror, colour finder, tuner, metronome, counters, dice and more, about forty tools in all. Every tool runs on the phone\'s own sensors, and the app never goes online.',
+        features=[('Light', 'A torch with brightness, Flash and SOS, and a screen light in five colours.'),
+                  ('Measure', 'A ruler you can set true with a bank card, a level, an angle finder and a sound meter with a chart.'),
+                  ('Find your way', 'A compass with true north, height and air pressure where the phone has the sensor, speed, and the sun and moon.'),
+                  ('See and hear', 'A magnifier, a mirror, a colour finder, a tuner and a metronome.'),
+                  ('Count and choose', 'Named counters, dice, a coin and Pick for me, plus Plenty Calculator\'s calculator and converter.'),
+                  ('Greyed, never hidden', 'If your phone can\'t do something, the tool is greyed out and says why.')]),
+    'docs': dict(name='Plenty Docs', colour='#852F7A', group='Everyday tools', repo='plenty-docs',
+        tag='Documents, sheets and slides, with shared folders and a way back in time.',
+        built='Rust, on Plenty Core, with LibreOffice\'s engine inside',
+        intro='One app for documents, sheets, slides, drawings and PDFs. It opens and saves Word, Excel and PowerPoint files as well as OpenDocument, works with no server at all, and shares folders with your household through your own Plenty Connect. LibreOffice\'s engine does the hard work; every screen is drawn by Plenty Core.',
+        features=[('Documents, sheets and slides', 'Styles, tables, pictures, comments and suggestions in documents; every LibreOffice function, charts and filters in sheets; layouts, notes and presenting from your phone in slides.'),
+                  ('Ordinary files', 'Opens and saves .docx, .xlsx and .pptx, OpenDocument, .rtf, .csv and more, and reads PDFs. Your files stay files you can open anywhere.'),
+                  ('Shared folders, three levels', 'Share a folder or a single file with the household or chosen people: view only; view and edit; or view, edit and delete. View and edit is where it starts.'),
+                  ('A way back in time', 'Every save is kept as a version you can open side by side and bring back, and a whole folder can go back to a chosen day.'),
+                  ('Locked files', 'Lock a file with a password. It\'s sealed on your phone, so even your server can\'t open it.'),
+                  ('Search inside everything', 'Find a word in any of your files, searched on the phone itself.')]),
+    'keyboard': dict(name='Plenty Keyboard', colour='#7C3AED', group='Everyday tools', repo='plenty-keyboard',
+        tag='Swipe, tap and voice typing, with no way to go online.',
+        built='C++ with a Rust core, on Plenty Core',
+        intro='A keyboard that can\'t go online: it has no internet permission at all. Swipe and tap typing, corrections that learn your words on the phone, voice typing done on the phone, emoji search, a clipboard that forgets codes, and a plain light and dark look you can recolour. It\'s written in C++ with a Rust core, using Android\'s own open-source keyboard engine.',
+        features=[('No internet, ever', 'The app has no internet permission, so nothing you type can leave the phone through it.'),
+                  ('Swipe and tap', 'Corrections with Undo, next-word suggestions and your own words, learned on the phone. Names from Plenty Contacts are suggested too.'),
+                  ('Voice typing on the phone', 'Speech turned into words on the phone itself, with the same voice model the other Plenty apps use.'),
+                  ('A proper clipboard', 'Search, pins, pictures, private items, and codes that are cleared by themselves.'),
+                  ('Every layout you\'d expect', 'QWERTY, QWERTZ, AZERTY, Dvorak and Colemak, a number row, one-handed, split and floating.'),
+                  ('A look of your own', 'Plain light and dark to start with, your own colour or picture, and a design for each app if you like.')]),
+    'launcher': dict(name='Plenty Launcher', colour='#6E6A8F', group='Everyday tools', repo='plenty-launcher',
+        tag='Your home screen, in two styles, tied into every Plenty app.',
+        built='Rust, on Plenty Core',
+        intro='The phone\'s home screen, and the one place the Plenty apps meet. Pick the style you like when you set it up: Classic, with pages, a dock and an app drawer, or Today, where the home screen is your day, with what\'s next, what needs you, your favourites under your thumb and cards from every Plenty app.',
+        features=[('Classic or Today', 'A familiar home screen with pages, folders and widgets, or one built around your day. You can switch any time.'),
+                  ('One search for everything', 'Apps, people, Settings pages, sums and conversions, and anything your Plenty apps offer, from one search bar you can put where you like.'),
+                  ('Icons your way', 'Icons stay as their makers drew them, or take one shape or one colour, or come from an icon pack.'),
+                  ('Groups and spaces', 'Your own groups in All apps, and spaces that follow Clock\'s bedtime or Talk\'s driving reply.'),
+                  ('Kids mode', 'Chosen apps, chosen people, a time limit and a PIN to leave.'),
+                  ('Your layout comes back', 'On a new phone joined to Plenty Connect, your home screen comes back as it was, with Install on anything not there yet.')]),
+    'pets': dict(name='Plenty Pets', colour='#3E7A1E', group='Everything else', repo='plenty-pets',
+        tag='A pet\'s whole life in one place, shared with the whole household.',
+        built='Rust, on Plenty Core',
+        intro='Everything about your pets in one place, from the day they come home: vaccinations and treatments with their due dates, food and how long it will last, vet visits, weight, papers, costs and a journal of photos and moments. "Has the dog been fed?" is answered on every phone in the house the moment someone ticks it off.',
+        features=[('Fed today?', 'Tick off a meal and every phone at home sees it straight away, with who and when.'),
+                  ('What\'s due', 'Vaccinations, flea, tick and worm treatments and medicines, with reminders that ring on one phone, not all of them.'),
+                  ('How long the food will last', 'Bags, cans and doses counted down, with a reminder a week before they run out.'),
+                  ('Health and the vet', 'Vet visits with invoices, conditions, allergies and a weight chart, and a record for the vet as a PDF.'),
+                  ('Sitters and family', 'A sitter card, tick-offs for sitters and children, and a lost pet poster if you ever need one.'),
+                  ('Records, not advice', 'It shows what makers and official sources say, each named as theirs. It never gives its own veterinary advice.')]),
+    'garage': dict(name='Plenty Garage', colour='#7A6A4F', group='Everything else', repo='plenty-garage',
+        tag='Servicing, papers and running costs for every vehicle, with your mechanic a tap away.',
+        built='Rust, on Plenty Core',
+        intro='The service book, glovebox folder and running-costs notebook for every vehicle you own. It reminds you when a service, rego, insurance or anything else is due, by date or by distance, whichever comes first, keeps the history and the papers, works out what each vehicle costs, and puts your mechanic one tap away.',
+        features=[('What\'s due', 'Services, rego, CTP, insurance, tyres and your licence, by date, distance or both.'),
+                  ('The whole history', 'Services, repairs, parts, tyres and trips, each with its cost, odometer reading and invoice.'),
+                  ('Papers in one place', 'Scanned papers you can search, and the handbook as a PDF.'),
+                  ('What it really costs', 'Fuel use from tank to tank, and costs by kind, by vehicle and per kilometre.'),
+                  ('Your mechanic, a tap away', 'Book online, call or get directions, and see the work each one has done.'),
+                  ('Works with the family', 'Fill-ups shared with Plenty Refuel, warranties in Plenty Warranty and invoices from Plenty Scan.')]),
+}
+
+# Plenty Code Scanner becomes Plenty Scan (Declan, 28 Dec 2026): the same app (app ID org.plentysoftware.codescanner),
+# redesigned to scan paper as well as codes. Its page moved from /apps/code-scanner/ to /apps/scan/ (a 301 in MOVED).
+# F-Droid keeps the name Plenty Code Scanner until the redesign is released.
+SCAN = dict(old='code-scanner', slug='scan', name='Plenty Scan', tagline='Scan paper and codes, and make codes of your own.',
+    redesign='Plenty Scan is the new name for Plenty Code Scanner, and it\'s being redesigned with new features: it will scan paper as well as codes, opening straight on the camera and telling a page from a code by itself. Until the redesign is out, F-Droid still lists it as Plenty Code Scanner, and everything it does today stays.')
+
+# Other words people might type in an address, for the "Were you looking for…?" list on the not-found page: an old
+# name, a nickname or a word for what a page is about, and the pages it should suggest (most likely first).
+ALIASES = {
+    'code-scanner': ['/apps/scan'], 'codescanner': ['/apps/scan'], 'scanner': ['/apps/scan'], 'barcode': ['/apps/scan'], 'qr': ['/apps/scan'],
+    'messages': ['/apps/messages', '/apps/talk'], 'sms': ['/apps/messages', '/apps/talk'], 'texts': ['/apps/messages', '/apps/talk'], 'texting': ['/apps/messages', '/apps/talk'], 'mms': ['/apps/messages'],
+    'rcs': ['/help/rcs', '/apps/messages'], 'dialer': ['/apps/phone', '/apps/talk'], 'dialler': ['/apps/phone', '/apps/talk'], 'calls': ['/apps/phone', '/apps/talk'], 'voicemail': ['/apps/phone', '/apps/talk'],
+    'people': ['/apps/contacts'], 'address-book': ['/apps/contacts'],
+    'sync': ['/connect'], 'server': ['/connect', '/docs/connect-guide'], 'nas': ['/connect', '/docs/connect-guide'], 'docker': ['/docs/connect-guide', '/connect'], 'self-hosting': ['/connect'], 'household': ['/connect'],
+    'groceries': ['/restock', '/apps/price-tracker'], 'coles': ['/restock'], 'woolworths': ['/restock'], 'aldi': ['/restock'], 'specials': ['/restock', '/apps/price-tracker'], 'prices': ['/apps/price-tracker', '/restock'],
+    'fuel': ['/refuel'], 'petrol': ['/refuel'], 'diesel': ['/refuel'], 'chargers': ['/refuel'], 'ev': ['/refuel'], 'car': ['/apps/garage', '/refuel'], 'vehicle': ['/apps/garage'], 'rego': ['/apps/garage'],
+    'baby': ['/little-joey'], 'joey': ['/little-joey'], 'jellyfin': ['/watch'], 'tv': ['/watch'], 'firefox': ['/apps/browser'], 'web': ['/apps/browser'],
+    'rss': ['/news', '/apps/news'], 'feed': ['/news', '/apps/news'], 'atom': ['/news'], 'reader': ['/apps/news'],
+    'word': ['/apps/docs'], 'excel': ['/apps/docs'], 'office': ['/apps/docs'], 'libreoffice': ['/apps/docs'], 'spreadsheet': ['/apps/docs'], 'documents': ['/apps/docs', '/apps/scan'],
+    'home-screen': ['/apps/launcher'], 'typing': ['/apps/keyboard'], 'torch': ['/apps/tools'], 'flashlight': ['/apps/tools'], 'level': ['/apps/tools'], 'compass': ['/apps/tools'],
+    'dog': ['/apps/pets'], 'cat': ['/apps/pets'], 'vet': ['/apps/pets'],
+    'scam': ['/protect/help', '/protect'], 'scams': ['/protect/help', '/protect'], 'hacked': ['/protect/help'], 'breach': ['/protect/help', '/protect/guides'], 'passwords': ['/protect/start', '/protect/apps'], 'protect': ['/protect'],
+    'changelog': ['/docs/core-changes', '/news'], 'releases': ['/docs/core-changes', '/news'], 'roadmap': ['/development'], 'standard': ['/docs/standard'], 'look-book': ['/docs/look-book'],
+    'install': ['/download'], 'fdroid': ['/download'], 'f-droid': ['/download'], 'apk': ['/download'], 'google': ['/download'], 'verification': ['/download'],
+    'contact': ['/help', '/about'], 'support': ['/help'], 'faq': ['/help'], 'credits': ['/apps/credits', '/about'], 'licence': ['/about'], 'license': ['/about'], 'security': ['/docs/core-security'], 'privacy-policy': ['/privacy'],
 }
