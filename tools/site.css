@@ -706,8 +706,8 @@ mark{background:color-mix(in srgb,var(--gold) 45%,transparent);color:inherit;bor
 .safety .small{margin:16px 0 0}
 
 /* In development: the red pill in the top pill spot (white on #B3261E, the same pair as the red banner) */
-.chip.dev{background:#B3261E;color:#fff}.chip.dev .dot{color:#fff}
-.acard .v.dev .dot{color:var(--danger)}
+.chip.indev{background:#B3261E;color:#fff}.chip.indev .dot{color:#fff}
+.acard .v.indev .dot{color:var(--danger)}
 /* without the script: the menu opens as a place on the page, and the controls that need the script are hidden */
 .drawer:target{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 html:not(.js) [data-open="lookpanel"],html:not(.js) label.search,html:not(.js) .filters,html:not(.js) [data-copy]{display:none}

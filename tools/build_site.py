@@ -42,7 +42,7 @@ A = json.loads(scan_words(json.dumps({'apps': _A['APPS'], 'connect': _A['CONNECT
 H = json.loads(scan_words(json.dumps({k: _H[k] for k in ('COMMON', 'TALK_FAMILY', 'FAQ', 'CONNECT_FAQ')}, default=str)))
 for _a in A['apps']:
     if _a['slug'] == SC['old']:
-        _a.update(slug=SC['slug'], name=SC['name'], tagline=SC['tagline'], shots=SC['old'])
+        _a.update(slug=SC['slug'], name=SC['name'], tagline=SC['tagline'], intro=SC['intro'], shots=SC['old'])
 for _g in A['groups']:
     _g[2] = [SC['slug'] if s == SC['old'] else s for s in _g[2]]
 if SC['old'] in H['FAQ']:
@@ -370,7 +370,7 @@ def acard(href, slug, name, tag, colour, meta, kind='ok'):
 def tile(slug):
     if slug in DEV:
         c = DEV[slug]
-        return acard('/apps/' + slug, slug, c['name'], c['tag'], c['colour'], 'In development', 'dev')
+        return acard('/apps/' + slug, slug, c['name'], c['tag'], c['colour'], 'In development', 'indev')
     if slug in C['COMING']:
         c = C['COMING'][slug]
         return acard('/apps/' + slug if c['family'] else '/' + slug, slug, c['name'], c['tag'], c['colour'], 'Coming later', 'later')
@@ -666,7 +666,7 @@ def app_page(a):
 {banner}<nav class="crumbs" aria-label="Breadcrumb"><a href="#/apps">Plenty Apps</a><span aria-hidden="true">›</span><span>{esc(group)}</span></nav>
 <div class="apptitle">{ai(slug, 'xl', name + ' icon')}<div><h1>{esc(name)}</h1></div></div>
 <p class="tag">{esc(a['tagline'])}</p>
-<div class="chips" style="margin-bottom:20px">{'<span class="chip dev"><span class="dot"></span>Redesign in development</span>' if redesign else ''}{relchip}<span class="chip">Version {esc(v)}</span>{'<span class="chip warn">Older code, moving to Rust later</span>' if kind == 'old' else ''}</div>
+<div class="chips" style="margin-bottom:20px">{'<span class="chip indev"><span class="dot"></span>Redesign in development</span>' if redesign else ''}{relchip}<span class="chip">Version {esc(v)}</span>{'<span class="chip warn">Older code, moving to Rust later</span>' if kind == 'old' else ''}</div>
 <p class="intro">{inline(a['intro'])}</p>
 <div class="btns" style="margin-top:28px"><a class="btn main lg" href="#install-apps-{repo}" data-fdroid="{fdroid_link('apps')}">{FDROID} Get it on F-Droid</a><a class="btn" href="{GH}/{repo}">{ic('github')} Source code</a><a class="btn ghost" href="{GH}/{repo}/releases">What's new</a></div>
 {trust_line(['No account', 'No ads or tracking', 'Works offline', 'Open source'])}
@@ -730,7 +730,7 @@ def developing_page(slug):
     body = '''<div class="apphero" style="--c:%s"><div class="wrap"><div>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="#/apps">Plenty Apps</a><span aria-hidden="true">›</span><span>%s</span></nav>
 <div class="apptitle">%s<div><h1>%s</h1></div></div><p class="tag">%s</p>
-<div class="chips" style="margin-bottom:20px"><span class="chip dev"><span class="dot"></span>In development</span><span class="chip">%s</span></div>
+<div class="chips" style="margin-bottom:20px"><span class="chip indev"><span class="dot"></span>In development</span><span class="chip">%s</span></div>
 <p class="intro">%s</p><p class="quiet" style="max-width:38rem">It isn't out yet. When it is, it comes from the Plenty Apps F-Droid repo like the rest of the family, signed with the same key, and it'll be announced on the <a href="#/news">News page</a>.</p>
 <div class="btns" style="margin-top:24px"><a class="btn" href="#/apps">Browse the apps</a><a class="btn ghost" href="#/development#roadmap">See what's coming</a></div></div>
 %s</div></div>

@@ -246,6 +246,7 @@ DEVELOPING = {
 # redesigned to scan paper as well as codes. Its page moved from /apps/code-scanner/ to /apps/scan/ (a 301 in MOVED).
 # F-Droid keeps the name Plenty Code Scanner until the redesign is released.
 SCAN = dict(old='code-scanner', slug='scan', name='Plenty Scan', tagline='Scan paper and codes, and make codes of your own.',
+    intro='Plenty Scan (Scan on your home screen) reads barcodes, QR codes and NFC tags on the phone, says plainly what each one is, and makes and designs codes of your own. Links never open by themselves, and every online look-up is off until you turn it on.',
     redesign='Plenty Scan is the new name for Plenty Code Scanner, and it\'s being redesigned with new features: it will scan paper as well as codes, opening straight on the camera and telling a page from a code by itself. Until the redesign is out, F-Droid still lists it as Plenty Code Scanner, and everything it does today stays.')
 
 # Other words people might type in an address, for the "Were you looking for…?" list on the not-found page: an old

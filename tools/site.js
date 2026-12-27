@@ -91,6 +91,8 @@ if(nfall&&nfl){
       if(k===w)v=3;else if(w.length>2&&(k.indexOf(w)===0||w.indexOf(k)===0)&&k.length>2)v=2;else if(w.length>3&&near(w,k)<=(w.length>6?2:1))v=1.5;if(v>best)best=v});s+=best});
     if(s>0)scored.push({a:a,s:s-idx/1e4})});
   scored.sort(function(x,y){return y.s-x.s});
+  /* only the close ones: at least half as good a match as the best */
+  if(scored.length)scored=scored.filter(function(x){return x.s>=scored[0].s/2});
   scored.slice(0,4).forEach(function(x){var li=d.createElement("li"),a=d.createElement("a");a.href=x.a.getAttribute("href");
     var b=d.createElement("b");b.textContent=x.a.textContent;var sp=d.createElement("span");sp.textContent="plentysoftware.org"+x.a.getAttribute("href");
     a.append(b,sp);li.append(a);nfl.append(li)});
