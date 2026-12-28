@@ -801,7 +801,7 @@ def flow_page():
     ipad = ''
     if os.path.exists(os.path.join(OUT, 'img', 'shots', 'flow', 'ipad.webp')):
         ipad = '''<div class="wrap section tight"><div class="head reveal"><span class="kicker">iPad</span><h2>%s</h2><p class="lede">%s</p></div>
-<figure class="reveal" style="margin:0"><img src="/img/shots/flow/ipad.webp" srcset="/img/shots/flow/ipad-760.webp 760w, /img/shots/flow/ipad.webp 1200w" sizes="(max-width:1240px) 92vw, 1160px" width="1200" height="834" alt="%s" loading="lazy" decoding="async" style="display:block;width:100%%;height:auto;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow)">
+<figure class="reveal" style="margin:0"><img src="/img/shots/flow/ipad.webp" srcset="/img/shots/flow/ipad-760.webp 760w, /img/shots/flow/ipad.webp 1200w" sizes="(max-width:1240px) 92vw, 1160px" width="1200" height="900" alt="%s" loading="lazy" decoding="async" style="display:block;width:100%%;height:auto;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow)">
 <figcaption class="small quiet center" style="margin-top:14px">%s</figcaption></figure></div>''' % (
             nb(f['ipad'][0]), esc(f['ipad'][1]), esc(f['ipad'][2]), esc(f['ipad'][3]))
     steps = ''.join('<li><div>%s</div></li>' % inline(x) for x in f['install'])

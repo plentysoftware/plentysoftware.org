@@ -954,5 +954,71 @@
     "kind": "design"
    }
   ]
+ },
+ "flow": {
+  "label": "",
+  "max": 10,
+  "shots": [
+   {
+    "file": "home.webp",
+    "caption": "Home",
+    "alt": "Home: a welcome for Sam, and today's and tomorrow's classes with a play button on each.",
+    "kind": "design"
+   },
+   {
+    "file": "flows.webp",
+    "caption": "Flows",
+    "alt": "The list of flows, each with its length, level, parts and when it was last taught.",
+    "kind": "design"
+   },
+   {
+    "file": "flow.webp",
+    "caption": "A flow",
+    "alt": "A reformer flow: its studio, time, spring changes, props and the note from last time.",
+    "kind": "design"
+   },
+   {
+    "file": "block.webp",
+    "caption": "Blocks and springs",
+    "alt": "A saved block of three standing movements, with springs as coloured dots and easier and harder options.",
+    "kind": "design"
+   },
+   {
+    "file": "checks.webp",
+    "caption": "Checks",
+    "alt": "Checks on a flow: time, spring changes, the warm-up and cool-down, spine movement and the whole body.",
+    "kind": "design"
+   },
+   {
+    "file": "play.webp",
+    "caption": "Play",
+    "alt": "Teaching with Play: one movement at a time, with its timer, springs and what's next.",
+    "kind": "design"
+   },
+   {
+    "file": "week.webp",
+    "caption": "Calendar",
+    "alt": "A week of shifts on the calendar, with a flow planned for each class.",
+    "kind": "design"
+   },
+   {
+    "file": "movement.webp",
+    "caption": "A movement",
+    "alt": "Mermaid in the library: its drawing, your notes and the muscles it works.",
+    "kind": "design"
+   },
+   {
+    "file": "sheet.webp",
+    "caption": "Run sheet",
+    "alt": "The run sheet: the whole flow on one page, with springs and spring changes marked.",
+    "kind": "design"
+   },
+   {
+    "file": "dark.webp",
+    "caption": "Dark look",
+    "alt": "Home in the dark look at night.",
+    "kind": "design"
+   }
+  ]
  }
 }

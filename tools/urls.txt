@@ -404,6 +404,7 @@
 /og/apps/wallet.jpg
 /og/apps/warranty.jpg
 /og/apps/watch.jpg
+/og/apps/flow.jpg
 /og/apps/weather.jpg
 /img/plenty-fdroid-qr.svg
 /img/price-tracker-fdroid-qr.svg

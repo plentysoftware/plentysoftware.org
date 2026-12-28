@@ -155,7 +155,7 @@ FLOW = dict(name='Plenty Flow', colour='#1F5E8C', tag='Breathe in, plan out.', v
         (['checks', 'movement'], 'Check', 'See what the class adds up to',
          'While you plan, Flow adds up the time in each part and counts the spring changes, and looks at muscle balance, spine movement and props.',
          ['**Time for each part,** and the whole class against its length.', '**Spring changes** counted against what the class type allows.', '**A nudge for variety** when the same movements keep coming up at a studio.']),
-        (['play', 'calendar'], 'Teach', 'Teach from your phone',
+        (['play', 'week'], 'Teach', 'Teach from your phone',
          'Play shows one movement at a time with its timer, springs and what\'s next. Your week of shifts is on the calendar, with a flow planned for each class.',
          ['**A buzz at 30 seconds left** and when time\'s up, and a chime if you like. The screen stays awake.', '**Tick movements off** as you go, then note how it went.', '**Your roster,** with cover, cancellations and reminders.']),
     ],
