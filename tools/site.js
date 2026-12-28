@@ -79,7 +79,7 @@ if(ds)ds.addEventListener("input",function(){
 var nfall=d.getElementById("nfall"),nfl=d.getElementById("nflist");
 if(nfall&&nfl){
   var asked=location.pathname+" "+location.hash;try{asked=decodeURIComponent(asked)}catch(x){}
-  var ask=asked.toLowerCase().replace(/\.html?$/,"").split(/[^a-z0-9]+/).filter(function(w){return w.length>1&&["www","html","index","plenty","org","plentysoftware","the","and","app","apps","page"].indexOf(w)<0});
+  var ask=asked.toLowerCase().replace(/\.html?$/,"").split(/[^a-z0-9]+/).filter(function(w){return w.length>1&&["www","html","index","plenty","org","plentysoftware","the","and","app","apps","page","no","not","such","of","to","in","on","my","is","it","for","you","your","with","this","that"].indexOf(w)<0});
   var joined=[];for(var j=0;j+1<ask.length;j++)joined.push(ask[j]+" "+ask[j+1]);
   function near(a,b){if(Math.abs(a.length-b.length)>2)return 9;var p=[],i,k;for(k=0;k<=b.length;k++)p[k]=k;
     for(i=1;i<=a.length;i++){var c=[i];for(k=1;k<=b.length;k++)c[k]=Math.min(p[k]+1,c[k-1]+1,p[k-1]+(a[i-1]===b[k-1]?0:1));p=c}return p[b.length]}

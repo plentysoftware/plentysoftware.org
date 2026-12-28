@@ -683,7 +683,7 @@ def app_page(a):
 </div>
 {hero_duo(slug, name, colour)}
 </div></div>
-<div class="wrap">{redesign}<dl class="facts reveal"><div><dt>Version</dt><dd>{esc(v)} · {rel_word(slug).lower()}</dd></div><div><dt>Built with</dt><dd>{esc(lang)}</dd></div><div><dt>Android</dt><dd>8 and newer, no Google services</dd></div><div><dt>Licence</dt><dd>{esc(a.get('licence', 'GPL-3.0-or-later'))}</dd></div><div><dt>App ID</dt><dd class="mono">{esc(a['id'])}</dd></div><div><dt>Group</dt><dd>{esc(group)}</dd></div></dl></div>
+<div class="wrap">{redesign}<dl class="facts reveal"><div><dt>Version</dt><dd>{esc(v)} · {rel_word(slug).lower()}</dd></div><div><dt>Built with</dt><dd class="w">{esc(lang)}</dd></div><div><dt>Android</dt><dd class="w">8 and newer, no Google services</dd></div><div><dt>Licence</dt><dd>{esc(a.get('licence', 'GPL-3.0-or-later'))}</dd></div><div><dt>App ID</dt><dd class="mono">{esc(a['id'])}</dd></div><div><dt>Group</dt><dd class="w">{esc(group)}</dd></div></dl></div>
 <div class="wrap section tight" style="padding-top:clamp(48px,6vw,80px)">{gallery(slug, name, colour)}</div>
 <div class="wrap section tight"><div class="head reveal"><span class="kicker">Privacy facts</span><h2>What stays, what syncs, what goes&nbsp;online</h2></div>
 <div class="pfacts reveal">
@@ -770,7 +770,7 @@ def brand_page(slug):
 <div class="btns" style="margin-top:28px"><a class="btn main lg" href="#install-%s-%s" data-fdroid="%s">%s Get it on F-Droid</a><a class="btn" href="%s/%s">%s GitHub</a></div>
 %s</div>
 %s</div></div>
-<div class="wrap"><dl class="facts four reveal"><div><dt>Version</dt><dd>%s</dd></div><div><dt>Made by</dt><dd>Plenty Software</dd></div><div><dt>Android</dt><dd>8 and newer, no Google services</dd></div><div><dt>Licence</dt><dd>GPL-3.0-or-later</dd></div></dl></div>%s
+<div class="wrap"><dl class="facts four reveal"><div><dt>Version</dt><dd>%s</dd></div><div><dt>Made by</dt><dd>Plenty Software</dd></div><div><dt>Android</dt><dd class="w">8 and newer, no Google services</dd></div><div><dt>Licence</dt><dd>GPL-3.0-or-later</dd></div></dl></div>%s
 <div class="wrap section tight" style="padding-top:clamp(48px,6vw,80px)">%s</div>%s
 <div class="wrap section tight"><div class="head"><span class="kicker">What's in it</span><h2>Made for how you really&nbsp;use&nbsp;it</h2></div><div class="masonry">%s</div><p class="small quiet" style="margin-top:16px">%s</p></div>
 <div class="wrap section tight">%s</div>
@@ -819,7 +819,7 @@ def flow_page():
 <div class="btns" style="margin-top:28px"><a class="btn main lg" href="#get-it">{ic('download')} How to get it</a><a class="btn" href="{gh}">{ic('github')} Source code</a><a class="btn ghost" href="{gh}/releases">What's new</a></div>
 {trust_line(['No account', 'No ads or tracking', 'Works offline', 'Open source'])}</div>
 {hero_duo(slug, name, colour)}</div></div>
-<div class="wrap"><dl class="facts reveal"><div><dt>Version</dt><dd>{esc(v)} · {rel.lower()}</dd></div><div><dt>Released</dt><dd>{esc(f['released'])}</dd></div><div><dt>Made by</dt><dd>Plenty Software</dd></div><div><dt>iPhone and iPad</dt><dd>iOS and iPadOS 15 or newer</dd></div><div><dt>Licence</dt><dd>GPL-3.0-or-later</dd></div><div><dt>App ID</dt><dd class="mono">{esc(f['id'])}</dd></div></dl></div>
+<div class="wrap"><dl class="facts reveal"><div><dt>Version</dt><dd>{esc(v)} · {rel.lower()}</dd></div><div><dt>Released</dt><dd>{esc(f['released'])}</dd></div><div><dt>Made by</dt><dd>Plenty Software</dd></div><div><dt>iPhone and iPad</dt><dd class="w">iOS and iPadOS 15 or newer</dd></div><div><dt>Licence</dt><dd>GPL-3.0-or-later</dd></div><div><dt>App ID</dt><dd class="mono">{esc(f['id'])}</dd></div></dl></div>
 <div class="wrap section tight" style="padding-top:clamp(48px,6vw,80px)">{gallery(slug, name, colour)}</div>
 <div class="wrap section tight"><div class="head center reveal"><span class="kicker">A class, start to finish</span><h2>From a blank page to the end of&nbsp;class</h2><p class="lede">{esc(f['walk_intro'])}</p></div>{walks}</div>
 {ipad}

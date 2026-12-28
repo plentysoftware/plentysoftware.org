@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
 """Finds words that run past their box, on every built page, at each width.
 
-    python3 tools/overflow_check.py [public] [WIDTHS…]        (default widths: 1440 1024 768 390)
+    python3 tools/overflow_check.py [public] [WIDTHS…]        (default widths: 1440 1024 768 390 360)
 
 How: a small check page opens the built pages in frames at the full window width, measures each one, and posts what it
 found to a listener on this computer (127.0.0.1 only). Headless Firefox opens the check page, a few pages at a time,
 once per width. Needs Firefox. One Firefox at a time; where `sensors` exists it waits while the processor is at 70 C or more.
 Rules: (1) anything wider than the page; (2) text whose line runs past the nearest box around it (a card, chip, button,
 or a container that clips); (3) diagram labels that run past the box they sit in; (4) boxes whose content is wider than
-they are and can't scroll. Every folded answer is opened, and each feature pop-up is opened and measured too.
+they are and can't scroll; (5) short values that break onto a second line: a fact's value (unless it's marked as a
+phrase, class w), a chip, or an app card's version line. Every folded answer is opened, and each feature pop-up is opened and measured too.
 Exit code 1 if anything is found, or if a page couldn't be measured.
 """
 import functools, http.server, json, os, re, shutil, subprocess, sys, tempfile, threading, time
 
 args = sys.argv[1:]
 ROOT = os.path.abspath(args.pop(0) if args and not args[0].isdigit() else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public'))
-widths = [int(w) for w in args] or [1440, 1024, 768, 390]
+widths = [int(w) for w in args] or [1440, 1024, 768, 390, 360]
 BATCH = 12
 pages = []
 for d, _, files in os.walk(ROOT):
@@ -73,6 +74,14 @@ function measure(route,scope){
     svg.querySelectorAll("rect").forEach(function(rc){var r=rc.getBoundingClientRect();if(tr.left>=r.left-1&&tr.top>=r.top-1&&tr.top<=r.bottom&&tr.left<=r.right&&(!best||r.width*r.height<best.width*best.height))best=r});
     var sr=svg.getBoundingClientRect(),lim=best?best.right-3:sr.right;
     if(tr.right>lim+0.5)add(route,"diagram label past its box",svg.parentElement,t.textContent,tr.right-lim)});
+  /* (5) short values on two lines: the middle of each piece of text, grouped into lines */
+  scope.querySelectorAll(".facts dd:not(.w),.chip,.acard .v").forEach(function(el){
+    var cs=getComputedStyle(el);if(cs.display==="none"||!el.textContent.trim()||!el.getBoundingClientRect().width)return;
+    var fs=parseFloat(cs.fontSize)||16,r2=d.createRange(),mids=[];r2.selectNodeContents(el);
+    [].forEach.call(r2.getClientRects(),function(t){if(t.width>=1&&t.height>=fs*0.6)mids.push((t.top+t.bottom)/2)});
+    mids.sort(function(a,b){return a-b});var lines=mids.length?1:0;
+    for(var i=1;i<mids.length;i++)if(mids[i]-mids[i-1]>fs*0.8)lines++;
+    if(lines>1)add(route,"short value on two lines",el,el.textContent.trim(),lines)});
 }
 d.querySelectorAll(".reveal").forEach(function(r){r.classList.add("in")});
 d.querySelectorAll("details").forEach(function(x){x.open=true});

@@ -3,7 +3,7 @@ name: Preview
 # (plentysoftware-org-preview) at https://preview.plentysoftware.org, so a change can be looked at before it is merged.
 # It never touches the live site: that is only ever published by deploy.yml, from main.
 # Runs on a push to a branch named redesign-… or preview-…, or by hand on any branch but main. After publishing, it also
-# checks every colour pair (tools/contrast.py) and every page at four widths for words that run over (tools/overflow_check.py,
+# checks every colour pair (tools/contrast.py) and every page at five widths for words that run over, and short values that wrap (tools/overflow_check.py,
 # in headless Firefox): the run fails if either finds anything, so one run shows every fault.
 # The preview tells search engines not to list it. If plenty-fdroid has a branch of the same name, its words are used,
 # so changes in both repos can be tried together.
@@ -83,7 +83,7 @@ jobs:
       - name: Colour contrast (tools/contrast.py)
         if: ${{ !cancelled() }}
         run: test ! -e contrast-failed
-      - name: Words that run over, at 1440, 1024, 768 and 390 px (tools/overflow_check.py)
+      - name: Words that run over, and short values that wrap, at 1440, 1024, 768, 390 and 360 px (tools/overflow_check.py)
         if: ${{ !cancelled() }}
         run: |
           firefox --version
