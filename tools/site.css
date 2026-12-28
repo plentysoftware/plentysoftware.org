@@ -242,10 +242,10 @@ button.dev:hover{transform:translateY(-8px)}
 .group h3{font:700 1.4rem/1.15 var(--display);letter-spacing:-.02em;margin-bottom:4px}
 .group>p{color:var(--quiet);margin-bottom:18px;font-size:.95rem}
 .iconrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}
-@media (max-width:420px){.iconrow{grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:2px}.iconrow a{padding:10px 0 8px;font-size:.72rem;min-width:0;hyphens:auto}}
 .iconrow a{display:grid;justify-items:center;gap:8px;padding:12px 4px 10px;border-radius:18px;text-decoration:none;color:var(--text);font:600 .8rem/1.2 var(--font);text-align:center;transition:background .15s,transform .2s var(--ease)}
 .iconrow a:hover{background:var(--surf-2);transform:translateY(-3px)}
 .iconrow .ai{width:52px;height:52px}
+@media (max-width:420px){.iconrow{grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:2px}.iconrow a{padding:10px 0 8px;font-size:.72rem;min-width:0;hyphens:auto}}
 
 /* spotlight rows */
 .spot{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center;padding:clamp(28px,4vw,56px) 0}
