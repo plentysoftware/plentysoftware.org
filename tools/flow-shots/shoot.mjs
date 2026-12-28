@@ -32,18 +32,18 @@ const legs = {
   notes: 'Keep the standing block moving: no spring change between lunge, skater and side splits.',
   groups: [{ id: 'g_stand', name: 'Standing legs trio', block: 'b_stand' }],
   segments: [
-    { id: 's1', name: 'Warm-up', role: 'warmup', minutes: 5, items: [it('pelvic-lift', 90, '10', [R, B]), it('cat-cow-reformer', 90, '6', [B])] },
-    { id: 's2', name: 'Footwork', role: 'warmup', minutes: 6, items: [it('footwork-series', 240, '10 each', [R, R, R]), it('single-leg-press', 120, '8 each side', [R, B])] },
-    { id: 's3', name: 'Hips & hamstrings', role: 'build', minutes: 6, items: [it('bridging-reformer', 150, '10', [R, B]), it('supine-hamstring-curl-straps', 150, '10', [B])] },
-    { id: 's4', name: 'Standing & kneeling legs', role: 'build', minutes: 8, bothSides: true, items: [
-      it('standing-lunge', 150, '8 each side', [B], { group: 'g_stand', options: [{ id: 'o1', kind: 'regression', title: 'Hands on the footbar' }, { id: 'o2', kind: 'progression', title: 'Add a pulse at the bottom' }] }),
-      it('skater', 150, '10 each side', [B], { group: 'g_stand' }),
-      it('side-splits', 150, '8', [B], { group: 'g_stand', layers: [{ text: 'Arms reach out to the sides' }] })] },
-    { id: 's5', name: 'Arms & back', role: 'build', minutes: 9, items: [it('kneeling-chest-press', 150, '10', [B]), it('rowing-front', 150, '8', [Y]), it('swan-long-box', 150, '6', [B])] },
-    { id: 's6', name: 'Core', role: 'peak', minutes: 9, items: [it('hundred-reformer', 120, '100 breaths', [B]), it('short-box-round-back', 150, '6', [B]), it('reformer-plank', 120, '3 × 30 s', [B, Y])] },
-    { id: 's7', name: 'Cool-down', role: 'cooldown', minutes: 7, items: [it('mermaid', 180, '4 each side', [B]), it('kneeling-lunge-stretch', 150, '45 s each side', [B])] },
+    { id: 's1', name: 'Warm-up', role: 'warmup', minutes: 3, items: [it('pelvic-lift', 150, '10', [R, R, B])] },
+    { id: 's2', name: 'Footwork', role: 'warmup', minutes: 8, items: [it('footwork-series', 300, '10 each', [R, R, B]), it('single-leg-press', 120, '8 each side', [R, R, B])] },
+    { id: 's3', name: 'Hips & hamstrings', role: 'build', minutes: 7, items: [it('bridging-reformer', 180, '10', [R, R, B]), it('supine-hamstring-curl-straps', 180, '10', [B])] },
+    { id: 's4', name: 'Standing & kneeling legs', role: 'build', minutes: 11, bothSides: true, items: [
+      it('standing-lunge', 100, '8 each side', [B], { group: 'g_stand', options: [{ id: 'o1', kind: 'regression', title: 'Hands on the footbar' }, { id: 'o2', kind: 'progression', title: 'Add a pulse at the bottom' }] }),
+      it('skater', 100, '10 each side', [B], { group: 'g_stand' }),
+      it('side-splits', 100, '8', [B], { group: 'g_stand', layers: [{ text: 'Arms reach out to the sides' }] })] },
+    { id: 's5', name: 'Arms & back', role: 'build', minutes: 7, items: [it('kneeling-chest-press', 180, '10', [B]), it('swan-long-box', 180, '6', [B])] },
+    { id: 's6', name: 'Core', role: 'peak', minutes: 6, items: [it('hundred-reformer', 150, '100 breaths', [B]), it('short-box-round-back', 150, '6', [B])] },
+    { id: 's7', name: 'Cool-down', role: 'cooldown', minutes: 5, items: [it('mermaid', 180, '4 each side', [B]), it('kneeling-lunge-stretch', 120, '45 s each side', [B])] },
   ],
-  reviews: [{ at: '2026-11-11T21:00:00.000Z', worked: 'The standing legs trio ran with no spring changes and kept everyone moving.', change: 'Give the cool-down the full seven minutes.', studioName: 'Harbour Street Studio' }],
+  reviews: [{ at: '2026-11-11T21:00:00.000Z', worked: 'The standing legs trio ran with no spring changes and kept everyone moving.', change: 'Give the cool-down the full five minutes.', studioName: 'Harbour Street Studio' }],
   createdAt: at('2026-10-20'), updatedAt: at('2026-11-12'),
 };
 const fit = {
@@ -79,7 +79,7 @@ const slow = {
 const slot = (id, start, lengthMin, more = {}) => ({ id, start, lengthMin, ...more });
 const shift = (id, date, name, studioId, slots, more = {}) => ({ id, date, name, studioId, slots, updatedAt: at(date), ...more });
 const taught = (id, d, c, slugs) => ({ id, classId: c.id, title: c.title, at: `${d}T20:00:00.000Z`, studioId: c.studioId, studioName: c.studioId === 'st_hall' ? 'Northside Hall' : 'Harbour Street Studio', minutes: c.lengthMin, slugs });
-const legSlugs = legs.segments.flatMap((s) => s.items.map((i) => i.slug));
+const legSlugs = ['standing-lunge', 'skater', 'side-splits'];
 const DATA = {
   v: 2,
   settings: { welcomed: true, deviceName: 'Sam', seenVersion: '0.8.0', opening: false, holidays: false, theme: process.env.THEME || 'light', accent: 'blue', usualStudio: 'st_harbour',
@@ -150,20 +150,21 @@ const PHONE = { width: 390, height: 844 };
     await tab(page, 'Flows'); await tab(page, 'Flows'); await tap(page, 'Reformer Flow · Strong legs');
     await page.getByLabel('Play this flow').first().click(); await settle(page);
     await shot(page, '06-play-start');
-    for (const t of ['Start', 'Begin', 'Go']) { const b = page.getByRole('button', { name: t, exact: true }); if (await b.count()) { await b.first().click(); break; } }
+    await page.getByRole('button', { name: /^Start/ }).first().click(); await settle(page);
     await page.clock.runFor(42000).catch(() => {});
     await shot(page, '06-play');
     await page.keyboard.press('Escape').catch(() => {});
   });
   await page.reload(); await settle(page);
   await step('calendar', async () => { await tab(page, 'Calendar'); await shot(page, '07-calendar'); });
-  await step('shift', async () => { await tap(page, 'Wednesday mornings'); await shot(page, '08-shift'); });
+  await step('week', async () => { await page.getByRole('button', { name: 'Week', exact: true }).first().click(); await settle(page); await shot(page, '07-week'); });
+  await step('shift', async () => { await page.locator(':text("Wednesday mornings"):visible').first().click(); await settle(page); await shot(page, '08-shift'); });
   await step('movements', async () => { await tab(page, 'Movements'); await shot(page, '09-movements'); });
   await step('movement', async () => { await tap(page, 'Mermaid', true); await shot(page, '10-movement'); });
   await step('studios', async () => { await tab(page, 'More'); await shot(page, '11-more'); await tap(page, 'My studios'); await shot(page, '12-studios'); await tap(page, 'Harbour Street Studio'); await shot(page, '13-studio'); });
   await step('settings', async () => { await tab(page, 'More'); await tab(page, 'More'); await tap(page, 'Settings', true); await shot(page, '14-settings'); });
   await step('look', async () => { await tap(page, 'Look and colours'); await shot(page, '15-look'); });
-  await step('blocks', async () => { await tab(page, 'Movements'); await tab(page, 'Movements'); await tap(page, 'Blocks', true); await shot(page, '16-blocks'); });
+  await step('blocks', async () => { await tab(page, 'Movements'); await tab(page, 'Movements'); await page.getByRole('button', { name: /^Blocks/ }).first().click(); await settle(page); await shot(page, '16-blocks'); await tap(page, 'Standing legs trio'); await shot(page, '16-block'); });
   await step('sheet', async () => { await tab(page, 'Flows'); await tab(page, 'Flows'); await tap(page, 'Reformer Flow · Strong legs'); await page.getByRole('button', { name: 'Settings', exact: true }).first().click(); await settle(page); await shot(page, '17-flow-settings'); await tap(page, 'Run sheet'); await shot(page, '18-run-sheet'); });
 }
 {
@@ -172,7 +173,7 @@ const PHONE = { width: 390, height: 844 };
   await step('dark-flow', async () => { await tab(page, 'Flows'); await tap(page, 'Reformer Flow · Strong legs'); await shot(page, '20-flow-dark'); });
 }
 {
-  const { page } = await open({ width: 1180, height: 820 });
+  const { page } = await open({ width: 1366, height: 1024 });
   await step('ipad-flow', async () => { await page.locator('.sidebar button', { hasText: 'Flows' }).first().click(); await settle(page); await tap(page, 'Reformer Flow · Strong legs'); await shot(page, '21-ipad-flow'); });
   await step('ipad-movements', async () => { await page.locator('.sidebar button', { hasText: 'Movements' }).first().click(); await settle(page); await tap(page, 'Mermaid', true); await shot(page, '22-ipad-movements'); });
   await step('ipad-calendar', async () => { await page.locator('.sidebar button', { hasText: 'Calendar' }).first().click(); await settle(page); await shot(page, '23-ipad-calendar'); });
