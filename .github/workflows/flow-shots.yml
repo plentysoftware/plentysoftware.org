@@ -1,0 +1,71 @@
+name: Plenty Flow pictures
+# Makes the pictures for the Plenty Flow page (/flow/) from the app itself: it checks out Plenty Flow read-only at its
+# release tag, builds it as its BUILD.md says, serves it, and opens it in a browser at an iPhone's size (and an iPad's)
+# with made-up data only (tools/flow-shots/shoot.mjs). It also draws the link-preview cards that changed (tools/og.py).
+# Nothing is published: the pictures are kept as a run artifact, looked at by eye, and committed by hand.
+# Runs by hand, or when its own files change on a branch.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Plenty Flow release tag to build
+        default: v0.8.0
+  push:
+    branches: ['preview-**']
+    paths: ['.github/workflows/flow-shots.yml', 'tools/flow-shots/**']
+permissions:
+  contents: read
+concurrency:
+  group: flow-shots-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: site
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: d-plenty/Plentyflowpilates
+          ref: ${{ inputs.tag || 'v0.8.0' }}
+          path: flow
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: plentysoftware/plenty-fdroid
+          path: plenty-fdroid
+          sparse-checkout: tools
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Build Plenty Flow (BUILD.md)
+        working-directory: flow
+        run: |
+          npm ci
+          npm run build
+      - name: Playwright, kept apart from the app
+        run: |
+          mkdir pw && cd pw && npm init -y >/dev/null && npm install --no-audit --no-fund playwright
+          npx playwright install --with-deps webkit chromium
+          cp ../site/tools/flow-shots/shoot.mjs .
+      - name: Take the pictures (made-up data only)
+        run: |
+          (cd flow && npx vite preview --port 4173 --strictPort --host 127.0.0.1 > ../preview.log 2>&1 &)
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          cd pw
+          node shoot.mjs http://127.0.0.1:4173/ "$GITHUB_WORKSPACE/flow" "$GITHUB_WORKSPACE/out/png" || ENGINE=chromium node shoot.mjs http://127.0.0.1:4173/ "$GITHUB_WORKSPACE/flow" "$GITHUB_WORKSPACE/out/png"
+      - name: The site's sizes, and the link-preview cards
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 site/tools/flow-shots/convert.py out/png out/webp
+          cd site && python3 tools/og.py --fdroid ../plenty-fdroid apps apps/flow && mkdir -p ../out/og && cp public/og/apps.jpg ../out/og/ && cp public/og/apps/flow.jpg ../out/og/flow.jpg
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: ${{ !cancelled() }}
+        with:
+          name: flow-pictures
+          path: out
+          retention-days: 7

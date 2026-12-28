@@ -48,6 +48,7 @@ for _g in A['groups']:
 if SC['old'] in H['FAQ']:
     H['FAQ'][SC['slug']] = H['FAQ'].pop(SC['old'])
 DEV = C['DEVELOPING']  # the new apps in development: a page and a card each, no APK yet
+FLOW = C['FLOW']  # Plenty Flow, the Pilates app for iPhone and iPad: its own repo, its own look, its page at /flow/
 SHARED_BUILT_WITH = json.loads(json.dumps(_A.get('SHARED_BUILT_WITH', []), default=str))
 APPS = A['apps']; BY = {a['slug']: a for a in APPS}
 CONNECT = A['connect']
@@ -123,10 +124,10 @@ JS = open(p('site.js')).read()
 # every logo is a file: /img/logo/<slug>.webp (168 px), or an SVG in /brand for the apps that are coming later
 ICON_CSS = []
 LOGO_SLUGS = [a['slug'] for a in APPS] + ['connect', 'restock', 'refuel', 'little-joey', 'software', 'plenty-apps']
-SVG_LOGOS = set(C['COMING']) | set(DEV) | {SC['slug']}  # these logos are SVGs in /brand, from their design pages
+SVG_LOGOS = set(C['COMING']) | set(DEV) | {SC['slug'], 'flow'}  # these logos are SVGs in /brand, from their design pages
 def logo_uri(slug):
     return '/brand/%s.svg' % slug if slug in SVG_LOGOS else '/img/logo/%s.webp' % slug
-for slug in LOGO_SLUGS + list(C['COMING']) + list(DEV):
+for slug in LOGO_SLUGS + list(C['COMING']) + list(DEV) + ['flow']:
     if not os.path.exists(os.path.join(OUT, logo_uri(slug).lstrip('/'))):
         sys.exit('no logo for %s: add %s' % (slug, 'public' + logo_uri(slug)))
     ICON_CSS.append('.i-%s{background-image:url(%s)}' % (slug, logo_uri(slug)))
@@ -220,7 +221,7 @@ def shots(slug):
     sd = BY[slug].get('shots', slug) if slug in BY else slug  # Scan's pictures are still in code-scanner/
     m = MAN.get(sd) or {}
     res = []
-    for s in m.get('shots', [])[:5]:
+    for s in m.get('shots', [])[:m.get('max', 5)]:
         n = s['file'].split('.')[0]; src = '/img/shots/%s/%s.webp' % (sd, n)
         if os.path.exists(os.path.join(OUT, src.lstrip('/'))):
             big = src[:-5] + '-756.webp'
@@ -418,7 +419,7 @@ def home():
  <div>
   <div class="herobrand"><img src="{SOFTWARE_SVG}" alt="The Plenty Software logo: a tree drawn like a network, inside a shield" width="104" height="104"><span>Plenty Software</span></div>
   <h1>Everyday apps that <em>stay&nbsp;yours.</em></h1>
-  <p class="lede">{n_apps} free, open-source apps for your calls, texts, calendar, notes, photos, music and more, with {len(DEV)} more in development. They all look and work the same way, and your things stay on your&nbsp;phone.</p>
+  <p class="lede">{n_apps} free, open-source apps, with {len(DEV)} more in development. They all look and work the same way, and your things stay on your phone and on your&nbsp;server.</p>
   <div class="btns"><a class="btn main lg" href="#/download">{FDROID} Get it on F-Droid</a><a class="btn ghost lg" href="#/apps">Browse Plenty Apps {ic('arrow', 'arr')}</a></div>
   <div class="promise-line"><span>{ic('check')} No account</span><span>{ic('check')} No ads</span><span>{ic('check')} No tracking</span><span>{ic('check')} No Google services needed</span></div>
  </div></div>
@@ -444,7 +445,7 @@ def home():
   <div class="vis looks seven">{looks}</div></div>
 </div></div>
 
-<div class="band"><div class="wrap section">{BETA_NOTE}<div class="cat-head reveal"><div class="head" style="margin:0"><span class="kicker">{ai('plenty-apps', 's')} Plenty Apps</span><h2>{n_all} apps, one&nbsp;look</h2><p class="lede">The same look and feel, with a simple, familiar design across every app. Start with one, or use them&nbsp;all.</p></div>
+<div class="band"><div class="wrap section">{BETA_NOTE}<div class="cat-head reveal"><div class="head" style="margin:0"><span class="kicker">{ai('plenty-apps', 's')} Plenty Apps</span><h2>{n_all} apps, one&nbsp;look</h2><p class="lede">The same look and feel, with a simple, familiar design across every&nbsp;app.</p></div>
 <a class="btn" href="#/apps">See all {n_all} apps {ic('arrow', 'arr')}</a></div>
 <div class="groups stagger" style="margin-top:36px">{groups}</div></div></div>
 
@@ -472,9 +473,14 @@ def home():
  {acard('/restock', 'restock', 'Restock', 'Half price? Prove it. Watches Coles, Woolworths and Aldi, and tells you when a special is real.', '#1E7A4F', rel_word('restock', C['BRANDS']['restock']['version']))}
  {acard('/little-joey', 'little-joey', 'Little Joey', 'A baby tracker that stays with your family. Feeds, sleeps and nappies in a tap, made for 3am.', '#B4532F', rel_word('little-joey', C['BRANDS']['little-joey']['version']))}
  {acard('/refuel', 'refuel', 'Plenty Refuel', "The cheapest fuel and the nearest chargers across Australia, from each state's own price scheme.", '#17538A', rel_word('refuel', C['BRANDS']['refuel']['version']) + ' · Australia')}
- {acard('/watch', 'watch', 'Plenty Watch', 'Your own Jellyfin, on phones, tablets and Android TV. Designed, and coming after the other apps.', '#2A3F8F', 'Coming later', 'later')}
 </div>
 <a class="card reveal" href="#/protect" style="margin-top:20px;display:flex;gap:24px;align-items:center;flex-wrap:wrap"><img src="{PROTECT_LOGO}" alt="" width="56" height="56" style="border-radius:16px"><span style="flex:1;min-width:240px"><h3>Privacy Tools: stay safe&nbsp;online</h3><span class="quiet">Privacy and security help in plain English, for people in Australia: where to start, who to call, and what to do first after a data breach, a scam or a hack.</span></span><span class="more" style="margin:0">Learn more {ic('arrow')}</span></a>
+<div class="head center reveal" style="margin-top:clamp(56px,7vw,96px)"><h2>Other apps built by Plenty&nbsp;Software</h2>
+<p class="lede">Two more apps of ours, each with its own repo and its own&nbsp;look.</p></div>
+<div class="appgrid stagger">
+ {acard('/watch', 'watch', 'Plenty Watch', 'Your own Jellyfin, on phones, tablets and Android TV. Designed, and coming after the other apps.', '#2A3F8F', 'Coming later', 'later')}
+ {acard('/flow', 'flow', FLOW['name'], FLOW['card'], FLOW['colour'], '%s · iPhone and iPad' % rel_word('', FLOW['version']))}
+</div>
 </div></div>
 
 <div class="wrap section"><div class="head center reveal"><span class="kicker">{FDROID_K} Get the apps</span><h2>On your phone in three&nbsp;steps</h2><p class="lede">Every Plenty app comes through F-Droid, the free app store for open-source&nbsp;apps.</p></div>
@@ -560,12 +566,16 @@ def apps_page():
             i, nb(title), esc(sub), len(slugs), ''.join(tile(s) for s in slugs))
     cats += '''<div class="cat" data-cat="x"><div class="cat-head"><div><h2>The household server</h2><p>It's optional, and it runs at home. Every app above works without it.</p></div></div>
 <div class="appgrid">%s</div></div>''' % acard('/connect', 'connect', 'Plenty Connect', "Your household's own server, and the app that runs it.", '#13305A', '%s · %s' % (version('connect'), rel_word('connect').lower()))
-    cats += '''<div class="cat" data-cat="y"><div class="cat-head"><div><h2>From Plenty Software, with their own&nbsp;repos</h2><p>They aren't part of Plenty Apps, but they keep the same promises.</p></div></div>
-<div class="appgrid">%s%s%s%s</div></div>''' % (
+    cats += '''<div class="cat" data-cat="y"><div class="cat-head"><div><h2>Made for Australia, and for&nbsp;families</h2><p>They aren't part of Plenty Apps: each has its own repo and its own F-Droid repo, and they keep the same promises.</p></div></div>
+<div class="appgrid">%s%s%s</div></div>''' % (
         acard('/restock', 'restock', 'Restock', 'Half price? Prove it.', '#1E7A4F', '%s · %s' % (version('restock') or C['BRANDS']['restock']['version'], rel_word('restock', C['BRANDS']['restock']['version']).lower())),
         acard('/little-joey', 'little-joey', 'Little Joey', 'A baby tracker that stays with your family.', '#B4532F', '%s · %s' % (version('little-joey') or C['BRANDS']['little-joey']['version'], rel_word('little-joey', C['BRANDS']['little-joey']['version']).lower())),
         acard('/refuel', 'refuel', 'Plenty Refuel', 'Fuel prices and chargers near you.', '#17538A', '%s · %s · Australia' % (version('refuel') or C['BRANDS']['refuel']['version'], rel_word('refuel', C['BRANDS']['refuel']['version']).lower())),
-        acard('/watch', 'watch', 'Plenty Watch', 'Your own Jellyfin, on every screen.', '#2A3F8F', 'Coming later', 'later'))
+    )
+    cats += '''<div class="cat" data-cat="z"><div class="cat-head"><div><h2>Other apps built by Plenty&nbsp;Software</h2><p>Each has its own repo and its own look.</p></div></div>
+<div class="appgrid">%s%s</div></div>''' % (
+        acard('/watch', 'watch', 'Plenty Watch', 'Your own Jellyfin, on every screen.', '#2A3F8F', 'Coming later', 'later'),
+        acard('/flow', 'flow', FLOW['name'], 'A Pilates class planner, for iPhone and iPad.', FLOW['colour'], '%s · %s' % (FLOW['version'], rel_word('', FLOW['version']).lower())))
     body = '''<div class="hero"><div class="wrap one" style="padding-bottom:36px">
 <div>%s<span class="kicker">Plenty Apps</span><h1>Everyday apps that feel&nbsp;familiar.</h1>
 <p class="lede">%d apps for the things you do every day, with %d more in development. They look and work the same way, back up the same way, and can share one server at home. Every app is still in beta (version 0.x): it works, and we're still building and checking&nbsp;it.</p>
@@ -772,6 +782,61 @@ def brand_page(slug):
         esc(version(slug) or b['version']), extra, gal, verdicts, feats, esc(b['note']), install_block(rk, b['repo'], 'Get %s' % b['name']),
         nb('Help with %s' % b['name']), GH, b['repo'], esc(b['name']))
     return section('/' + slug, b['name'], body)
+
+def flow_page():
+    """/flow/: Plenty Flow, the Pilates class planner for iPhone and iPad (content.py FLOW). The same layout as the other
+    apps' pages, with more pictures (tools/shots.json "flow", taken from the app itself with made-up data by
+    .github/workflows/flow-shots.yml), a walk through a class, the iPad, and how to install it while it isn't in the App Store."""
+    f = FLOW
+    slug, name, colour, gh = 'flow', f['name'], f['colour'], f['gh']
+    _, ss = shots(slug)
+    by = {s['cls'].rsplit('-', 1)[1]: s for s in ss}
+    feats = feat_cards(f['features'])
+    def walk(n, picks, kicker, head, text, ticks, flip=False):
+        vis = ''.join(dev(by[k]) for k in picks if k in by)
+        return '''<div class="spot%s reveal"><div class="spot-vis" style="--c:%s">%s</div>
+<div><span class="name">%d · %s</span><h3>%s</h3><p class="lede">%s</p><ul class="ticks">%s</ul></div></div>''' % (
+            ' flip' if flip else '', colour, vis, n, esc(kicker), nb(head), esc(text), ''.join('<li><div>%s</div></li>' % inline(t) for t in ticks))
+    walks = ''.join(walk(i + 1, *w, flip=bool(i % 2)) for i, w in enumerate(f['walk']))
+    ipad = ''
+    if os.path.exists(os.path.join(OUT, 'img', 'shots', 'flow', 'ipad.webp')):
+        ipad = '''<div class="wrap section tight"><div class="head reveal"><span class="kicker">iPad</span><h2>%s</h2><p class="lede">%s</p></div>
+<figure class="reveal" style="margin:0"><img src="/img/shots/flow/ipad.webp" srcset="/img/shots/flow/ipad-760.webp 760w, /img/shots/flow/ipad.webp 1200w" sizes="(max-width:1240px) 92vw, 1160px" width="1200" height="834" alt="%s" loading="lazy" decoding="async" style="display:block;width:100%%;height:auto;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow)">
+<figcaption class="small quiet center" style="margin-top:14px">%s</figcaption></figure></div>''' % (
+            nb(f['ipad'][0]), esc(f['ipad'][1]), esc(f['ipad'][2]), esc(f['ipad'][3]))
+    steps = ''.join('<li><div>%s</div></li>' % inline(x) for x in f['install'])
+    good = ''.join('<li><div>%s</div></li>' % inline(x) for x in f['install_notes'])
+    privacy = ''.join('<li><div>%s</div></li>' % inline(x) for x in f['privacy'])
+    built = ''.join('<a class="chip" href="%s" rel="noopener">%s · %s</a>' % (esc(u), esc(t), esc(l)) for t, u, l in f['built_with'])
+    v = f['version']
+    banner = dev_banner("%s is still in development, so we don't recommend relying on it every day just&nbsp;yet." % esc(name)) if in_dev(v) else ''
+    rel = rel_word('', v)
+    body = f"""<div class="apphero" style="--c:{colour}"><div class="wrap"><div>
+{banner}<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Plenty Software</a><span aria-hidden="true">›</span><span>Other apps</span></nav>
+<div class="apptitle">{ai(slug, 'xl', name + ' icon')}<div><h1>{esc(name)}</h1></div></div><p class="tag">{esc(f['tag'])}</p>
+<div class="chips" style="margin-bottom:20px"><span class="chip {'warn' if in_dev(v) else 'ok'}"><span class="dot"></span>{rel}</span><span class="chip">Version {esc(v)}</span><span class="chip">iPhone and iPad</span><span class="chip">Its own look</span></div>
+<p class="intro">{esc(f['intro'])}</p>
+<div class="btns" style="margin-top:28px"><a class="btn main lg" href="#get-it">{ic('download')} How to get it</a><a class="btn" href="{gh}">{ic('github')} Source code</a><a class="btn ghost" href="{gh}/releases">What's new</a></div>
+{trust_line(['No account', 'No ads or tracking', 'Works offline', 'Open source'])}</div>
+{hero_duo(slug, name, colour)}</div></div>
+<div class="wrap"><dl class="facts reveal"><div><dt>Version</dt><dd>{esc(v)} · {rel.lower()}</dd></div><div><dt>Released</dt><dd>{esc(f['released'])}</dd></div><div><dt>Made by</dt><dd>Plenty Software</dd></div><div><dt>iPhone and iPad</dt><dd>iOS and iPadOS 15 or newer</dd></div><div><dt>Licence</dt><dd>GPL-3.0-or-later</dd></div><div><dt>App ID</dt><dd class="mono">{esc(f['id'])}</dd></div></dl></div>
+<div class="wrap section tight" style="padding-top:clamp(48px,6vw,80px)">{gallery(slug, name, colour)}</div>
+<div class="wrap section tight"><div class="head center reveal"><span class="kicker">A class, start to finish</span><h2>From a blank page to the end of&nbsp;class</h2><p class="lede">{esc(f['walk_intro'])}</p></div>{walks}</div>
+{ipad}
+<div class="wrap section tight"><div class="head"><span class="kicker">What's in it</span><h2>Everything it does, in&nbsp;detail</h2></div><div class="masonry">{feats}</div>
+<div class="infocard reveal" style="margin-top:12px"><span class="i" aria-hidden="true">i</span><p><b>Coming later.</b> {esc(f['later'])}</p></div>
+<p class="small quiet" style="margin-top:16px">{esc(f['note'])}</p></div>
+<div class="band"><div class="wrap section tight"><div class="head reveal"><span class="kicker">Privacy facts</span><h2>Everything stays on your&nbsp;device</h2></div>
+<ul class="ticks">{privacy}</ul><p class="small quiet" style="margin-top:16px">The full list, with every permission it asks for, is in <a href="{gh}/blob/main/PRIVACY.md">PRIVACY.md</a>.</p></div></div>
+<div class="wrap section tight" id="get-it"><div class="card reveal"><span class="kicker">{ic('download')} How to get it</span><h2>{nb('Installing ' + name + ' on an iPhone or iPad')}</h2>
+<p class="quiet" style="max-width:44rem">{esc(f['install_intro'])}</p>
+<ol class="steps" style="margin-top:20px">{steps}</ol>
+<h3 style="margin-top:28px">Good to know</h3><ul class="ticks">{good}</ul>
+<div class="btns" style="margin-top:26px"><a class="btn main" href="{gh}/releases/latest">{ic('download')} Get the newest release</a><a class="btn" href="{gh}/blob/main/docs/IPHONE.md">The full install guide</a></div></div></div>
+<div class="wrap section tight" id="help"><div class="head"><span class="kicker">Help</span><h2>{nb('Help with ' + name)}</h2></div><p class="quiet">Open an issue on <a href="{gh}/issues">{esc(name)}'s GitHub page</a>: say what you did, what you expected and what happened, with the app version and your iPhone or iPad. Or email <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a>.</p></div>
+<div class="wrap section tight"><h2 style="font-size:1.4rem">Thank you</h2><p class="quiet">{esc(name)} is built with these open-source projects. Thank you to everyone who makes them.</p><div class="chips">{built}</div></div>
+"""
+    return section('/flow', name, body)
 
 # ================================================================== CONNECT
 def connect_page():
@@ -1358,6 +1423,7 @@ def page_meta():
         M['/' + sl] = ('%s: %s' % (b['name'], b['tag'].rstrip('.')), first_sentence(b['intro'])[:200], 'apps/' + sl)
     for sl, c in C['COMING'].items():
         M[('/apps/' if c['family'] else '/') + sl] = ('%s: %s' % (c['name'], c['tag'].rstrip('.')), first_sentence(c['intro'])[:200], 'apps/' + sl)
+    M['/flow'] = ('Plenty Flow: a Pilates class planner for iPhone and iPad', first_sentence(FLOW['intro'])[:200], 'apps/flow')
     for sl, c in DEV.items():
         M['/apps/' + sl] = ('%s: %s' % (c['name'], c['tag'].rstrip('.')), first_sentence(c['intro'])[:200], 'apps/' + sl)
     if PROTECT:
@@ -1455,7 +1521,7 @@ def frame(route, ver):
     foot = '''<footer class="foot"><div class="wrap"><div class="cols">
 <div><a class="brand" href="#/"><img src="%s" alt="" width="40" height="40">Plenty Software</a><p class="quiet" style="margin-top:16px;max-width:22rem">Free, open-source apps that stay yours, with no accounts, no ads and no tracking. Made in Australia.</p>
 <div class="btns" style="margin-top:20px"><a class="btn main sm" href="#/download">%s Get the apps</a><a class="btn sm" href="%s">%s GitHub</a></div></div>
-<div><h4>Apps</h4><a href="#/apps">Plenty Apps</a><a href="#/connect">Plenty Connect</a><a href="#/restock">Restock</a><a href="#/little-joey">Little Joey</a><a href="#/refuel">Plenty Refuel</a><a href="#/watch">Plenty Watch</a></div>
+<div><h4>Apps</h4><a href="#/apps">Plenty Apps</a><a href="#/connect">Plenty Connect</a><a href="#/restock">Restock</a><a href="#/little-joey">Little Joey</a><a href="#/refuel">Plenty Refuel</a><a href="#/watch">Plenty Watch</a><a href="#/flow">Plenty Flow</a></div>
 <div><h4>Build</h4><a href="#/core">Plenty Core</a><a href="#/development">Development</a><a href="#/docs">Docs</a><a href="#/docs/standard">The Standard</a><a href="#/news">News</a><a href="#feed">News feed (RSS)</a></div>
 <div><h4>Help</h4><a href="#/help">Questions and answers</a><a href="#/download">Download</a><a href="#/protect">Privacy Tools</a><a href="mailto:support@plentysoftware.org">Contact</a></div>
 <div><h4>Trust</h4><a href="#/privacy">Privacy</a><a href="%s/.github/blob/main/SECURITY.md">Security</a><a href="#/about">About and credits</a><a href="#/development#signing">Signing key</a></div></div>
@@ -1490,7 +1556,8 @@ def frame(route, ver):
 # Every address ever published is in tools/urls.txt, and check_site.py fails if one stops working: when a page moves,
 # add its old address here (always a 301, so links and search engines follow it for good).
 MOVED = [('/apps/connect', '/connect/', 301), ('/apps/privacy', '/privacy/', 301), ('/apps/help', '/help/', 301), ('/standard', '/docs/standard/', 301),
-         ('/price-tracker', '/apps/price-tracker/', 301), ('/apps/code-scanner', '/apps/scan/', 301)]
+         ('/price-tracker', '/apps/price-tracker/', 301), ('/apps/code-scanner', '/apps/scan/', 301),
+         ('/apps/flow', '/flow/', 301), ('/plenty-flow', '/flow/', 301)]
 MOVED += [('/protect/' + old, '/protect/%s/' % tab, 301) for old, tab in [
     ('scammed', 'guides'), ('data-breach', 'guides'), ('sim-swap', 'guides'), ('spot-a-scam', 'guides'), ('home-wifi', 'guides'), ('kids-online', 'guides'),
     ('older-family', 'guides'), ('your-rights', 'guides'), ('passwords', 'start'), ('two-factor', 'start'), ('updates', 'start'), ('less-online', 'start'),
@@ -1523,13 +1590,14 @@ def copy_old_files():
 
 def main():
     for d in ('apps', 'connect', 'core', 'development', 'docs', 'help', 'download', 'privacy', 'about', 'news', 'protect', 'restock',
-              'refuel', 'little-joey', 'watch', 'standard', 'price-tracker'):
+              'refuel', 'little-joey', 'watch', 'flow', 'standard', 'price-tracker'):
         shutil.rmtree(os.path.join(OUT, d), ignore_errors=True)   # everything this script writes, so nothing stale is published
     home(); apps_page()
     for a in APPS: app_page(a)
     coming_page('browser'); coming_page('watch')
     for s in DEV: developing_page(s)
     for s in C['BRANDS']: brand_page(s)
+    flow_page()
     connect_page(); core_page(); dev_page(); docs_routes(); help_page(); download_page(); privacy_page(); about_page(); news_page(); protect_page()
     credits_page(); notfound()
     # the docs search reads one small file, only on the Docs page (a script file, because the policy allows no fetch)

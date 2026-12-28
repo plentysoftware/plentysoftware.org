@@ -21,6 +21,7 @@ release is typed in here by hand.
 | Each app's version, and so the red "in development" banner and the Beta chip (shown while the version is below 1.0) | the F-Droid repos' indexes, fetched at build time |
 | Plenty Core's pages and release history | [plenty-core](https://github.com/plentysoftware/plenty-core) `README.md`, `CHANGES.md`, `SECURITY.md` |
 | Home, Development, About, Download, Privacy, Restock, Little Joey, Refuel, Watch, Browser, the roadmap | `tools/content.py` and the templates in `tools/build_site.py` |
+| Plenty Flow, the Pilates app for iPhone and iPad (`/flow/`) | `FLOW` in `tools/content.py`; its pictures are taken from the app itself, with made-up data, by the Plenty Flow pictures workflow (`.github/workflows/flow-shots.yml`, `tools/flow-shots/`) and committed by hand |
 | The apps in development (Docs, Launcher, Keyboard, Tools, Pets, Garage) and Plenty Scan's new name | `DEVELOPING` and `SCAN` in `tools/content.py`; their logos are `public/brand/<app>.svg` |
 | The not-found page's "Were you looking for…?" | every page, plus the other names in `ALIASES` in `tools/content.py`, matched in `site.js` |
 | News, with `/news/feed.xml` (RSS) and `/news/atom.xml` | `NEWS` in `tools/content.py`: big milestones only, added by hand |

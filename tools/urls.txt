@@ -38,6 +38,7 @@
 /restock/
 /refuel/
 /little-joey/
+/flow/
 /connect/
 /core/
 /development/
@@ -80,6 +81,8 @@
 /apps/help/
 /standard/
 /price-tracker/
+/apps/flow/
+/plenty-flow/
 /protect/scammed/
 /protect/data-breach/
 /protect/sim-swap/
@@ -98,6 +101,8 @@
 
 # Places other apps open: each app's "More help on the web" (plenty-core plenty-ui help.rs)
 /apps/#help
+/flow/#help
+/flow/#get-it
 /connect/#help
 /little-joey/#help
 /refuel/#help
@@ -405,3 +410,4 @@
 /img/refuel-fdroid-qr.svg
 /img/restock-fdroid-qr.svg
 /img/little-joey-fdroid-qr.svg
+/brand/flow.svg

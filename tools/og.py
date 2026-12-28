@@ -44,7 +44,7 @@ p{font:400 30px/1.35 Inter,sans-serif;color:#B9C4D4;margin:18px 0 0;max-width:94
 
 
 def logo(slug):
-    return '/brand/%s.svg' % slug if slug in C['COMING'] else '/img/logo/%s.webp' % slug
+    return '/brand/%s.svg' % slug if slug in C['COMING'] or slug in C['DEVELOPING'] or slug == 'flow' else '/img/logo/%s.webp' % slug
 
 
 def ai(slug, cls=''):
@@ -63,7 +63,7 @@ def card(headline, sub, glow='#1F7A4D99', icons=('talk', 'messages', 'calendar',
 
 cards = {
     'plenty-software': card('Everyday apps that <em>stay yours.</em>', 'Free and open source. No accounts, no ads, no tracking.', size=88),
-    'apps': card('%d everyday apps, <em>one look.</em>' % len(APPS), 'Calls, texts, calendar, notes, photos, music and more, kept on your phone.',
+    'apps': card('%d everyday apps, <em>one look.</em>' % (len(APPS) + len(C['DEVELOPING'])), 'Free and open source, and your things stay on your phone and on your server.',
                  icons=('talk', 'calendar', 'notes', 'to-do', 'music', 'recipes', 'weather', 'gallery', 'wallet'), big='plenty-apps'),
     'connect': card('Your household in step, on a server <em>you control.</em>', 'Plenty Connect keeps every Plenty app in step, encrypted, at home.',
                     glow='#1D4E9E99', icons=('talk', 'calendar', 'to-do', 'notes', 'recipes', 'budget'), big='connect', size=62),
@@ -74,7 +74,7 @@ cards = {
 }
 for a in APPS:
     cards['apps/' + a['slug']] = card(esc(a['name']), a['tagline'], icons=(), big=a['slug'], size=84)
-for slug, b in list(C['BRANDS'].items()) + list(C['COMING'].items()):
+for slug, b in list(C['BRANDS'].items()) + list(C['COMING'].items()) + [('flow', C['FLOW'])]:
     cards['apps/' + slug] = card(esc(b['name']), b['tag'], icons=(), big=slug, size=84 if len(b['name']) < 14 else 76)
 
 
