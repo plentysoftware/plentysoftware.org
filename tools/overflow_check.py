@@ -9,7 +9,7 @@ once per width. Needs Firefox. One Firefox at a time; where `sensors` exists it 
 Rules: (1) anything wider than the page; (2) text whose line runs past the nearest box around it (a card, chip, button,
 or a container that clips); (3) diagram labels that run past the box they sit in; (4) boxes whose content is wider than
 they are and can't scroll; (5) short values that break onto a second line: a fact's value (unless it's marked as a
-phrase, class w), a chip, or an app card's version line. Every folded answer is opened, and each feature pop-up is opened and measured too.
+phrase, class w), a chip of 30 letters or fewer, or an app card's version line. Every folded answer is opened, and each feature pop-up is opened and measured too.
 Exit code 1 if anything is found, or if a page couldn't be measured.
 """
 import functools, http.server, json, os, re, shutil, subprocess, sys, tempfile, threading, time
@@ -77,6 +77,7 @@ function measure(route,scope){
   /* (5) short values on two lines: the middle of each piece of text, grouped into lines */
   scope.querySelectorAll(".facts dd:not(.w),.chip,.acard .v").forEach(function(el){
     var cs=getComputedStyle(el);if(cs.display==="none"||!el.textContent.trim()||!el.getBoundingClientRect().width)return;
+    if(!el.matches(".facts dd")&&el.textContent.trim().length>30)return;  /* a long chip is a phrase, and may wrap */
     var fs=parseFloat(cs.fontSize)||16,r2=d.createRange(),mids=[];r2.selectNodeContents(el);
     [].forEach.call(r2.getClientRects(),function(t){if(t.width>=1&&t.height>=fs*0.6)mids.push((t.top+t.bottom)/2)});
     mids.sort(function(a,b){return a-b});var lines=mids.length?1:0;

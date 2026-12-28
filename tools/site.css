@@ -260,6 +260,7 @@ button.dev:hover{transform:translateY(-8px)}
 .spot h3{font:700 clamp(1.7rem,2.8vw,2.3rem)/1.1 var(--display);letter-spacing:-.03em;margin:14px 0 .4em}
 .spot .name{display:inline-flex;align-items:center;gap:12px;font-weight:600}
 @media (max-width:860px){.spot{grid-template-columns:1fr}.spot.flip .spot-vis{order:0}.spot-vis .dev{--w:190px}}
+@media (max-width:400px){.spot-vis .dev{--w:160px}}
 
 /* app catalogue */
 .cat{margin-top:clamp(44px,5vw,64px)}
@@ -691,7 +692,8 @@ mark{background:color-mix(in srgb,var(--gold) 45%,transparent);color:inherit;bor
 .urgent li a{font-weight:700;white-space:nowrap}
 .psec{margin-top:40px}.psec h2{font-size:clamp(1.4rem,2.4vw,1.9rem)}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start}
-@media (max-width:420px){.pgrid{grid-template-columns:1fr}}
+@media (max-width:420px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.pgrid>.card{min-width:0;overflow-wrap:anywhere}
 .pitem h3{margin-bottom:.5em}
 .pitem .tel{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-weight:700;font-size:1.1rem;margin:0 0 12px}
 .pitem .tel svg{width:20px;height:20px;color:var(--text-accent);flex:none}
