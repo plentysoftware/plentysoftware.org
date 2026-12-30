@@ -321,6 +321,7 @@ ALIASES = {
     'rcs': ['/help/rcs', '/apps/messages'], 'dialer': ['/apps/phone', '/apps/talk'], 'dialler': ['/apps/phone', '/apps/talk'], 'calls': ['/apps/phone', '/apps/talk'], 'voicemail': ['/apps/phone', '/apps/talk'],
     'people': ['/apps/contacts'], 'address-book': ['/apps/contacts'],
     'sync': ['/connect'], 'server': ['/connect', '/docs/connect-guide'], 'nas': ['/connect', '/docs/connect-guide'], 'docker': ['/docs/connect-guide', '/connect'], 'self-hosting': ['/connect'], 'household': ['/connect'],
+    'caldav': ['/connect'], 'carddav': ['/connect'], 'thunderbird': ['/connect'], 'guests': ['/connect'], 'invite': ['/connect'], 'backups': ['/connect', '/docs/connect-guide'], 'switching': ['/connect'], 'move-from-google': ['/connect'],
     'groceries': ['/restock', '/apps/price-tracker'], 'coles': ['/restock'], 'woolworths': ['/restock'], 'aldi': ['/restock'], 'specials': ['/restock', '/apps/price-tracker'], 'prices': ['/apps/price-tracker', '/restock'],
     'fuel': ['/refuel'], 'petrol': ['/refuel'], 'diesel': ['/refuel'], 'chargers': ['/refuel'], 'ev': ['/refuel'], 'car': ['/apps/garage', '/refuel'], 'vehicle': ['/apps/garage'], 'rego': ['/apps/garage'],
     'baby': ['/little-joey'], 'joey': ['/little-joey'], 'pilates': ['/flow'], 'reformer': ['/flow'], 'plenty-flow': ['/flow'], 'flowpilates': ['/flow'], 'iphone': ['/flow'], 'ipad': ['/flow'], 'jellyfin': ['/watch'], 'tv': ['/watch'], 'firefox': ['/apps/browser'], 'web': ['/apps/browser'],
