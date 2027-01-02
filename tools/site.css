@@ -755,8 +755,8 @@ a.iconbtn{text-decoration:none;color:inherit}
 .apphero{padding-top:calc(clamp(28px,4vw,48px) + 75px)}
 html{scroll-padding-top:100px}
 /* pages with no hero (Docs, RCS, Privacy Tools' tabs, News, Privacy): the hero's background, with no band under the menu */
-.plainpage{position:relative;isolation:isolate;overflow-x:clip;margin-top:-75px;padding-top:75px}
-.plainpage::before{content:"";position:absolute;top:0;left:-10%;right:-10%;height:820px;z-index:-2;pointer-events:none;
+.plainpage{position:relative;isolation:isolate;margin-top:-75px;padding-top:75px}
+.plainpage::before{content:"";position:absolute;top:0;left:0;right:0;height:820px;z-index:-2;pointer-events:none;
   background:radial-gradient(50% 55% at 78% 10%,var(--hero-b),transparent 70%),radial-gradient(55% 60% at 18% 0%,var(--hero-a),transparent 70%)}
 .plainpage::after{content:"";position:absolute;top:0;left:0;right:0;height:640px;z-index:-1;opacity:.55;pointer-events:none;
   background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;
