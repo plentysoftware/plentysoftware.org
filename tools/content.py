@@ -88,6 +88,61 @@ WAYS = [
     ('Questions and help', 'Answers to common questions, and how to tell us when something\'s wrong.', '/help', 'book'),
 ]
 
+# "At a glance" on each app page: whether it works with no internet, in plain words (from plenty-fdroid's ONLINE list:
+# an app without an entry there only ever talks to your own server). What it's for, what syncs and what goes online come
+# from apps.py; the status from the version F-Droid serves.
+OFFLINE = {
+    'talk': 'Yes. Calls and texts go through your carrier, as always.',
+    'phone': 'Yes. Calls go through your carrier, as always.',
+    'messages': 'Yes. Texts go through your carrier, as always.',
+    'contacts': 'Yes, apart from any accounts you add.',
+    'calculator': 'Yes, apart from currency rates.',
+    'weather': 'No: forecasts, radar and warnings come from the internet.',
+    'plants': 'Yes, apart from naming a plant from a photo and its weather.',
+    'music': 'It plays from your own music server.',
+    'code-scanner': 'Yes, apart from looking up what a code is.',
+    'health': "Yes, apart from scanning a food's barcode.",
+    'bookmarks': "Yes, apart from fetching a page's title and picture.",
+    'news': 'New stories need the internet.',
+    'find': 'Sharing where you are needs your own server.',
+    'maps': "Yes, once you've downloaded the map.",
+    'mail': 'Sending and fetching mail needs the internet.',
+    'price-tracker': 'Checking prices needs the internet.',
+    'recipes': 'Yes, apart from getting a recipe from a web page.',
+    'files': 'Yes, apart from the clouds you add.',
+    'restock': 'Yes. Your list opens straight away with no reception; prices need the internet.',
+    'refuel': 'Prices need the internet.',
+    'little-joey': 'Yes.',
+}
+# The brand pages' "At a glance" (their words live in BRANDS, not plenty-fdroid): (what syncs, what goes online)
+BRAND_GLANCE = {
+    'restock': ('Up to 6 phones share one pantry and list straight over your Wi-Fi. It moves to Plenty Connect when it\'s rebuilt.',
+                'The prices at Coles, Woolworths and Aldi, Open Food Facts when you scan, and the official recall lists once a day.'),
+    'refuel': ('Saved stations, places and fill-ups, through your own Plenty Connect if you like.',
+               "Each state's official fuel price scheme and open charger maps, asked only for a whole state or a wide square of the map."),
+    'little-joey': ("Feeds, sleeps and nappies: phone to phone over your own Wi-Fi, or through your household's Plenty Connect.",
+                    "Nothing else. None of it goes to anyone else's cloud."),
+}
+# "Works well with" on each app page: apps that share its things or sit next to it in a day (real links first, from
+# the apps' own features: Clock and Weather, Calendar and Clock, Voice Recorder and Notes, Camera and Wallet).
+WORKS_WITH = {
+    'talk': ['phone', 'messages', 'contacts', 'calendar'], 'phone': ['talk', 'contacts', 'messages'], 'messages': ['talk', 'contacts', 'phone'],
+    'contacts': ['talk', 'phone', 'messages', 'calendar'], 'calendar': ['clock', 'to-do', 'contacts'], 'notes': ['to-do', 'voice-recorder', 'bookmarks'],
+    'to-do': ['clock', 'calendar', 'recipes', 'notes'], 'clock': ['weather', 'music', 'calendar'], 'calculator': ['budget', 'price-tracker'],
+    'voice-recorder': ['notes', 'files'], 'wallet': ['camera', 'code-scanner', 'warranty'], 'music': ['clock'], 'recipes': ['to-do', 'health'],
+    'files': ['gallery', 'camera', 'voice-recorder'], 'weather': ['clock', 'maps', 'plants'], 'warranty': ['wallet', 'files', 'budget'],
+    'gallery': ['camera', 'files'], 'mail': ['calendar', 'to-do', 'maps'], 'maps': ['weather', 'find'], 'plants': ['weather', 'camera'],
+    'camera': ['gallery', 'wallet', 'plants', 'code-scanner'], 'budget': ['calculator', 'warranty', 'price-tracker'], 'bookmarks': ['news', 'notes', 'browser'],
+    'price-tracker': ['budget', 'bookmarks'], 'health': ['recipes'], 'code-scanner': ['wallet', 'camera'], 'news': ['bookmarks'], 'find': ['maps', 'talk'],
+    'browser': ['bookmarks', 'news'], 'watch': ['music'], 'restock': ['recipes', 'to-do'], 'refuel': ['maps', 'budget'], 'little-joey': ['calendar', 'health'],
+}
+# Plenty Connect's page: three plain answers at the top (from its own page below: optional, what it does, what it runs on)
+CONNECT_TRIO = [
+    ('Do I need it?', 'check', "No. Every Plenty app works on its own without it. It's for when you'd like the household's phones in step, lists and calendars shared with the people you choose, and everything backed up at home."),
+    ('What it does', 'sync', "It keeps every Plenty app in step on every phone in the house, through a server you own. No account and no cloud. A copy of everything every night, checked every Sunday."),
+    ('What you need at home', 'server', 'Any computer that runs Docker and stays on: a NAS, a mini PC, a Raspberry Pi 4 or 5, or an old laptop. It uses about 32 MB of memory. Then the Plenty Connect app on each phone.'),
+]
+
 # News: big milestones only (major releases, new apps, big developments, things worth knowing), newest first. Not every update.
 # The page, the RSS feed (/news/feed.xml) and the Atom feed (/news/atom.xml) are all written from this list.
 # (date YYYY-MM-DD, id for the link, title, words, icon, a link to read more)
