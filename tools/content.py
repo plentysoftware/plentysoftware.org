@@ -17,7 +17,7 @@ STATUS = {  # slug: (status words, kind) kind: rel | old | later | full
 }
 
 ROADMAP = [
-    ('Now', 'The foundation: Plenty Core, Plenty Connect and Plenty Talk', 'Six bundled releases bring redrawn screens, instant sync, Undo everywhere, the family and data-control pages, new messaging and calling features, widgets, and the rest of Plenty Connect. Each bundle is checked on every kind of screen before it goes out, and the first two are already out.'),
+    ('Now', 'The foundation: Plenty Core, Plenty Connect and Plenty Talk', 'Six bundled releases bring redrawn screens, instant sync, Undo everywhere, the family and data-control pages, new messaging and calling features, widgets, and the rest of Plenty Connect. Each bundle was checked on every kind of screen before it went out, and all six are out now.'),
     ('Next', 'The apps, one or two at a time', 'Each app moves to the newest Plenty Core: Bookmarks and Refuel first, then Health, News, Scan and Find, then Price Tracker, then the rest of the family.'),
     ('Then', 'Restock\'s rebuild', 'Restock is rebuilt on Plenty Core and syncs through Plenty Connect. Its own repo, its own section here and its Australian look stay.'),
     ('Later', 'Plenty Mail, Plenty Maps and Plenty Flow', 'Mail and Maps move to Rust. Plenty Flow, our Pilates app for iPhone and iPad, moves to Plenty Core once Core runs on iPhone. Until then it keeps going as it is.'),

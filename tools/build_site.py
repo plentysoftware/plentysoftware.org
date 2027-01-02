@@ -895,12 +895,15 @@ def core_page():
         '<tr><td class="mono">%s</td><td>%s</td></tr>' % (n, inline(d)) for n, d in rows)
     must = ''.join('<li><b>%s</b><span>%s</span></li>' % (nb(t), esc(x)) for t, x in C['MUST_DO'])
     hist = core_history(8)
-    bundles = [('Bundle 2', 'Every screen redrawn', 'Rounder, calmer and more finished, with one width for every menu and dialog.'),
-               ('Bundle 3', 'The foundations', 'Instant sync, Undo everywhere, What\'s new, Simple mode, and the family and data-control pages.'),
-               ('Bundle 4', 'Messages', 'Swipe actions, reactions, link previews, voice messages in words.'),
-               ('Bundle 5', 'Calls, contacts and widgets', 'New widgets, Quick Settings tiles, call statistics, scanning a business card.'),
-               ('Bundle 6', 'The rest of Connect', 'Off-site backup, test restores, away from home, guests, CalDAV and CardDAV.')]
-    bundles[0] = ('Bundle 2 · out now',) + bundles[0][1:]  # 0.34.8, 26 Dec (bundle 1 was 0.34.7)
+    # What has shipped, from the release notes (dates in Australian Eastern time, the bundle's last release); then what's coming, without dates
+    bundles = [('Bundle 1 · out 25 Dec', 'Big jobs in the background', 'Adding or deleting thousands at once says how far it\'s got, and a new phone gets everything back, each thing once.'),
+               ('Bundle 2 · out 26 Dec', 'Every screen redrawn', 'Rounder, calmer and more finished, with one width for every menu and dialog.'),
+               ('Bundle 3 · out 30 Dec', 'The foundations', 'Instant sync, Undo everywhere, What\'s new, Simple mode, and the family and data-control pages.'),
+               ('Bundle 4 · out 31 Dec', 'Messages', 'Voice messages and their words, reactions with any emoji, swipe rows, suggestion chips and the media grid.'),
+               ('Bundle 5 · out 1 Jan', 'Calls, contacts and widgets', 'My card, scanning a business card, birthdays, call statistics, I\'m OK, new widgets and Quick Settings tiles.'),
+               ('Bundle 6 · out 2 Jan', 'The rest of Connect', 'Off-site backup and a copy with a friend, test restores, invites that end, guests, server health, CalDAV and CardDAV.'),
+               ('Coming', 'Refining the six', 'Going back over what the bundles brought, to smooth and finish it.'),
+               ('Coming', 'The rest of the family', 'Each app moves to the newest Plenty Core, one or two at a time, with everything the bundles brought.')]
     bund = ''.join('<div class="card"><div class="when">%s</div><h3>%s</h3><p class="quiet">%s</p></div>' % (a, nb(b), esc(c)) for a, b, c in bundles)
     body = f'''{subnav(CORE_TABS, '/core', 'Core and development')}<div class="hero"><div class="wrap"><div><span class="kicker">{ic('code')} Plenty Core</span><h1>The shared engine inside every Plenty&nbsp;app.</h1>
 <p class="lede">One shared library, written once in Rust and used everywhere: in every app, and inside the Plenty Connect server. It handles sync, sealing, backups and storage, and it draws the Plenty&nbsp;look.</p>
@@ -917,7 +920,7 @@ def core_page():
 <div class="band"><div class="wrap section"><div class="head"><span class="kicker">The pieces</span><h2>{len(rows)} crates, one&nbsp;workspace</h2><p class="lede">Each piece does one job. An app uses only what it needs.</p></div>{table}</div></div>
 <div class="wrap section"><div class="head"><span class="kicker">The family's rules, in code</span><h2>What each app must&nbsp;do</h2><p class="lede">Every app that moves to the current Core goes down this list, and an automatic check guards each line wherever it can.</p></div><ol class="checklist">{must}</ol>
 <p style="margin-top:20px"><a href="#/docs/standard">The Plenty Software Standard</a> has the rest.</p></div>
-<div class="band"><div class="wrap section"><div class="split" style="align-items:start"><div><span class="kicker">What's next</span><h2>A few big updates, not lots of little&nbsp;ones</h2><p class="lede">The work goes out in six big, well-checked releases, each covering Core, Talk and Plenty Connect together. The first two are&nbsp;out.</p></div>
+<div class="band"><div class="wrap section"><div class="split" style="align-items:start"><div><span class="kicker">What's next</span><h2>A few big updates, not lots of little&nbsp;ones</h2><p class="lede">The work goes out in six big, well-checked releases, each covering Core, Talk and Plenty Connect together. All six are&nbsp;out.</p></div>
 <div class="timeline">{bund}</div></div></div></div>
 <div class="wrap section"><div class="cat-head"><div><span class="kicker">Release history</span><h2 style="font-size:clamp(1.9rem,3.4vw,2.9rem)">Recent&nbsp;releases</h2></div><a class="btn" href="#/docs/core-changes">Every release {ic('arrow', 'arr')}</a></div><div class="timeline" style="margin-top:12px;max-width:860px">{hist}</div></div>'''
     return section('/core', 'Plenty Core', body)
