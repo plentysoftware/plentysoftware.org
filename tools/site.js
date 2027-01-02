@@ -101,6 +101,15 @@ if(nfall&&nfl){
 /* pieces slide in as they come into view, unless motion is reduced */
 var io=("IntersectionObserver" in window)&&!root.classList.contains("static")?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"}):null;
 d.querySelectorAll(".reveal").forEach(function(r){if(io)io.observe(r);else r.classList.add("in")});
+/* Your day on the home page: a time, or Earlier and Later, shows that time's panel */
+function day(i){var w=d.querySelector(".yday");if(!w)return;var n=w.querySelectorAll("[data-daypanel]").length;i=(i+n)%n;
+w.querySelectorAll("[data-daypanel]").forEach(function(p){p.classList.toggle("on",+p.dataset.daypanel===i)});
+w.querySelectorAll("[data-day]").forEach(function(b){b.setAttribute("aria-pressed",String(+b.dataset.day===i))})}
+d.addEventListener("click",function(e){
+var t=e.target.closest("[data-day]");if(t)day(+t.dataset.day);
+var s=e.target.closest("[data-daystep]");if(s){day(+s.closest("[data-daypanel]").dataset.daypanel+(+s.dataset.daystep));
+var nb=d.querySelector(".ypanel.on [data-daystep='"+s.dataset.daystep+"']");if(nb)nb.focus({preventScroll:true})}
+});
 /* a link to a place on the page (such as the install card) opens any folded answer it sits in */
 function place(){var h=location.hash.slice(1);if(!h)return;var el;try{el=d.getElementById(decodeURIComponent(h))}catch(x){}if(el){var dt=el.closest("details");if(dt)dt.open=true}}
 window.addEventListener("hashchange",place);place();

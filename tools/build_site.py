@@ -362,11 +362,11 @@ ALSO = {}
 for _w, _routes in C['ALIASES'].items():
     for _r in _routes:
         ALSO.setdefault(_r, []).append(_w.replace('-', ' '))
-def acard(href, slug, name, tag, colour, meta, kind='ok'):
+def acard(href, slug, name, tag, colour, meta, kind='ok', badge=''):
     k = ' data-k="%s"' % esc(' '.join(ALSO[href])) if href in ALSO else ''
-    return ('<a class="acard" href="#%s" style="--c:%s"%s>%s<b>%s</b><span class="s">%s</span>'
+    return ('<a class="acard" href="#%s" style="--c:%s"%s>%s<b>%s</b>%s<span class="s">%s</span>'
             '<span class="meta"><span class="v %s"><span class="dot"></span>%s</span><span class="go" aria-hidden="true">%s</span></span></a>') % (
-        href, colour, k, ai(slug), esc(name), esc(tag), kind, esc(meta), ic('arrow'))
+        href, colour, k, ai(slug), esc(name), '<span class="chip aus">%s</span>' % esc(badge) if badge else '', esc(tag), kind, esc(meta), ic('arrow'))
 
 def tile(slug):
     if slug in DEV:
@@ -378,6 +378,42 @@ def tile(slug):
     a = BY[slug]
     old = status(slug)[1] == 'old'
     return acard('/apps/' + slug, slug, a['name'], a['tagline'], a['colour'], '%s · %s%s' % (version(slug), rel_word(slug).lower(), ' · older code' if old else ''), 'old' if old else 'ok')
+
+# ------------------------------------------------------------------ Your day
+# Seven times of one made-up Saturday: (hour, am/pm, heading, words, app whose picture shows, which picture, the apps for that time).
+# The pictures are the apps' own (tools/shots.json); the sky and sun for each time are .y1 to .y7 in site.css.
+DAY = [
+    ('7:00', 'am', 'Hot already, and a storm on the way', 'Plenty Weather shows the forecast and any warnings before you leave the house.',
+     'weather', 1, ['weather', 'clock', 'calendar', 'news', 'health']),
+    ('9:38', 'am', 'Sarah\u2019s running late. Save her a seat', 'Plenty Talk keeps your calls and texts together, and warns you about likely scams.',
+     'talk', 4, ['talk', 'phone', 'messages', 'contacts', 'mail']),
+    ('12:40', 'pm', 'Boarding at gate 12, signal or not', 'Plenty Wallet keeps your tickets and cards on your phone, so they open without the internet.',
+     'wallet', 1, ['wallet', 'maps', 'camera', 'find', 'files']),
+    ('3:30', 'pm', 'Whoever gets to the shops first ticks it off', 'Share a shopping list in Plenty To Do, and everyone sees what still needs buying.',
+     'to-do', 2, ['to-do', 'budget', 'price-tracker', 'warranty', 'calculator']),
+    ('6:00', 'pm', 'Lamb shawarma, one step at a time', 'Plenty Recipes walks you through dinner, and rings like an alarm when something\u2019s ready.',
+     'recipes', 1, ['recipes', 'plants', 'notes', 'gallery']),
+    ('10:00', 'pm', 'One more album, then lights out', 'Plenty Music plays the music you own, and stops by itself when the sleep timer runs out.',
+     'music', 2, ['music', 'bookmarks', 'voice-recorder', 'scan']),
+    ('3:00', 'am', 'Everyone\u2019s asleep, and it\u2019s all backed up', 'If you use Plenty Connect at home, it saves a copy of everyone\u2019s things while you sleep.',
+     'connect', 1, ['connect']),
+]
+def your_day():
+    def where(a): return '#/connect' if a == 'connect' else '#/apps/' + a
+    def short(a): return 'Connect' if a == 'connect' else gname(a).replace('Plenty ', '')
+    tabs = panels = ''
+    for i, (h, p, title, text, app, n, apps) in enumerate(DAY):
+        tabs += '<button type="button" class="ytab y%d" data-day="%d" aria-pressed="%s"><i aria-hidden="true"></i><b>%s<br>%s</b></button>' % (i + 1, i, 'true' if i == 0 else 'false', h, p)
+        icons = ''.join('<a href="%s">%s%s</a>' % (where(a), ai(a, ''), esc(short(a))) for a in apps if a == 'connect' or a in BY)
+        panels += ('<article class="ypanel y%d%s" data-daypanel="%d"><div class="ytext"><p class="ytime">%s&nbsp;%s</p><h3>%s</h3><p class="lede">%s</p>'
+                   '<p class="ylab">Apps for this time of day</p><div class="iconrow">%s</div>'
+                   '<div class="btns"><button class="btn" type="button" data-daystep="-1">Earlier</button><button class="btn main" type="button" data-daystep="1">Later</button>'
+                   '<a class="more" href="%s">More about %s %s</a></div></div>'
+                   '<div class="ysky"><i aria-hidden="true"></i>%s</div></article>') % (
+            i + 1, ' on' if i == 0 else '', i, h, p, esc(title), esc(text), icons, where(app), esc(short(app)), ic('arrow', 'arr'), dev(shot1(app, n)))
+    return ('<div class="band" id="your-day"><div class="wrap section"><div class="head center reveal"><span class="kicker">Your day</span>'
+            '<h2>How Plenty fits your&nbsp;day</h2><p class="lede">Pick a time, and see what the apps do for one made-up family on one&nbsp;Saturday.</p></div>'
+            '<div class="yday reveal"><div class="ystrip" role="group" aria-label="Pick a time of day">%s</div>%s</div></div></div>') % (tabs, panels)
 
 # ================================================================== HOME
 def home():
@@ -414,19 +450,30 @@ def home():
                   ['<b>Share a list</b> with the household or just some people: each can tick it, or only see it.', '<b>Shopping lists</b> get their own tab, with ticked items sliding to the bottom.', '<b>Due dates and reminders,</b> with a Done button right on the notification.'], flip=True))
     looks = ''.join('<div><i style="width:%dpx;height:%dpx"></i><b>%s</b></div>' % (w, h, t) for (t, _), (w, h) in zip(C['LOOKS'], [(26, 48), (26, 48), (22, 40), (22, 40), (56, 42), (48, 26), (26, 48)]))
     BETA_NOTE = beta_note()
+    YDAY = your_day()
+    # little pop-ups floating over the fan of pictures: decoration only, so hidden from screen readers
+    chips = ''.join('<span class="fchip c%d" aria-hidden="true">%s%s</span>' % (i, ai(a, 's'), t) for i, (a, t) in enumerate(
+        [('calendar', 'Dentist, 3&nbsp;pm'), ('recipes', 'Shawarma tonight'), ('to-do', 'Milk, bread, apples'), ('voice-recorder', 'Note to self')], 1))
+    steps = ''.join('<li><b aria-hidden="true">%d</b><div><h3>%s</h3><p>%s</p><a class="more" href="%s">%s %s</a></div></li>' % (i, t, w, h, l, ic('arrow')) for i, (t, w, h, l) in enumerate([
+        ('Install F-Droid', 'It\u2019s a free app store, and you don\u2019t need an&nbsp;account.', 'https://f-droid.org/F-Droid.apk', 'Download F-Droid'),
+        ('Add Plenty to it', 'One tap on your phone, or scan the code from your computer\u2019s&nbsp;screen.', '#/download', 'Add the repo'),
+        ('Choose your apps', 'Take one or take them all. F-Droid keeps them up to&nbsp;date.', '#/apps', 'Browse the apps')], 1))
     body = f'''
 <div class="hero home-hero"><div class="wrap one top" style="padding-bottom:0">
  <div>
+  <p class="newline"><a class="newpill" href="/download/#google-verification"><b>New</b><span>Android is changing. Here’s what to&nbsp;do</span></a></p>
   <div class="herobrand"><img src="{SOFTWARE_SVG}" alt="The Plenty Software logo: a tree drawn like a network, inside a shield" width="104" height="104"><span>Plenty Software</span></div>
   <h1>Everyday apps that <em>stay&nbsp;yours.</em></h1>
   <p class="lede">{n_apps} free, open-source apps, with {len(DEV)} more in development. They all look and work the same way, and your things stay on your phone and on your&nbsp;server.</p>
   <div class="btns"><a class="btn main lg" href="#/download">{FDROID} Get it on F-Droid</a><a class="btn ghost lg" href="#/apps">Browse Plenty Apps {ic('arrow', 'arr')}</a></div>
   <div class="promise-line"><span>{ic('check')} No account</span><span>{ic('check')} No ads</span><span>{ic('check')} No tracking</span><span>{ic('check')} No Google services needed</span></div>
  </div></div>
- <div class="fan">{fan}</div>
+ <div class="fan">{fan}{chips}</div>
  <p class="fancap">Plenty Music, Talk, Messages, Calendar and Recipes, with made-up&nbsp;data.</p>
  {marquee}
 </div>
+
+{YDAY}
 
 <div class="wrap section"><div class="head center reveal"><span class="kicker">What you can count on</span><h2>Private by&nbsp;design</h2>
 <p class="lede">Every Plenty app keeps these promises. If one ever doesn't, that's a bug, and we'd like to hear about&nbsp;it.</p></div>
@@ -470,11 +517,11 @@ def home():
 <div class="band"><div class="wrap section"><div class="head center reveal"><span class="kicker">Also from Plenty Software</span><h2>Made for Australia, and for&nbsp;families</h2>
 <p class="lede">A few apps have a home of their own, with their own F-Droid repo and their own look, and they keep the same&nbsp;promises.</p></div>
 <div class="appgrid stagger">
- {acard('/restock', 'restock', 'Restock', 'Half price? Prove it. Watches Coles, Woolworths and Aldi, and tells you when a special is real.', '#1E7A4F', rel_word('restock', C['BRANDS']['restock']['version']))}
+ {acard('/restock', 'restock', 'Restock', 'Half price? Prove it. Watches Coles, Woolworths and Aldi, and tells you when a special is real.', '#1E7A4F', rel_word('restock', C['BRANDS']['restock']['version']), badge='Australia only')}
  {acard('/little-joey', 'little-joey', 'Little Joey', 'A baby tracker that stays with your family. Feeds, sleeps and nappies in a tap, made for 3am.', '#B4532F', rel_word('little-joey', C['BRANDS']['little-joey']['version']))}
- {acard('/refuel', 'refuel', 'Plenty Refuel', "The cheapest fuel and the nearest chargers across Australia, from each state's own price scheme.", '#17538A', rel_word('refuel', C['BRANDS']['refuel']['version']) + ' · Australia')}
+ {acard('/refuel', 'refuel', 'Plenty Refuel', "The cheapest fuel and the nearest chargers across Australia, from each state's own price scheme.", '#17538A', rel_word('refuel', C['BRANDS']['refuel']['version']) + ' · Australia', badge='Australia only')}
 </div>
-<a class="card reveal" href="#/protect" style="margin-top:20px;display:flex;gap:24px;align-items:center;flex-wrap:wrap"><img src="{PROTECT_LOGO}" alt="" width="56" height="56" style="border-radius:16px"><span style="flex:1;min-width:240px"><h3>Privacy Tools: stay safe&nbsp;online</h3><span class="quiet">Privacy and security help in plain English, for people in Australia: where to start, who to call, and what to do first after a data breach, a scam or a hack.</span></span><span class="more" style="margin:0">Learn more {ic('arrow')}</span></a>
+<a class="card reveal" href="#/protect" style="margin-top:20px;display:flex;gap:24px;align-items:center;flex-wrap:wrap"><img src="{PROTECT_LOGO}" alt="" width="56" height="56" style="border-radius:16px"><span style="flex:1;min-width:240px"><span class="chips"><span class="chip info">A free guide, not an app</span><span class="chip aus">Australia only</span></span><h3>Privacy Tools: stay safe&nbsp;online</h3><span class="quiet">Privacy and security help in plain English, for people in Australia: where to start, who to call, and what to do first after a data breach, a scam or a hack.</span></span><span class="more" style="margin:0">Learn more {ic('arrow')}</span></a>
 <div class="head center reveal" style="margin-top:clamp(56px,7vw,96px)"><h2>Other apps built by Plenty&nbsp;Software</h2>
 <p class="lede">Two more apps of ours, each with its own repo and its own&nbsp;look.</p></div>
 <div class="appgrid stagger">
@@ -483,10 +530,8 @@ def home():
 </div>
 </div></div>
 
-<div class="wrap section"><div class="head center reveal"><span class="kicker">{FDROID_K} Get the apps</span><h2>On your phone in three&nbsp;steps</h2><p class="lede">Every Plenty app comes through F-Droid, the free app store for open-source&nbsp;apps.</p></div>
-<div class="three stagger"><div class="reveal"><h3>Get F-Droid</h3><p>Download it from f-droid.org and open it once. No account needed.</p><a class="more" href="https://f-droid.org/F-Droid.apk" style="margin:0">Download F-Droid {ic('arrow')}</a></div>
-<div class="reveal"><h3>Add the Plenty Apps&nbsp;repo</h3><p>It's one tap on your phone, or scan the code on your computer's screen.</p><a class="more" href="#/download" style="margin:0">Add the repo {ic('arrow')}</a></div>
-<div class="reveal"><h3>Install what you&nbsp;want</h3><p>Pick your apps. F-Droid keeps them up to date from then on.</p><a class="more" href="#/apps" style="margin:0">Browse the apps {ic('arrow')}</a></div></div></div>
+<div class="wrap section"><div class="starthere reveal"><div class="head"><span class="kicker">{FDROID_K} Get the apps</span><h2>Start&nbsp;here</h2><p class="lede">Every Plenty app comes through F-Droid, the free app store for open-source&nbsp;apps.</p></div>
+<ol class="steps3">{steps}</ol></div></div>
 {cta_band()}'''
     return section('/', '', body)
 
@@ -1490,12 +1535,8 @@ def live_links(text, route):
     return text
 
 # ================================================================== frame
-# A slim notice across the top of every page about Google's developer verification. site.js hides it on this device
-# once its x is tapped (remembered as plenty-topnote); without the script it simply stays, with no x.
-TOPNOTE = ('<div class="topnote" role="note"><div class="wrap"><p><b>Google is changing how Android installs apps.</b> '
-           '<span>From 2027, most Android phones will need an extra one-time step to install our apps.</span> '
-           '<a href="/download/#google-verification">What it means for&nbsp;you</a></p>'
-           '<button class="topnote-x" type="button" data-dismiss="topnote" aria-label="Hide this notice">%s</button></div></div>') % ic('x')
+# The notice about Google's developer verification is now the small "New" bar at the top of the home page (home()).
+TOPNOTE = ''
 TAB_OF = {'development': 'core', 'docs': 'help', 'download': 'help'}  # pages that share a menu tab
 def frame(route, ver):
     """One whole page: the head (with its own link-preview tags), the header, the page, the footer."""

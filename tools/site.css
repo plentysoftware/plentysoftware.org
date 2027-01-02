@@ -1,4 +1,4 @@
-/* plentysoftware.org redesign 1.2.0 (26 Dec 2026). Tokens from plenty-redesign.css 1.1.0 and the look book 2.0.0. */
+/* plentysoftware.org redesign 1.3.0 (2 Jan 2027; 1.2.0 was 26 Dec 2026). Tokens from plenty-redesign.css 1.1.0 and the look book 2.0.0. */
 @font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(/fonts/inter-latin-700-normal.woff2) format("woff2")}
@@ -739,3 +739,99 @@ a.iconbtn{text-decoration:none;color:inherit}
 .nf-main a{flex:0 0 calc((100% - 36px)/4);min-width:0}
 @media (max-width:900px){.nf-main a{flex-basis:calc((100% - 12px)/2)}}
 @media (max-width:480px){.nf-main a{flex-basis:100%}}
+
+/* ===== redesign 1.3 (2 Jan 2027): floating menu bar, Your day, rounded footer. Everything above is 1.2.0, unchanged. ===== */
+
+/* the menu bar floats as one rounded bar, and the page's first block runs up behind it */
+.nav{top:10px;margin-top:10px;padding:0 14px;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav .wrap{max-width:1212px;height:64px;padding:0 10px 0 18px;border-radius:var(--r-pill);border:1px solid var(--line-strong);
+  background:color-mix(in srgb,var(--surf-1) 84%,transparent);backdrop-filter:saturate(1.6) blur(20px);-webkit-backdrop-filter:saturate(1.6) blur(20px);
+  box-shadow:0 18px 40px -26px #000d}
+.nav .iconbtn{border-radius:50%}
+.navlink{border-radius:var(--r-pill);padding:11px 14px}
+.hero,.apphero{margin-top:-75px}
+.hero{padding-top:75px}
+.apphero{padding-top:calc(clamp(28px,4vw,48px) + 75px)}
+html{scroll-padding-top:100px}
+.drawer{max-width:1212px;margin:8px auto 0;padding:14px;border:1px solid var(--line-strong);border-radius:28px;background:var(--surf-1);box-shadow:0 30px 70px -30px #000d;
+  max-height:calc(100vh - 110px);overflow:auto}
+.panel{top:92px;right:max(14px,calc((100vw - 1212px)/2))}
+@media (max-width:520px){.nav{padding:0 10px}.nav .wrap{padding:0 8px 0 14px;height:60px}.brand{font-size:1rem;margin-right:4px}}
+
+/* Your day: seven times of one Saturday, each with its own sky */
+.yday{border-radius:var(--r-big);overflow:hidden;background:var(--surf-1);border:1px solid var(--line);box-shadow:var(--shadow)}
+.ystrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:clamp(104px,12vw,150px)}
+.ytab{position:relative;overflow:hidden;border:0;padding:0 0 10px;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;background:var(--sky);color:var(--ink);font:inherit}
+.ytab i,.ysky i{position:absolute;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0,var(--sun) 62%);box-shadow:0 0 0 var(--halo,.5em) color-mix(in srgb,var(--sun) 30%,transparent),0 0 2.6em .4em color-mix(in srgb,var(--sun) 65%,transparent)}
+.ytab i::before,.ysky i::before{content:"";position:absolute;inset:-62%;border-radius:50%;opacity:var(--rays,1);
+  background:repeating-conic-gradient(from 0deg,var(--sun) 0 5deg,transparent 5deg 30deg);
+  -webkit-mask:radial-gradient(circle,transparent 31%,#000 32%,#000 40%,transparent var(--reach,58%));mask:radial-gradient(circle,transparent 31%,#000 32%,#000 40%,transparent var(--reach,58%))}
+.ytab i{left:50%;top:var(--rise);width:var(--sw,30%);font-size:clamp(5px,.75vw,10px);transform:translateX(-50%);transition:transform .25s var(--ease)}
+.ytab:hover i{transform:translateX(-50%) scale(1.08)}
+.ytab b{position:relative;font:700 clamp(.8rem,1.5vw,1.25rem)/1.1 var(--display);padding:5px clamp(3px,.9vw,14px);border-radius:12px}
+.ytab[aria-pressed=true] b{background:var(--ink);color:var(--flat)}
+.ytab:focus-visible{outline-offset:-5px}
+/* first light, climbing, high noon, easing down, sunset, then the moon */
+.y1{--sky:linear-gradient(180deg,#8FBDEB 0%,#FFD7AE 58%,#FF9F7C 100%);--flat:#FFD7AE;--sun:#FFD98A;--ink:#13233F;--rise:30%;--rays:.45;--reach:50%;--sx:-6%;--sy:58%;--ss:56%}
+.y2{--sky:linear-gradient(180deg,#6DB6F0 0%,#C9E7FB 100%);--flat:#C9E7FB;--sun:#FFE59A;--ink:#13233F;--rise:26%;--rays:.75;--reach:54%;--sx:2%;--sy:22%;--ss:44%}
+.y3{--sky:linear-gradient(180deg,#1F7FD9 0%,#74C0F3 100%);--flat:#BFE2FA;--sun:#FFF0A6;--ink:#13233F;--rise:12%;--rays:1;--reach:60%;--sx:30%;--sy:5%;--ss:42%}
+.y4{--sky:linear-gradient(180deg,#4FA9EC 0%,#FFE49A 100%);--flat:#FFE49A;--sun:#FFE07A;--ink:#13233F;--rise:24%;--rays:.8;--reach:55%;--sx:56%;--sy:18%;--ss:44%}
+.y5{--sky:linear-gradient(180deg,#4B3F8F 0%,#C9578F 38%,#FF8A52 74%,#FFC46B 100%);--flat:#FFC46B;--sun:#FFCB6B;--ink:#13233F;--rise:30%;--rays:0;--halo:.9em;--sx:34%;--sy:60%;--ss:60%}
+.y6{--sky:radial-gradient(1.5px 1.5px at 18% 22%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 74% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 42% 36%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 86% 44%,#fff 50%,transparent 51%),linear-gradient(180deg,#171C52 0%,#34418A 100%);--flat:#34418A;--sun:#E9EEFA;--ink:#FFFFFF;--rise:18%;--sw:20%;--rays:0;--halo:.25em;--sx:66%;--sy:7%;--ss:22%}
+.y7{--sky:radial-gradient(1.5px 1.5px at 24% 14%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 66% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 84% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 12% 42%,#fff 50%,transparent 51%),linear-gradient(180deg,#040916 0%,#0F1F3A 100%);--flat:#0F1F3A;--sun:#E9EEFA;--ink:#FFFFFF;--rise:22%;--sw:20%;--rays:0;--halo:.25em;--sx:10%;--sy:8%;--ss:22%}
+.y6 i,.y7 i{background:var(--sun);overflow:hidden}
+.y6 i::after,.y7 i::after{content:"";position:absolute;inset:-12% -12% 22% 34%;border-radius:50%;background:var(--flat)}
+.ytab.y6[aria-pressed=true] b,.ytab.y7[aria-pressed=true] b{color:#13233F}
+.ypanel{display:none}
+html:not(.js) .ypanel{display:grid;grid-template-columns:1.1fr .9fr}html:not(.js) .ystrip,html:not(.js) .ytext .btn{display:none}
+.ypanel.on{display:grid;grid-template-columns:1.1fr .9fr}
+.ytext{padding:clamp(24px,4vw,52px);display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.ytime{font:700 clamp(3rem,6vw,5.2rem)/1 var(--display);letter-spacing:-.04em;margin:0 0 .25em}
+.ytext h3{font:700 clamp(1.5rem,2.4vw,2.1rem)/1.15 var(--display);letter-spacing:-.02em;margin-bottom:.4em}
+.ytext .lede{margin-bottom:1.3em}
+.ylab{font-weight:600;margin:0 0 4px}
+.ytext .iconrow{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 auto -8px}
+.ytext .iconrow a{width:78px}
+.ytext .btns{margin-top:28px}
+.ytext .more{margin:0 0 0 8px;padding:12px 0}
+.ysky{position:relative;overflow:hidden;background:var(--sky);height:560px;display:flex;justify-content:center;align-items:flex-start;padding-top:48px}
+.ysky i{left:var(--sx);top:var(--sy);width:var(--ss,62%);font-size:26px}
+.ysky .dev{--w:270px;position:relative}
+@media (max-width:860px){.ypanel.on{grid-template-columns:1fr}.ysky{height:430px;padding-top:36px}.ysky .dev{--w:230px}.ytext .more{margin-left:0;flex-basis:100%}}
+
+/* the footer sits on its own rounded card */
+.foot{border:0;background:none;padding:clamp(28px,4vw,56px) 14px 28px}
+.foot .wrap{max-width:1212px;padding:clamp(32px,5vw,60px) clamp(22px,4vw,56px) 30px;border-radius:36px;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--surf-1) 70%,var(--page));box-shadow:var(--shadow)}
+.foot .legal{margin-top:44px}
+
+/* the Android notice as a small "New" bar in the hero */
+.newline{margin:0 0 26px}
+.newpill{display:inline-flex;align-items:center;gap:12px;max-width:100%;padding:6px 18px 6px 6px;border:1px solid var(--line-strong);border-radius:var(--r-pill);background:color-mix(in srgb,var(--surf-1) 84%,transparent);color:var(--text);text-decoration:none;font:600 .95rem/1.3 var(--font);text-align:left;transition:background .15s}
+.newpill:hover{background:var(--surf-2)}
+.newpill b{flex:none;padding:5px 13px;border-radius:var(--r-pill);background:var(--gold);color:#13233F;font-weight:700}
+/* pop-ups over the fan of phones */
+.fchip{position:absolute;z-index:6;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:var(--r-pill);color:#fff;font:600 .98rem/1 var(--font);white-space:nowrap;box-shadow:0 16px 34px -12px #000c,0 0 0 1px #ffffff1f inset}
+.fchip .ai{width:36px;height:36px;box-shadow:none}
+.fchip.c1{background:#2D2A6B;top:6%;left:calc(50% - 520px)}
+.fchip.c2{background:#2E4A2A;top:20%;left:calc(50% + 300px)}
+.fchip.c3{background:#F5C451;color:#13233F;top:58%;left:calc(50% - 600px)}
+.fchip.c4{background:#8D1D2C;top:70%;left:calc(50% + 330px)}
+@media (max-width:1240px){.fchip.c1{left:calc(50% - 400px)}.fchip.c2{left:calc(50% + 210px)}.fchip.c3{left:calc(50% - 440px)}.fchip.c4{left:calc(50% + 200px)}}
+@media (max-width:1000px){.fchip{font-size:.85rem;padding:6px 14px 6px 6px}.fchip .ai{width:30px;height:30px}.fchip.c1{left:10px;top:2%}.fchip.c2{left:auto;right:10px;top:24%}.fchip.c3{left:10px;top:62%}.fchip.c4{left:auto;right:10px;top:80%}}
+/* Start here */
+.starthere{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,80px);align-items:start}
+.starthere h2{font-size:clamp(2.4rem,4.6vw,3.8rem)}
+.steps3{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps3 li{display:flex;gap:20px;align-items:flex-start;padding:22px 24px;border-radius:var(--r-card);background:var(--surf-1);border:1px solid var(--line);box-shadow:var(--shadow)}
+.steps3 li>b{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font:700 1.3rem var(--display)}
+.steps3 h3{margin:4px 0 4px;font-size:1.25rem}
+.steps3 p{margin:0;color:var(--quiet)}
+.steps3 .more{margin-top:8px;padding:6px 0}
+@media (max-width:860px){.starthere{grid-template-columns:1fr}}
+/* Australia only */
+.chip.aus{background:var(--gold);color:#13233F;font-weight:700;margin:6px 0 2px;width:fit-content}
+.chips .chip.aus{margin:0}
+.acard .chip.aus{align-self:flex-start}
+/* section labels as soft pills */
+.kicker{text-transform:none;letter-spacing:0;font-size:.9rem;padding:7px 14px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--accent) 13%,transparent)}
