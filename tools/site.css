@@ -873,3 +873,10 @@ html:not(.js) .ypanel+.ypanel{border-top:1px solid var(--line)}
 @media (max-width:560px){.pn{grid-template-columns:1fr 1fr}.pn-all{grid-column:1/-1;justify-self:center;order:3}}
 /* the narrowest phones (320 px): long words in headings and cards break with a hyphen instead of running out of their box */
 @media (max-width:400px){h1,h2,h3,.card,.fcard{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}.card .more{white-space:normal}}
+/* the kinds of screen on the home page: six tiles, one line drawing each, labels on one line */
+.looks.seven>div{flex-basis:calc((100% - 50px)/6);align-content:start}
+.looks.seven svg{display:block;width:48px;height:40px;margin:0 auto 12px;color:var(--text-accent)}
+.looks.seven b{white-space:nowrap}
+.looks.seven .soon{margin-top:6px;font-size:.72rem;font-weight:600;line-height:1;padding:4px 9px;border-radius:999px;color:var(--quiet);background:color-mix(in srgb,var(--text) 8%,transparent)}
+@media (max-width:1020px){.looks.seven>div{flex-basis:calc((100% - 20px)/3)}}
+@media (max-width:560px){.looks.seven>div{flex-basis:calc((100% - 10px)/2)}}

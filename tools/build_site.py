@@ -523,7 +523,15 @@ def home():
              spot('to-do', ['to-do-shopping', 'to-do-today'], 'Lists for the day, and for the shops',
                   'To-do and shopping lists that stay on your phone, work offline, and can be shared at home.',
                   ['<b>Share a list</b> with the household or just some people: each can tick it, or only see it.', '<b>Shopping lists</b> get their own tab, with ticked items sliding to the bottom.', '<b>Due dates and reminders,</b> with a Done button right on the notification.'], flip=True))
-    looks = ''.join('<div><i style="width:%dpx;height:%dpx"></i><b>%s</b></div>' % (w, h, t) for (t, _), (w, h) in zip(C['LOOKS'], [(26, 48), (26, 48), (22, 40), (22, 40), (56, 42), (48, 26), (26, 48)]))
+    # the kinds of screen, each with a line drawing of its own (48 x 40, one stroke); large text is checked on each of them too
+    shapes = [('Small phone', '<rect x="18" y="9" width="12" height="22" rx="3"/><path d="M22.5 27.5h3"/>'),
+              ('Large phone', '<rect x="14.5" y="2" width="19" height="36" rx="4"/><path d="M21.5 33.5h5"/>'),
+              ('Sideways', '<rect x="4" y="10.5" width="40" height="19" rx="4"/><path d="M38.5 17.5v5"/>'),
+              ('Tablet', '<rect x="8" y="3" width="32" height="34" rx="4"/><path d="M21.5 33h5"/>'),
+              ('Dark mode', '<rect x="14.5" y="2" width="19" height="36" rx="4"/><path d="M27 14.5a5.5 5.5 0 1 1-6.5 6.5 4.5 4.5 0 0 0 6.5-6.5z"/>'),
+              ('Desktop', '<rect x="4" y="3" width="40" height="26" rx="3"/><path d="M18 37h12M24 29v8"/>')]
+    looks = ''.join('<div><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg><b>%s</b>%s</div>' % (
+        d, t, '<small class="soon">Coming</small>' if t == 'Desktop' else '') for t, d in shapes)
     BETA_NOTE = beta_note()
     steps = ''.join('<li><b aria-hidden="true">%d</b><div><h3>%s</h3><p>%s</p><a class="more" href="%s">%s %s</a></div></li>' % (i, t, w, h, l, ic('arrow')) for i, (t, w, h, l) in enumerate([
         ('Install F-Droid', 'It\u2019s a free app store, and you don\u2019t need an&nbsp;account.', 'https://f-droid.org/F-Droid.apk', 'Download F-Droid'),
@@ -558,7 +566,7 @@ def home():
  <div class="b w3 glow gold reveal"><h3>Open for anyone to&nbsp;check</h3><p>Every line of code is on GitHub. Read it, build it yourself, or tell us what's&nbsp;wrong.</p>
   <div class="vis"><div class="term"><i>$</i> <b>git clone</b> github.com/plentysoftware/plenty-talk
 <u>licence</u>  GPL-3.0-or-later</div></div></div>
- <div class="b full glow blue reveal"><div class="sevenhead"><div><h3>Familiar everywhere, checked seven&nbsp;ways</h3><p>Once you know one app, you'll find your way around the rest. Before an update goes out, every screen is opened and every button pressed in seven&nbsp;looks:</p></div>
+ <div class="b full glow blue reveal"><div class="sevenhead"><div><h3>Familiar everywhere, checked on every&nbsp;screen</h3><p>Once you know one app, you'll find your way around the rest. Before an update goes out, every screen is opened and every button pressed on each of these, and again with large text. Desktop joins them when the desktop apps&nbsp;arrive.</p></div>
   <ul class="plats" aria-label="Where the apps run"><li>{ic('phone')}<span><b>Android</b><small class="now">Available now</small></span></li><li>{ic('tablet')}<span><b>iPhone and iPad</b><small>Coming soon</small></span></li><li>{ic('desktop')}<span><b>Linux desktop</b><small>Coming soon</small></span></li></ul></div>
   <div class="vis looks seven">{looks}</div></div>
 </div></div>
