@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Finds links and buttons that can't be pressed, on every built page, at each width and in each theme.
 
-    python3 tools/click_check.py [public] [WIDTHS…]        (default widths: 1440 1024 768 390 320)
+    python3 tools/click_check.py [public] [WIDTHS…]        (default widths: 1920 1440 1024 768 390 320)
 
 How: the same way as overflow_check.py. A small check page opens the built pages in frames at the full window width,
 and headless Firefox opens it, a few pages at a time, once per width and theme. Each page is checked with every folded
@@ -16,6 +16,10 @@ Rules, for every link, button, folded answer's opener and form field that can be
  (11) a link to a place on the page (#name) with nothing of that name on the page;
  (13) a drawn phone (.dev) cut off: part of it is past the edge of a box above it that hides what overflows (a
       sideways-scrolling strip may hide it to the side, never at the top or bottom);
+ (14) things drawn on top of each other: the words of one block over the words or box of another, or two boxes (cards,
+      chips, buttons, pictures) overlapping, where neither holds the other. Only the part of each that can be seen counts
+      (a box that hides what overflows cuts it). Layering that's meant, like the fan of phones, is marked in the page
+      with data-layer on the element or a box around it, and is left alone;
  (12) a sub-menu (.subnav) outside the page's hero, where a strip of the hero would show above it and the hero could be
       drawn over it. Its links are checked by (6) at every width, like every other link.
 Exit code 1 if anything is found, or if a page couldn't be checked.
@@ -24,7 +28,7 @@ import functools, http.server, json, os, re, shutil, subprocess, sys, tempfile, 
 
 args = sys.argv[1:]
 ROOT = os.path.abspath(args.pop(0) if args and not args[0].isdigit() else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public'))
-widths = [int(w) for w in args] or [1440, 1024, 768, 390, 320]
+widths = [int(w) for w in args] or [1920, 1440, 1024, 768, 390, 320]
 THEMES = os.environ.get('THEMES', 'dark light').split()
 BATCH = 12
 pages = []
@@ -34,6 +38,8 @@ for d, _, files in os.walk(ROOT):
             rel = '/' + os.path.relpath(os.path.join(d, name), ROOT)
             pages.append(rel[:-len('index.html')] if rel.endswith('/index.html') else rel)
 pages.sort()
+if os.environ.get('ONLY'):  # for looking at a few pages by hand
+    pages = [p for p in pages if any(o in p for o in os.environ['ONLY'].split(','))]
 
 CHECK = r'''
 function run(win,route,first){
@@ -50,6 +56,52 @@ function shown(el){if(el.closest(SKIP))return false;if(el.checkVisibility&&!el.c
 function hitOK(el,h){if(!h)return false;if(h===el||el.contains(h))return true;
   if(h.tagName==="LABEL"&&(h.contains(el)||(h.htmlFor&&h.htmlFor===el.id)))return true;
   return false}
+
+/* (14) overlaps */
+function vis(el,r){var a=el.parentElement,x={l:r.left,t:r.top,r:r.right,b:r.bottom};
+  while(a&&a!==d.documentElement){var c=gcs(a);if(c.overflowX!=="visible"||c.overflowY!=="visible"){var b=a.getBoundingClientRect();
+    if(c.overflowX!=="visible"){x.l=Math.max(x.l,b.left);x.r=Math.min(x.r,b.right)}if(c.overflowY!=="visible"){x.t=Math.max(x.t,b.top);x.b=Math.min(x.b,b.bottom)}}
+    a=a.parentElement}
+  return x.r-x.l>1&&x.b-x.t>1?x:null}
+function boxy(el,c){if(c.display==="inline"||c.display==="contents")return false;
+  var bg=c.backgroundColor!=="rgba(0, 0, 0, 0)"&&c.backgroundColor!=="transparent",bi=c.backgroundImage!=="none",bd=parseFloat(c.borderTopWidth)>0&&c.borderTopStyle!=="none"&&parseFloat(c.borderLeftWidth)>0;
+  return bg||bd||bi||/^(IMG|SVG|VIDEO|CANVAS)$/i.test(el.tagName)}
+function overlaps(where,scope){
+  var items=[],sx=win.scrollX,sy=win.scrollY;
+  scope.querySelectorAll("*").forEach(function(el){
+    if(el.closest("svg")&&el.tagName.toLowerCase()!=="svg")return;
+    if(el.closest(SKIP+",[data-layer],script,style,head,dialog:not([open]),.drawer:not(.open),.panel:not(.open)"))return;
+    if(el.parentElement&&el.parentElement.closest(".dev"))return;   /* inside a drawn phone: a picture, often tilted, not page layout */
+    var c=gcs(el);if(c.display==="none"||c.visibility==="hidden"||parseFloat(c.opacity)===0)return;
+    if(el.checkVisibility&&!el.checkVisibility({opacityProperty:true,visibilityProperty:true}))return;
+    var own="";for(var n=el.firstChild;n;n=n.nextSibling)if(n.nodeType===3)own+=n.nodeValue;
+    var rs=[],kind=null,PILLS=".chip,.kicker,.badge,.newpill,.pill";
+    if(el.matches(PILLS)&&c.display!=="inline"){var pb=el.getBoundingClientRect();if(pb.width>2&&pb.height>2){rs=[pb];kind="box"}}
+    else if(own.trim()){var rg=d.createRange();for(var n2=el.firstChild;n2;n2=n2.nextSibling)if(n2.nodeType===3&&n2.nodeValue.trim()){rg.selectNodeContents(n2);[].forEach.call(rg.getClientRects(),function(q){if(q.width>0.5&&q.height>0.5)rs.push(q)})}kind="words"}
+    if(!rs.length&&boxy(el,c)){var b=el.getBoundingClientRect();if(b.width>2&&b.height>2){rs=[b];kind="box"}}
+    if(!rs.length)return;
+    /* words are measured inside their block's own box: a big font's letter box reaches past its line, but the letters don't */
+    if(kind==="words"){var blk=el;while(blk&&/^(inline|contents)$/.test(gcs(blk).display))blk=blk.parentElement;
+      if(blk){var bb=blk.getBoundingClientRect();rs=rs.map(function(q){return{left:q.left,right:q.right,top:Math.max(q.top,bb.top),bottom:Math.min(q.bottom,bb.bottom)}}).filter(function(q){return q.bottom-q.top>1})}
+      if(!rs.length)return}
+    var fx=c.position==="fixed"||c.position==="sticky"||!!el.closest(".nav");
+    rs.forEach(function(q){var v=vis(el,q);if(v)items.push({el:el,k:kind,l:v.l+sx,t:v.t+sy,r:v.r+sx,b:v.b+sy,fixed:fx})})});
+  items.sort(function(a,b){return a.t-b.t});
+  /* (15) */
+  var PILL=".chip,.kicker,.badge,.newpill,.tag-pill,.pill";
+  items.forEach(function(A){if(A.k!=="box"||!A.el.matches(PILL))return;
+    items.forEach(function(B){if(B.k!=="words"||B.fixed!==A.fixed||A.el.contains(B.el)||B.el.contains(A.el)||B.el.closest(PILL))return;
+      var ox=Math.min(A.r,B.r)-Math.max(A.l,B.l);if(ox<=4)return;
+      var gap=B.t>=A.b-2?B.t-A.b:A.t>=B.b-2?A.t-B.b:null;
+      if(gap!==null&&gap<6&&gap>-2)add(where,"too close",A.el,(A.el.textContent||"").trim().slice(0,30)+" / "+path(B.el)+" "+(B.el.textContent||"").trim().slice(0,30),Math.round(gap)+"px")})});
+  for(var i=0;i<items.length;i++){var A=items[i];
+    for(var j=i+1;j<items.length;j++){var B=items[j];if(B.t>=A.b-2)break;
+      if(A.fixed!==B.fixed)continue;   /* the floating menu and sticky bars are meant to pass over the page */
+      if(A.el.contains(B.el)||B.el.contains(A.el))continue;
+      var ox=Math.min(A.r,B.r)-Math.max(A.l,B.l),oy=Math.min(A.b,B.b)-Math.max(A.t,B.t);
+      if(ox>2&&oy>(A.k==="words"&&B.k==="words"?3:2)&&(A.k==="words"||B.k==="words"||Math.min(ox,oy)>4))
+        add(where,A.k==="words"&&B.k==="words"?"words over words":A.k==="box"&&B.k==="box"?"boxes overlap":"words over a box",A.el,((A.el.textContent||"").trim().slice(0,30))+" / "+path(B.el)+" "+((B.el.textContent||"").trim().slice(0,30)),Math.round(ox)+"x"+Math.round(oy)+(win.CHECKDBG?" "+[A.l,A.t,A.r,A.b,B.l,B.t,B.r,B.b].map(Math.round).join(","):""))}}
+}
 function check(where,scope){
   var els=[].filter.call(scope.querySelectorAll(SEL),shown),btns=[];
   var live=[];
@@ -96,6 +148,7 @@ d.querySelectorAll(".subnav").forEach(function(sn){var hero=d.querySelector("mai
   if(hero&&!hero.contains(sn))add(route,"sub-menu outside the hero",sn,sn.textContent);
   if(!sn.querySelectorAll("a[href]").length)add(route,"sub-menu with no links",sn,"")});
 check(route,d.body);
+win.scrollTo(0,0);overlaps(route,d.body);
 /* (13) */
 d.querySelectorAll("main .dev").forEach(function(dv){if(!shown(dv)&&!dv.closest(".track,.marquee"))return;if(dv.closest(".track,.marquee"))return;
   var r=dv.getBoundingClientRect(),a=dv.parentElement;
@@ -104,7 +157,7 @@ d.querySelectorAll("main .dev").forEach(function(dv){if(!shown(dv)&&!dv.closest(
     var cutX=ox!=="visible"&&ox!=="auto"&&ox!=="scroll"?Math.max(b.left-r.left,r.right-b.right):0;
     if(cutY>1||cutX>1){add(route,"phone cut off",dv,(dv.querySelector("img")||{}).alt||"",Math.round(Math.max(cutX,cutY))+"px by "+path(a));break}
     a=a.parentElement}});
-d.querySelectorAll("dialog.fdlg").forEach(function(g){g.showModal();check(route+" (pop-up)",g);g.close()});
+d.querySelectorAll("dialog.fdlg").forEach(function(g){g.showModal();check(route+" (pop-up)",g);overlaps(route+" (pop-up)",g);g.close()});
 if(first){["drawer","lookpanel"].forEach(function(id){var p=d.getElementById(id);if(!p)return;p.classList.add("open");check(route+" ("+id+")",p);p.classList.remove("open")})}
 return {found:out,width:root.clientWidth,theme:root.dataset.theme};
 }

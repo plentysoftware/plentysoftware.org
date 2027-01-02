@@ -125,7 +125,7 @@ a:hover .more svg,a.more:hover svg{transform:translateX(3px)}
 .icotile svg{width:24px;height:24px}
 .icotile.info{background:color-mix(in srgb,var(--info) 16%,var(--surf-1));color:var(--info)}
 .icotile.gold{background:color-mix(in srgb,var(--gold) 18%,var(--surf-1));color:var(--warn)}
-.num{font:700 2.8rem/1 var(--display);letter-spacing:-.04em;color:var(--text);font-variant-numeric:tabular-nums}
+.num{font:700 2.8rem/1.12 var(--display);letter-spacing:-.04em;color:var(--text);font-variant-numeric:tabular-nums}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,88px);align-items:center}
 @media (max-width:920px){.split{grid-template-columns:minmax(0,1fr);gap:36px}}
 .split>*,.spot>*,.apphero>.wrap>*,.hero>.wrap>*,.install>*{min-width:0}
@@ -221,7 +221,7 @@ button.dev:hover{transform:translateY(-8px)}
 .zeros{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .zeros div{padding:16px 18px;border-radius:20px;background:var(--surf-2);border:1px solid var(--line)}
 [data-theme=light] .zeros div,[data-theme=light] .offline>span,[data-theme=light] .term{background:var(--surf-3)}
-.zeros b{display:block;font:700 clamp(2.2rem,4vw,3.2rem)/1 var(--display);letter-spacing:-.04em;color:var(--text-accent)}
+.zeros b{display:block;font:700 clamp(2.2rem,4vw,3.2rem)/1.12 var(--display);letter-spacing:-.04em;color:var(--text-accent)}
 .zeros span{color:var(--quiet);font-size:.9rem}
 .offline{display:flex;flex-wrap:wrap;gap:10px}
 .offline>span{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:16px;background:var(--surf-2);border:1px solid var(--line);font-weight:600;font-size:.9rem}
@@ -491,8 +491,8 @@ details.tech[open] summary::before{content:"–"}
 .looks i{display:block;margin:0 auto 12px;border:2px solid var(--text-accent);border-radius:7px;background:color-mix(in srgb,var(--accent) 12%,transparent)}
 
 /* docs */
-.docbar{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--surf-1) 50%,var(--page))}
-.docbar .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.docbar{border:0;background:none}
+.docbar .wrap{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;padding-top:18px;padding-bottom:0}
 .docbar .crumbs{margin:0}
 .docbar .search{height:42px;margin-left:auto;max-width:300px;flex:1;min-width:200px}
 .docs{display:grid;grid-template-columns:250px minmax(0,1fr) 210px;gap:48px;align-items:start;padding-top:44px;padding-bottom:96px}
@@ -628,7 +628,7 @@ mark{background:color-mix(in srgb,var(--gold) 45%,transparent);color:inherit;bor
 .meet:hover{border-color:color-mix(in srgb,var(--accent) 60%,transparent);transform:translateY(-2px)}
 .meet>span:not(.ai){flex:1;min-width:0;display:grid;gap:2px}
 .meet b{font:700 1.08rem/1.25 var(--display);letter-spacing:-.01em}
-.meet small{color:var(--quiet);font-size:.86rem;line-height:1.4}
+.meet small{color:var(--quiet);font-size:.86rem;line-height:1.4;overflow-wrap:anywhere}
 .meet>svg{flex:none;width:20px;height:20px;color:var(--text-accent)}
 .ai.btnlogo{width:28px;height:28px;border-radius:8px;box-shadow:none;margin-left:-8px}
 .kicker .ai.s{width:26px;height:26px;border-radius:8px;box-shadow:none}
@@ -754,6 +754,23 @@ a.iconbtn{text-decoration:none;color:inherit}
 .hero{padding-top:75px}
 .apphero{padding-top:calc(clamp(28px,4vw,48px) + 75px)}
 html{scroll-padding-top:100px}
+/* pages with no hero (Docs, RCS, Privacy Tools' tabs, News, Privacy): the hero's background, with no band under the menu */
+.plainpage{position:relative;isolation:isolate;overflow-x:clip;margin-top:-75px;padding-top:75px}
+.plainpage::before{content:"";position:absolute;top:0;left:-10%;right:-10%;height:820px;z-index:-2;pointer-events:none;
+  background:radial-gradient(50% 55% at 78% 10%,var(--hero-b),transparent 70%),radial-gradient(55% 60% at 18% 0%,var(--hero-a),transparent 70%)}
+.plainpage::after{content:"";position:absolute;top:0;left:0;right:0;height:640px;z-index:-1;opacity:.55;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(60% 70% at 50% 10%,#000,transparent);mask-image:radial-gradient(60% 70% at 50% 10%,#000,transparent)}
+/* the first block under a plain page's sub-menu, or at its top, sits where a hero's heading would */
+.plainpage>.section:first-child{padding-top:clamp(40px,6vw,80px)}
+.plainpage>.subnav+.section{padding-top:clamp(28px,3vw,40px)}
+.subnav+.docbar .wrap{padding-top:16px}
+/* a reading column that lines up with the sub-menu above it, rather than sitting in the middle */
+.wrap.reading>*{max-width:772px}
+/* a row of chips above a heading keeps a clear gap */
+.chips+:is(h1,h2,h3,h4,b,p){margin-top:12px}
+/* the Australia only badge sits in the card's top corner, so the title and text line up across a row with or without it */
+.acard .chip.aus{position:absolute;top:22px;right:22px;margin:0}
 .drawer{max-width:1212px;margin:8px auto 0;padding:14px;border:1px solid var(--line-strong);border-radius:28px;background:var(--surf-1);box-shadow:0 30px 70px -30px #000d;
   max-height:calc(100vh - 110px);overflow:auto}
 .panel{top:92px;right:max(14px,calc((100vw - 1212px)/2))}
@@ -783,7 +800,6 @@ html{scroll-padding-top:100px}
 /* Australia only */
 .chip.aus{background:var(--gold);color:#13233F;font-weight:700;margin:6px 0 2px;width:fit-content}
 .chips .chip.aus{margin:0}
-.acard .chip.aus{align-self:flex-start}
 /* section labels as soft pills */
 .kicker{text-transform:none;letter-spacing:0;font-size:.9rem;padding:7px 14px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--accent) 13%,transparent)}
 /* the closer-look pairs of phones no longer run off the side between 861 and 1000 px */
@@ -882,6 +898,12 @@ html:not(.js) .ypanel+.ypanel{border-top:1px solid var(--line)}
 .sketch{margin:0}.sketch img{display:block;width:100%;height:auto;border-radius:var(--r-card);border:1px solid var(--line-strong);box-shadow:0 30px 70px -30px #000c;background:#000}
 .sketch figcaption{margin-top:12px;font-size:.9rem;color:var(--quiet)}
 .alsocoming{margin:18px 0 0}
+.sketch.deskmore{margin-bottom:32px}
+.shots.sketchphones{flex-wrap:wrap;overflow:visible;justify-content:center;gap:28px 22px;scroll-snap-type:none;margin:0;padding:8px 0 0}
+.sketchphones figure{margin:0;flex:none;display:grid;justify-items:center;gap:12px}
+.sketchphones .dev{--w:170px}
+.sketchphones figcaption{font-size:.9rem;font-weight:600;text-align:center;max-width:170px}
+@media (max-width:560px){.sketchphones .dev{--w:min(170px,40vw)}.shots.sketchphones{gap:24px 14px}}
 /* the kinds of screen on the home page: six tiles, one line drawing each, labels on one line */
 .looks.seven>div{flex-basis:calc((100% - 50px)/6);align-content:start}
 .looks.seven svg{display:block;width:48px;height:40px;margin:0 auto 12px;color:var(--text-accent)}
@@ -894,3 +916,18 @@ html:not(.js) .ypanel+.ypanel{border-top:1px solid var(--line)}
 .credits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
 .credits li{background:var(--surf-1);border:1px solid var(--line);border-radius:var(--r-row);padding:16px 18px;display:grid;gap:4px}
 .credits b a{font-size:1.02rem}.credits span{color:var(--quiet);font-size:.9rem}
+/* Privacy Tools pages: the title sits in a hero, as on Help (round 3) */
+.ptitle{padding-bottom:clamp(28px,4vw,44px)}
+.ptitle h1{font-size:clamp(2.2rem,4.4vw,3.4rem)}
+.infocard.warn{background:color-mix(in srgb,var(--warn) 10%,var(--surf-1));border-color:color-mix(in srgb,var(--warn) 40%,transparent);margin-top:20px}
+.infocard.warn .i{background:var(--warn);color:#1A1204}
+.plainlist{margin:10px 0 0;padding-left:1.2em;display:grid;gap:8px;color:color-mix(in srgb,var(--text) 80%,transparent)}
+/* the GrapheneOS drawings: four phones with their words underneath, wrapping rather than scrolling */
+.shots.gshots{flex-wrap:wrap;overflow:visible;scroll-snap-type:none;justify-content:center;gap:36px 28px;margin:0;padding:8px 0 0}
+.gshots figure{max-width:236px}
+.gshots .dev{--w:200px}
+.gshots figcaption{display:grid;gap:6px;text-align:left;justify-items:start;width:100%}
+.gshots figcaption b{font:700 1.02rem/1.3 var(--display)}
+.gshots figcaption span{color:var(--quiet);font-size:.9rem;line-height:1.45}
+@media (max-width:560px){.gshots figure{max-width:min(236px,44vw)}.gshots .dev{--w:min(200px,42vw)}.shots.gshots{gap:28px 14px}}
+@media (max-width:360px){.meet>svg{display:none}}  /* the whole card is the link; on the smallest phones the arrow gives its room to the words */

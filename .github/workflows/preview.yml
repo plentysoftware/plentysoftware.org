@@ -4,7 +4,8 @@ name: Preview
 # It never touches the live site: that is only ever published by deploy.yml, from main.
 # Runs on a push to a branch named redesign-… or preview-…, or by hand on any branch but main. After publishing, it also
 # checks every colour pair (tools/contrast.py) and every page at five widths for words that run over, and short values that wrap (tools/overflow_check.py,
-# in headless Firefox): the run fails if either finds anything, so one run shows every fault.
+# in headless Firefox), and, with tools/click_check.py, buttons that can't be pressed and words or boxes drawn over each other at six widths:
+# the run fails if any of them finds anything, so one run shows every fault.
 # The preview tells search engines not to list it. If plenty-fdroid has a branch of the same name, its words are used,
 # so changes in both repos can be tried together.
 on:
@@ -88,6 +89,6 @@ jobs:
         run: |
           firefox --version
           python3 tools/overflow_check.py public
-      - name: Links and buttons that can't be pressed (covered, switched off, faded or too small), sub-menus inside their hero, drawn phones not cut off, at 1440, 1024, 768, 390 and 320 px, dark and light (tools/click_check.py)
+      - name: Links and buttons that can't be pressed, sub-menus inside their hero, drawn phones not cut off, words or boxes drawn over each other, and chips jammed against text, at 1920, 1440, 1024, 768, 390 and 320 px, dark and light (tools/click_check.py)
         if: ${{ !cancelled() }}
         run: python3 tools/click_check.py public
