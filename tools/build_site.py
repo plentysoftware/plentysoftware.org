@@ -223,7 +223,12 @@ def shots(slug):
     res = []
     for s in m.get('shots', [])[:m.get('max', 5)]:
         n = s['file'].split('.')[0]; src = '/img/shots/%s/%s.webp' % (sd, n)
-        if os.path.exists(os.path.join(OUT, src.lstrip('/'))):
+        svg = os.path.join(OUT, 'img', 'drawn', sd, n + '.svg')
+        if os.path.exists(svg):
+            # a drawn picture (tools/draw_screens.py): its alt text is its own label, so the words can't drift from it
+            alt = html.unescape(re.search(r'aria-label="([^"]*)"', open(svg, encoding='utf-8').read()).group(1))
+            res.append(dict(cls='sh-%s-%s' % (slug, n), src='/img/drawn/%s/%s.svg' % (sd, n), big='', alt=alt, cap=s.get('caption', ''), kind='drawn', tag=''))
+        elif os.path.exists(os.path.join(OUT, src.lstrip('/'))):
             big = src[:-5] + '-756.webp'
             res.append(dict(cls='sh-%s-%s' % (slug, n), src=src, big=big if os.path.exists(os.path.join(OUT, big.lstrip('/'))) else '',
                             alt=s.get('alt', ''), cap=s.get('caption', ''), kind=s.get('kind', 'real'), tag=''))
@@ -236,8 +241,9 @@ def shot1(slug, n):
 
 def shot_img(s, alt, eager=False):
     srcset = ' srcset="%s 460w, %s 756w" sizes="(max-width:560px) 210px, 290px"' % (s['src'], s['big']) if s['big'] else ''
-    return '<img class="shot" src="%s"%s width="460" height="%d" alt="%s"%s decoding="async">' % (
-        s['src'], srcset, 920 if s['kind'] == 'real' else 971, alt, '' if eager else ' loading="lazy"')
+    w, h = (360, 760) if s['kind'] == 'drawn' else (460, 920 if s['kind'] == 'real' else 971)
+    return '<img class="shot" src="%s"%s width="%d" height="%d" alt="%s"%s decoding="async">' % (
+        s['src'], srcset, w, h, alt, '' if eager else ' loading="lazy"')
 
 def dev(s, button=False, eager=False):
     """A phone mock-up around one picture."""
@@ -253,12 +259,6 @@ def mock_phone(slug, colour, title, rows, cls='phone'):
     r = ''.join('<div class="mock-row"><i style="background:%s"></i><div><b>%s</b><s>%s</s></div></div>' % (colour, esc(a), esc(b)) for a, b in rows)
     return ('<span class="dev"><span class="mock"><span class="mock-bar" style="background:%s">%s<span>%s</span></span>'
             '<span class="mock-body">%s</span></span></span>') % (colour, ai(slug, 's'), esc(title), r)
-
-def mock_chat(name, colour, lines, alt):
-    """A drawn phone showing a made-up text conversation: ('in' or 'out', words) for each bubble."""
-    bubbles = ''.join('<span class="%s">%s</span>' % (side, esc(words)) for side, words in lines)
-    return ('<span class="dev"><span class="mock chat" role="img" aria-label="%s"><span class="mock-top"><em style="background:%s">%s</em><b>%s</b></span>'
-            '<span class="mock-msgs"><small>Today 9:31 am</small>%s</span><span class="mock-type">Text message</span></span></span>') % (esc(alt), colour, esc(name[0]), esc(name), bubbles)
 
 def label_chips(label, ss):
     """Only an honest status is shown over the pictures: "Coming later" for apps that aren't out yet."""
@@ -283,8 +283,9 @@ def gallery(slug, name, colour, heading=True):
         return '<figure class="reveal">%s<figcaption>%s%s</figcaption></figure>' % (dev(s, button=True), esc(s['cap']), tag)
     chips = label_chips(label, ss)
     return ('%s%s<div class="shots stagger">%s</div>'
-            '<p class="small quiet center" style="margin:0">Tap a picture to see it larger. Every picture uses made-up names and details.</p>') % (
-        head, '<div class="g-label chips">%s</div>' % chips if chips else '', ''.join(fig(s) for s in ss))
+            '<p class="small quiet center" style="margin:0">Tap a picture to see it larger. %s</p>') % (
+        head, '<div class="g-label chips">%s</div>' % chips if chips else '', ''.join(fig(s) for s in ss),
+        'The pictures are drawn to show how the app looks, with made-up people and details.' if ss[0]['kind'] == 'drawn' else 'Every picture uses made-up names and details.')
 
 # ------------------------------------------------------------------ pieces
 def fdroid_link(repo_key):
@@ -385,48 +386,103 @@ def tile(slug):
     old = status(slug)[1] == 'old'
     return acard('/apps/' + slug, slug, a['name'], a['tagline'], a['colour'], '%s · %s%s' % (version(slug), rel_word(slug).lower(), ' · older code' if old else ''), 'old' if old else 'ok')
 
-# ------------------------------------------------------------------ Your day
-# Seven times of one made-up Saturday: (hour, am/pm, heading, words, app whose picture shows, which picture, the apps for that time).
-# The pictures are the apps' own (tools/shots.json); the sky and sun for each time are .y1 to .y7 in site.css.
-DAY = [
-    ('7:00', 'am', 'Hot already, and a storm on the way', 'Plenty Weather shows the forecast and any warnings before you leave the house.',
-     'weather', 1, ['weather', 'clock', 'calendar', 'news', 'health']),
-    ('9:38', 'am', 'Sarah\u2019s running late. Save her a seat', 'Plenty Talk keeps your calls and texts together, and warns you about likely scams.',
-     'talk', 4, ['talk', 'phone', 'messages', 'contacts', 'mail']),
-    ('12:40', 'pm', 'Boarding at gate 12, signal or not', 'Plenty Wallet keeps your tickets and cards on your phone, so they open without the internet.',
-     'wallet', 1, ['wallet', 'maps', 'camera', 'find', 'files']),
-    ('3:30', 'pm', 'Whoever gets to the shops first ticks it off', 'Share a shopping list in Plenty To Do, and everyone sees what still needs buying.',
-     'to-do', 2, ['to-do', 'budget', 'price-tracker', 'warranty', 'calculator']),
-    ('6:00', 'pm', 'Lamb shawarma, one step at a time', 'Plenty Recipes walks you through dinner, and rings like an alarm when something\u2019s ready.',
-     'recipes', 1, ['recipes', 'plants', 'notes', 'gallery']),
-    ('10:00', 'pm', 'One more album, then lights out', 'Plenty Music plays the music you own, and stops by itself when the sleep timer runs out.',
-     'music', 2, ['music', 'bookmarks', 'voice-recorder', 'scan']),
-    ('3:00', 'am', 'Everyone\u2019s asleep, and it\u2019s all backed up', 'If you use Plenty Connect at home, it saves a copy of everyone\u2019s things while you sleep.',
-     'connect', 1, ['connect']),
-]
-def your_day():
-    def where(a): return '#/connect' if a == 'connect' else '#/apps/' + a
-    def short(a): return 'Connect' if a == 'connect' else gname(a).replace('Plenty ', '')
-    tabs = panels = ''
-    # 9:38 am is drawn, not a picture from the app, so the made-up person's name matches the heading
-    sarah = mock_chat('Sarah Hart', '#E0719B', [('in', 'Are we still on for lunch?'), ('out', 'Yes! 12 at the usual spot'), ('in', 'Running 10 min late, save me a seat'), ('out', 'Will do. I\u2019ll grab the corner table')],
-                      'A made-up text conversation with Sarah Hart, who is running ten minutes late.')
-    for i, (h, p, title, text, app, n, apps) in enumerate(DAY):
-        tabs += '<button type="button" class="ytab y%d" data-day="%d" aria-pressed="%s"><i aria-hidden="true"></i><b>%s<br>%s</b></button>' % (i + 1, i, 'true' if i == 0 else 'false', h, p)
-        icons = ''.join('<a href="%s">%s%s</a>' % (where(a), ai(a, ''), esc(short(a))) for a in apps if a == 'connect' or a in BY)
-        panels += ('<article class="ypanel y%d%s" data-daypanel="%d"><div class="ytext"><p class="ytime">%s&nbsp;%s</p><h3>%s</h3><p class="lede">%s</p>'
-                   '<p class="ylab">Apps for this time of day</p><div class="iconrow">%s</div>'
-                   '<div class="btns"><button class="btn" type="button" data-daystep="-1">Earlier</button><button class="btn main" type="button" data-daystep="1">Later</button>'
-                   '<a class="more" href="%s">More about %s %s</a></div></div>'
-                   '<div class="ysky"><i aria-hidden="true"></i>%s</div></article>') % (
-            i + 1, ' on' if i == 0 else '', i, h, p, esc(title), esc(text), icons, where(app), esc(short(app)), ic('arrow', 'arr'), sarah if app == 'talk' else dev(shot1(app, n)))
-    return ('<div class="band" id="your-day"><div class="wrap section"><div class="head center reveal"><span class="kicker">Your day</span>'
-            '<h2>How Plenty fits your&nbsp;day</h2><p class="lede">Pick a time, and see what the apps do for one made-up family on one&nbsp;Saturday.</p></div>'
-            '<div class="yday reveal"><div class="ystrip" role="group" aria-label="Pick a time of day">%s</div>%s</div></div></div>') % (tabs, panels)
+# ------------------------------------------------------------------ wayfinding: breadcrumbs, At a glance, next and previous
+def crumbs(name):
+    """Home › Apps › the app, on every app's page."""
+    return ('<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><span aria-hidden="true">›</span><a href="#/apps">Apps</a>'
+            '<span aria-hidden="true">›</span><span aria-current="page">%s</span></nav>') % esc(name.replace('Plenty ', ''))
+
+def page_of(s):
+    """Where an app's page is, and its name, for the links between app pages."""
+    if s == 'connect': return '/connect', 'Plenty Connect'
+    if s in C['BRANDS']: return '/' + s, C['BRANDS'][s]['name']
+    if s == 'flow': return '/flow', FLOW['name']
+    if s in C['COMING']: return ('/apps/' + s if C['COMING'][s]['family'] else '/' + s), C['COMING'][s]['name']
+    return '/apps/' + s, gname(s)
+
+def app_ring():
+    """Every app page in the order of the Apps page: the groups, then Connect, the Australian apps, Watch and Flow."""
+    seen, out = set(), []
+    for s in [x for g in GROUPS for x in g[2]] + ['connect', 'restock', 'little-joey', 'refuel', 'watch', 'flow']:
+        if s not in seen:
+            seen.add(s); out.append(s)
+    return out
+
+def prev_next(slug):
+    """The previous and next app, at the foot of each app's page (going round at the ends)."""
+    ring = app_ring()
+    if slug not in ring: return ''
+    i = ring.index(slug)
+    (pr, pn), (nr, nn) = page_of(ring[i - 1]), page_of(ring[(i + 1) % len(ring)])
+    return ('<div class="wrap section tight"><nav class="pn" aria-label="More apps"><a class="pn-a prev" href="#%s"><small>Previous app</small><span>%s<b>%s</b></span></a>'
+            '<a class="pn-all" href="#/apps">All apps</a><a class="pn-a next" href="#%s"><small>Next app</small><span><b>%s</b>%s</span></a></nav></div>') % (
+        pr, ai(ring[i - 1], ''), esc(pn), nr, esc(nn), ai(ring[(i + 1) % len(ring)], ''))
+
+def works_with(slug):
+    links = ''.join('<a class="chip" href="#%s">%s%s</a>' % (page_of(s)[0], ai(s, ''), esc(page_of(s)[1].replace('Plenty ', '')))
+                    for s in C['WORKS_WITH'].get(slug, []) if s in BY or s in DEV or s in C['COMING'] or s in C['BRANDS'])
+    return '<div class="ww"><b>Works well with</b><div class="chips">%s</div></div>' % links if links else ''
+
+def glance(slug, what, offline=None, syncs=None, online=None, state=None):
+    """At a glance: the same short box on every app's page. What it's for, whether it works offline, whether it syncs
+    with Plenty Connect, what goes online, and where it's up to."""
+    rows = [('For', what)]
+    if offline is not None: rows.append(('Works offline', offline))
+    if syncs is not None: rows.append(('Syncs with Plenty Connect', syncs))
+    if online is not None: rows.append(('What goes online', online))
+    if state: rows.append(('Status', state))
+    return ('<div class="wrap"><section class="glance reveal" aria-labelledby="gl-%s"><h2 id="gl-%s">At a glance</h2><dl>%s</dl>%s</section></div>') % (
+        slug, slug, ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(k), inline(v)) for k, v in rows), works_with(slug))
+
+def yes_no(words, yes='Yes'):
+    """'Nothing. …' from the sync list means no; anything else is yes, with what it keeps in step."""
+    if words.startswith('Nothing.') and '. ' in words:
+        return 'No. ' + first_sentence(words.split('. ', 1)[1])
+    w = first_sentence(words) if words else ''
+    return '%s: %s' % (yes, w[:1].lower() + w[1:]) if w else yes
+
+def state_words(v):
+    """Released from 1.0; in testing (beta) before that; the version F-Droid serves."""
+    return ('In testing: beta %s on F-Droid' % v) if in_dev(v) else ('Released: %s on F-Droid' % v)
 
 # ================================================================== HOME
+def drawn(name, eager=False):
+    """A drawn phone picture (public/img/drawn, made by tools/draw_screens.py) in the phone mock-up. The alt text is the
+    picture's own label, so the words and the picture can't drift apart."""
+    svg = open(os.path.join(OUT, 'img', 'drawn', name + '.svg'), encoding='utf-8').read()
+    alt = html.unescape(re.search(r'aria-label="([^"]*)"', svg).group(1))
+    return '<span class="dev"><img class="shot" src="/img/drawn/%s.svg" width="360" height="760" alt="%s"%s decoding="async"></span>' % (
+        name, esc(alt), '' if eager else ' loading="lazy"')
+
+def your_day():
+    """Your day: seven times of one made-up Saturday, each with its app and a picture that matches its words."""
+    tabs = panels = ''
+    for i, (t, head, words, pic, slug, apps) in enumerate(C['YOUR_DAY']):
+        k = 'y%d' % (i + 1)
+        tabs += '<button type="button" class="ytab %s" data-day="%d" aria-pressed="%s" aria-label="%s"><i aria-hidden="true"></i><b>%s</b></button>' % (
+            k, i, 'true' if i == 0 else 'false', esc(t + ': ' + head), t.replace(' ', '<br>'))
+        href = '#/connect' if slug == 'connect' else '#/apps/%s' % slug
+        name = 'Connect' if slug == 'connect' else gname(slug).replace('Plenty ', '')
+        row = ''.join('<a href="%s">%s%s</a>' % ('#/connect' if s == 'connect' else '#/apps/%s' % s, ai(s, ''), esc('Connect' if s == 'connect' else gname(s).replace('Plenty ', '')))
+                      for s in apps if s == 'connect' or s in BY or s in DEV)
+        panels += ('<article class="ypanel %s%s" data-daypanel="%d"><div class="ytext"><p class="ytime">%s</p><h3>%s</h3><p class="lede">%s</p>'
+                   '<p class="ylab">Apps for this time of day</p><div class="iconrow">%s</div><div class="btns"><button class="btn" type="button" data-daystep="-1">Earlier</button>'
+                   '<button class="btn main" type="button" data-daystep="1">Later</button><a class="more" href="%s">More about %s %s</a></div></div>'
+                   '<div class="ysky"><i aria-hidden="true"></i>%s</div></article>') % (
+            k, ' on' if i == 0 else '', i, t.replace(' ', '&nbsp;'), nb(head), esc(words), row, href, esc(name), ic('arrow'), drawn(pic))
+    return ('<div class="band" id="your-day"><div class="wrap section"><div class="head center reveal"><span class="kicker">Your day</span><h2>How Plenty fits your&nbsp;day</h2>'
+            '<p class="lede">Pick a time, and see what the apps do for one made-up family on one&nbsp;Saturday.</p></div>'
+            '<div class="yday reveal"><div class="ystrip" role="group" aria-label="Pick a time of day">%s</div>%s</div>'
+            '<p class="small quiet center yfoot">The pictures are drawn to show how each app looks, with made-up people and&nbsp;places.</p></div></div>') % (tabs, panels)
+
+def ways():
+    """Find your way: five plain questions, each going to the page that answers it."""
+    cards = ''.join('<a class="way reveal" href="#%s"><span class="icotile">%s</span><b>%s</b><span>%s</span></a>' % (r, ic(i_), nb(t), esc(x)) for t, x, r, i_ in C['WAYS'])
+    return ('<div class="wrap section tight" id="find-your-way"><div class="head center reveal"><span class="kicker">Find your way</span><h2>Start with a&nbsp;question</h2></div>'
+            '<div class="ways stagger">%s</div></div>') % cards
+
 def home():
-    fan = ''.join(dev(shot1(s, n), eager=True) for s, n in [('music', 2), ('talk', 1), ('messages', 1), ('calendar', 1), ('recipes', 1)])
+    fan = ''.join(drawn(n, eager=True) for n in ['music-sleep', 'talk-calls', 'messages-inbox', 'calendar-month', 'recipes-tonight'])
     n_apps = len(APPS); n_all = len(APPS) + len(DEV)
     all_slugs = [s for g in GROUPS for s in g[2] if s in BY]
     half = len(all_slugs) // 2
@@ -443,26 +499,22 @@ def home():
         return '''<div class="spot%s reveal"><div class="spot-vis" style="--c:%s">%s</div>
 <div><span class="name">%s %s</span><h3>%s</h3><p class="lede">%s</p><ul class="ticks">%s</ul>
 <a class="btn" href="#/apps/%s">More about %s %s</a></div></div>''' % (
-            ' flip' if flip else '', a['colour'], ''.join(dev(shot1(s, n)) for s, n in picks), ai(slug, 's'), esc(a['name']), nb(head), text,
+            ' flip' if flip else '', a['colour'], ''.join(drawn(n) for n in picks), ai(slug, 's'), esc(a['name']), nb(head), text,
             ''.join('<li><div>%s</div></li>' % t for t in ticks), slug, esc(a['name'].replace('Plenty ', '')), ic('arrow', 'arr'))
-    spots = (spot('talk', [('talk', 1), ('talk', 4)], 'Calls, texts and contacts, in one app',
+    spots = (spot('talk', ['talk-calls', 'talk-sarah'], 'Calls, texts and contacts, in one app',
                   'Your phone, texting and contacts app in one, with no ads and nothing locked in.',
                   ['<b>Scam checks</b> on every call and text, done on your phone.', '<b>Pinned people and Needs you</b> at the top: the calls and texts you haven\'t got back to.', '<b>Voicemail in words,</b> written down on the phone itself.']) +
-             spot('calendar', [('calendar', 1), ('calendar', 2)], 'Your week and the family\'s, side by side',
+             spot('calendar', ['calendar-month', 'calendar-event'], 'Your week and the family\'s, side by side',
                   'Every calendar you have in one place, each in its own colour.',
                   ['<b>Share a calendar</b> with the household, or just some people.', '<b>School terms and public holidays</b> from a link, with no extra app.', '<b>Standard .ics files</b> in and out, so you\'re never locked in.'], flip=True) +
-             spot('recipes', [('recipes', 1), ('recipes', 3)], 'What\'s for dinner, and what to buy',
+             spot('recipes', ['recipes-tonight', 'recipes-cook'], 'What\'s for dinner, and what to buy',
                   'The family\'s recipes together: saved from a link, scanned from a cookbook or written yourself.',
                   ['<b>Find by what\'s in the fridge,</b> the time you have, or the effort you feel like.', '<b>Cook step by step,</b> with timers that ring like an alarm.', '<b>Plan the week</b> and add up the shopping list.']) +
-             spot('to-do', [('to-do', 2), ('to-do', 1)], 'Lists for the day, and for the shops',
+             spot('to-do', ['to-do-shopping', 'to-do-today'], 'Lists for the day, and for the shops',
                   'To-do and shopping lists that stay on your phone, work offline, and can be shared at home.',
                   ['<b>Share a list</b> with the household or just some people: each can tick it, or only see it.', '<b>Shopping lists</b> get their own tab, with ticked items sliding to the bottom.', '<b>Due dates and reminders,</b> with a Done button right on the notification.'], flip=True))
     looks = ''.join('<div><i style="width:%dpx;height:%dpx"></i><b>%s</b></div>' % (w, h, t) for (t, _), (w, h) in zip(C['LOOKS'], [(26, 48), (26, 48), (22, 40), (22, 40), (56, 42), (48, 26), (26, 48)]))
     BETA_NOTE = beta_note()
-    YDAY = your_day()
-    # little pop-ups floating over the fan of pictures: decoration only, so hidden from screen readers
-    chips = ''.join('<span class="fchip c%d" aria-hidden="true">%s%s</span>' % (i, ai(a, 's'), t) for i, (a, t) in enumerate(
-        [('calendar', 'Dentist, 3&nbsp;pm'), ('recipes', 'Shawarma tonight'), ('to-do', 'Milk, bread, apples'), ('voice-recorder', 'Note to self')], 1))
     steps = ''.join('<li><b aria-hidden="true">%d</b><div><h3>%s</h3><p>%s</p><a class="more" href="%s">%s %s</a></div></li>' % (i, t, w, h, l, ic('arrow')) for i, (t, w, h, l) in enumerate([
         ('Install F-Droid', 'It\u2019s a free app store, and you don\u2019t need an&nbsp;account.', 'https://f-droid.org/F-Droid.apk', 'Download F-Droid'),
         ('Add Plenty to it', 'One tap on your phone, or scan the code from your computer\u2019s&nbsp;screen.', '#/download', 'Add the repo'),
@@ -477,12 +529,12 @@ def home():
   <div class="btns"><a class="btn main lg" href="#/download">{FDROID} Get it on F-Droid</a><a class="btn ghost lg" href="#/apps">Browse Plenty Apps {ic('arrow', 'arr')}</a></div>
   <div class="promise-line"><span>{ic('check')} No account</span><span>{ic('check')} No ads</span><span>{ic('check')} No tracking</span><span>{ic('check')} No Google services needed</span></div>
  </div></div>
- <div class="fan">{fan}{chips}</div>
+ <div class="fan">{fan}</div>
  <p class="fancap">Plenty Music, Talk, Messages, Calendar and Recipes, with made-up&nbsp;data.</p>
  {marquee}
 </div>
-
-{YDAY}
+{ways()}
+{your_day()}
 
 <div class="wrap section"><div class="head center reveal"><span class="kicker">What you can count on</span><h2>Private by&nbsp;design</h2>
 <p class="lede">Every Plenty app keeps these promises. If one ever doesn't, that's a bug, and we'd like to hear about&nbsp;it.</p></div>
@@ -727,7 +779,7 @@ def app_page(a):
     faq_html = ('<div class="wrap section tight" id="help"><div class="head"><span class="kicker">Help</span><h2>%s</h2></div>%s<p class="small quiet" style="margin-top:16px">Settings, backups, moving phones, sharing and Plenty Connect work the same way in every app: see <a href="#/help">Help</a>. <a href="%s/%s/issues">Report a problem or share an idea</a>.</p></div>' % (
         nb('Questions about %s' % short), qa_list(faq) if faq else '', GH, repo))
     body = f'''<div class="apphero" style="--c:{glow}"><div class="wrap"><div>
-{banner}<nav class="crumbs" aria-label="Breadcrumb"><a href="#/apps">Plenty Apps</a><span aria-hidden="true">›</span><span>{esc(group)}</span></nav>
+{banner}{crumbs(name)}
 <div class="apptitle">{ai(slug, 'xl', name + ' icon')}<div><h1>{esc(name)}</h1></div></div>
 <p class="tag">{esc(a['tagline'])}</p>
 <div class="chips" style="margin-bottom:20px">{'<span class="chip indev"><span class="dot"></span>Redesign in development</span>' if redesign else ''}{relchip}<span class="chip">Version {esc(v)}</span>{'<span class="chip warn">Older code, moving to Rust later</span>' if kind == 'old' else ''}</div>
@@ -737,6 +789,7 @@ def app_page(a):
 </div>
 {hero_duo(slug, name, colour)}
 </div></div>
+{glance(slug, a.get('summary') or a['tagline'], C['OFFLINE'].get(slug, 'Yes.'), yes_no(a.get('sync', '')), a.get('online') or "Only your own server, if you join one. Nothing else.", state_words(v))}
 <div class="wrap">{redesign}<dl class="facts reveal"><div><dt>Version</dt><dd>{esc(v)} · {rel_word(slug).lower()}</dd></div><div><dt>Built with</dt><dd class="w">{esc(lang)}</dd></div><div><dt>Android</dt><dd class="w">8 and newer, no Google services</dd></div><div><dt>Licence</dt><dd>{esc(a.get('licence', 'GPL-3.0-or-later'))}</dd></div><div><dt>App ID</dt><dd class="mono">{esc(a['id'])}</dd></div><div><dt>Group</dt><dd class="w">{esc(group)}</dd></div></dl></div>
 <div class="wrap section tight" style="padding-top:clamp(48px,6vw,80px)">{gallery(slug, name, colour)}</div>
 <div class="wrap section tight"><div class="head reveal"><span class="kicker">Privacy facts</span><h2>What stays, what syncs, what goes&nbsp;online</h2></div>
@@ -752,6 +805,7 @@ def app_page(a):
 {faq_html}
 <div class="wrap section tight">{install_block('apps', repo, 'Get %s' % name)}</div>
 <div class="wrap section tight"><h2 style="font-size:1.4rem">Thank you</h2><p class="quiet">{esc(name)} is built with these open-source projects. Thank you to everyone who makes them.</p><div class="chips">{built}{credits}<a class="chip" href="#/about">Every library and its licence</a></div></div>
+{prev_next(slug)}
 '''
     return section('/apps/' + slug, name, body)
 
@@ -774,16 +828,19 @@ def coming_page(slug):
 <tr><td>Mozilla account and sync</td><td>Not in the app; sync is through your own Plenty Connect</td></tr></table></div>
 <p class="small quiet" style="margin-top:16px">Before the first release, the full list of defaults will be here and in the app's README.</p></div>'''
     body = '''<div class="apphero" style="--c:%s"><div class="wrap"><div>
-<nav class="crumbs" aria-label="Breadcrumb"><a href="#/apps">%s</a><span aria-hidden="true">›</span><span>Coming later</span></nav>
+%s
 <div class="apptitle">%s<div><h1>%s</h1></div></div><p class="tag">%s</p>
 <div class="chips" style="margin-bottom:20px"><span class="chip later"><span class="dot"></span>Coming later</span><span class="chip">Designed, not built yet</span></div>
 <p class="intro">%s</p><p class="quiet" style="max-width:38rem">%s We'll build it once the other apps are finished and out.</p>
 <div class="btns" style="margin-top:24px"><a class="btn" href="%s/plenty-%s">%s Follow it on GitHub</a><a class="btn ghost" href="#/development">See the roadmap</a></div></div>
 %s</div></div>
-%s
-<div class="wrap section tight"><div class="head"><span class="kicker">The design</span><h2>What it will&nbsp;do</h2></div><div class="masonry">%s</div></div>%s''' % (
-        c['colour'], 'Plenty Apps' if c['family'] else 'Plenty Software', ai(slug, 'xl', c['name'] + ' icon'), c['name'], esc(c['tag']), esc(c['intro']), where,
-        GH, slug, ic('github'), hero_duo(slug, c['name'], c['colour']), gal, feats, extra)
+%s%s
+<div class="wrap section tight"><div class="head"><span class="kicker">The design</span><h2>What it will&nbsp;do</h2></div><div class="masonry">%s</div></div>%s%s''' % (
+        c['colour'], crumbs(c['name']), ai(slug, 'xl', c['name'] + ' icon'), c['name'], esc(c['tag']), esc(c['intro']), where,
+        GH, slug, ic('github'), hero_duo(slug, c['name'], c['colour']),
+        glance(slug, c['tag'], syncs=('Yes: bookmarks, history and tabs, through your own Plenty Connect. Private tabs never.' if slug == 'browser' else
+                                      "No. Your Jellyfin server already holds your library." if slug == 'watch' else None), state='Coming later: designed, not built yet'),
+        gal, feats, extra, prev_next(slug))
     return section('/apps/' + slug if c['family'] else '/' + slug, c['name'], body)
 
 def developing_page(slug):
@@ -792,16 +849,17 @@ def developing_page(slug):
     c = DEV[slug]
     feats = feat_cards(c['features'])
     body = '''<div class="apphero" style="--c:%s"><div class="wrap"><div>
-<nav class="crumbs" aria-label="Breadcrumb"><a href="#/apps">Plenty Apps</a><span aria-hidden="true">›</span><span>%s</span></nav>
+%s
 <div class="apptitle">%s<div><h1>%s</h1></div></div><p class="tag">%s</p>
 <div class="chips" style="margin-bottom:20px"><span class="chip indev"><span class="dot"></span>In development</span><span class="chip">%s</span></div>
 <p class="intro">%s</p><p class="quiet" style="max-width:38rem">It isn't out yet. When it is, it comes from the Plenty Apps F-Droid repo like the rest of the family, signed with the same key, and it'll be announced on the <a href="#/news">News page</a>.</p>
 <div class="btns" style="margin-top:24px"><a class="btn" href="#/apps">Browse the apps</a><a class="btn ghost" href="#/development#roadmap">See what's coming</a></div></div>
 %s</div></div>
+%s
 <div class="wrap section tight"><div class="head"><span class="kicker">What it does</span><h2>%s</h2></div><div class="masonry">%s</div></div>
-<div class="band"><div class="wrap section tight"><div class="head reveal" style="margin-bottom:24px"><span class="kicker">The family</span><h2 style="font-size:clamp(1.5rem,2.4vw,1.9rem)">What every Plenty app&nbsp;has</h2></div><div class="family-strip">%s</div></div></div>''' % (
-        c['colour'], esc(c['group']), ai(slug, 'xl', c['name'] + ' icon'), esc(c['name']), esc(c['tag']), esc(c['built']), esc(c['intro']),
-        hero_duo(slug, c['name'], c['colour']), nb('What %s is being built to do' % c['name']), feats, family_strip())
+<div class="band"><div class="wrap section tight"><div class="head reveal" style="margin-bottom:24px"><span class="kicker">The family</span><h2 style="font-size:clamp(1.5rem,2.4vw,1.9rem)">What every Plenty app&nbsp;has</h2></div><div class="family-strip">%s</div></div></div>%s''' % (
+        c['colour'], crumbs(c['name']), ai(slug, 'xl', c['name'] + ' icon'), esc(c['name']), esc(c['tag']), esc(c['built']), esc(c['intro']),
+        hero_duo(slug, c['name'], c['colour']), glance(slug, c['tag'], state='In development: not out yet'), nb('What %s is being built to do' % c['name']), feats, family_strip(), prev_next(slug))
     return section('/apps/' + slug, c['name'], body)
 
 def brand_page(slug):
@@ -817,24 +875,26 @@ def brand_page(slug):
     if slug == 'restock':
         extra += '<div class="wrap"><div class="infocard" style="margin-top:28px"><span class="i" aria-hidden="true">i</span><p><b>Moving to Plenty Connect.</b> Restock is being rebuilt on Plenty Core, and will sync through Plenty Connect. The separate Restock server is being retired: people using one will see a notice in the app explaining the move, with nothing lost. Without a server, phones keep sharing straight over Wi-Fi. Restock on iPhone and iPad is installed from a computer for now.</p></div></div>'
     body = '''<div class="apphero" style="--c:%s"><div class="wrap"><div>
-%s<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Plenty Software</a><span aria-hidden="true">›</span><span>%s</span></nav>
+%s%s
 <div class="apptitle">%s<div><h1>%s</h1></div></div><p class="tag">%s</p>
 <div class="chips" style="margin-bottom:20px"><span class="chip %s"><span class="dot"></span>%s</span><span class="chip">Its own F-Droid repo</span></div>
 <p class="intro">%s</p>
 <div class="btns" style="margin-top:28px"><a class="btn main lg" href="#install-%s-%s" data-fdroid="%s">%s Get it on F-Droid</a><a class="btn" href="%s/%s">%s GitHub</a></div>
 %s</div>
 %s</div></div>
+%s
 <div class="wrap"><dl class="facts four reveal"><div><dt>Version</dt><dd>%s</dd></div><div><dt>Made by</dt><dd>Plenty Software</dd></div><div><dt>Android</dt><dd class="w">8 and newer, no Google services</dd></div><div><dt>Licence</dt><dd>GPL-3.0-or-later</dd></div></dl></div>%s
 <div class="wrap section tight" style="padding-top:clamp(48px,6vw,80px)">%s</div>%s
 <div class="wrap section tight"><div class="head"><span class="kicker">What's in it</span><h2>Made for how you really&nbsp;use&nbsp;it</h2></div><div class="masonry">%s</div><p class="small quiet" style="margin-top:16px">%s</p></div>
 <div class="wrap section tight">%s</div>
-<div class="wrap section tight" id="help"><div class="head"><span class="kicker">Help</span><h2>%s</h2></div><p class="quiet">Open an issue on <a href="%s/%s/issues">%s's GitHub page</a>: say what you did, what you expected and what happened, with the app and Android versions. Or email <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a>. Settings, backups and sharing work much the same as in every Plenty app: see <a href="#/help">Help</a>.</p></div>''' % (
+<div class="wrap section tight" id="help"><div class="head"><span class="kicker">Help</span><h2>%s</h2></div><p class="quiet">Open an issue on <a href="%s/%s/issues">%s's GitHub page</a>: say what you did, what you expected and what happened, with the app and Android versions. Or email <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a>. Settings, backups and sharing work much the same as in every Plenty app: see <a href="#/help">Help</a>.</p></div>%s''' % (
         b['colour'], dev_banner("%s is still in development, so we don't recommend relying on it every day just&nbsp;yet." % esc(b['name'])) if in_dev(version(slug) or b['version']) else '',
-        b['name'], ai(slug, 'xl', b['name'] + ' icon'), b['name'], esc(b['tag']), 'warn' if in_dev(version(slug) or b['version']) else 'ok', esc(b['status']), esc(b['intro']),
+        crumbs(b['name']), ai(slug, 'xl', b['name'] + ' icon'), b['name'], esc(b['tag']), 'warn' if in_dev(version(slug) or b['version']) else 'ok', esc(b['status']), esc(b['intro']),
         rk, b['repo'], fdroid_link(rk), FDROID, GH, b['repo'], ic('github'),
         trust_line(['No account', 'No ads or tracking', 'Open source']), hero_duo(slug, b['name'], b['colour']),
+        glance(slug, b['tag'], C['OFFLINE'].get(slug), C['BRAND_GLANCE'][slug][0], C['BRAND_GLANCE'][slug][1], state_words(version(slug) or b['version'])),
         esc(version(slug) or b['version']), extra, gal, verdicts, feats, esc(b['note']), install_block(rk, b['repo'], 'Get %s' % b['name']),
-        nb('Help with %s' % b['name']), GH, b['repo'], esc(b['name']))
+        nb('Help with %s' % b['name']), GH, b['repo'], esc(b['name']), prev_next(slug))
     return section('/' + slug, b['name'], body)
 
 def flow_page():
@@ -866,13 +926,14 @@ def flow_page():
     banner = dev_banner("%s is still in development, so we don't recommend relying on it every day just&nbsp;yet." % esc(name)) if in_dev(v) else ''
     rel = rel_word('', v)
     body = f"""<div class="apphero" style="--c:{colour}"><div class="wrap"><div>
-{banner}<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Plenty Software</a><span aria-hidden="true">›</span><span>Other apps</span></nav>
+{banner}{crumbs(name)}
 <div class="apptitle">{ai(slug, 'xl', name + ' icon')}<div><h1>{esc(name)}</h1></div></div><p class="tag">{esc(f['tag'])}</p>
 <div class="chips" style="margin-bottom:20px"><span class="chip {'warn' if in_dev(v) else 'ok'}"><span class="dot"></span>{rel}</span><span class="chip">Version {esc(v)}</span><span class="chip">iPhone and iPad</span><span class="chip">Its own look</span></div>
 <p class="intro">{esc(f['intro'])}</p>
 <div class="btns" style="margin-top:28px"><a class="btn main lg" href="#get-it">{ic('download')} How to get it</a><a class="btn" href="{gh}">{ic('github')} Source code</a><a class="btn ghost" href="{gh}/releases">What's new</a></div>
 {trust_line(['No account', 'No ads or tracking', 'Works offline', 'Open source'])}</div>
 {hero_duo(slug, name, colour)}</div></div>
+{glance(slug, f['tag'], 'Yes.', 'No. It keeps everything on your iPhone or iPad.', 'Nothing. Everything stays on your device.', state_words(v))}
 <div class="wrap"><dl class="facts reveal"><div><dt>Version</dt><dd>{esc(v)} · {rel.lower()}</dd></div><div><dt>Released</dt><dd>{esc(f['released'])}</dd></div><div><dt>Made by</dt><dd>Plenty Software</dd></div><div><dt>iPhone and iPad</dt><dd class="w">iOS and iPadOS 15 or newer</dd></div><div><dt>Licence</dt><dd>GPL-3.0-or-later</dd></div><div><dt>App ID</dt><dd class="mono">{esc(f['id'])}</dd></div></dl></div>
 <div class="wrap section tight" style="padding-top:clamp(48px,6vw,80px)">{gallery(slug, name, colour)}</div>
 <div class="wrap section tight"><div class="head center reveal"><span class="kicker">A class, start to finish</span><h2>From a blank page to the end of&nbsp;class</h2><p class="lede">{esc(f['walk_intro'])}</p></div>{walks}</div>
@@ -889,6 +950,7 @@ def flow_page():
 <div class="btns" style="margin-top:26px"><a class="btn main" href="{gh}/releases/latest">{ic('download')} Get the newest release</a><a class="btn" href="{gh}/blob/main/docs/IPHONE.md">The full install guide</a></div></div></div>
 <div class="wrap section tight" id="help"><div class="head"><span class="kicker">Help</span><h2>{nb('Help with ' + name)}</h2></div><p class="quiet">Open an issue on <a href="{gh}/issues">{esc(name)}'s GitHub page</a>: say what you did, what you expected and what happened, with the app version and your iPhone or iPad. Or email <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a>.</p></div>
 <div class="wrap section tight"><h2 style="font-size:1.4rem">Thank you</h2><p class="quiet">{esc(name)} is built with these open-source projects. Thank you to everyone who makes them.</p><div class="chips">{built}</div></div>
+{prev_next(slug)}
 """
     return section('/flow', name, body)
 
@@ -907,13 +969,15 @@ def connect_page():
     volumes:
       - ./data:/data'''
     body = f'''<div class="apphero" style="--c:#13305A"><div class="wrap"><div>
-{dev_banner("Plenty Connect is still in development, so we don't recommend relying on it every day just&nbsp;yet.") if in_dev(version('connect')) else ''}<nav class="crumbs" aria-label="Breadcrumb"><a href="#/apps">Plenty Apps</a><span aria-hidden="true">›</span><span>The household server</span></nav>
+{dev_banner("Plenty Connect is still in development, so we don't recommend relying on it every day just&nbsp;yet.") if in_dev(version('connect')) else ''}{crumbs('Plenty Connect')}
 <div class="apptitle">{ai('connect', 'xl', 'Plenty Connect icon')}<div><h1>Plenty Connect</h1></div></div><p class="tag">Your household's own&nbsp;server.</p>
 <div class="chips" style="margin-bottom:20px"><span class="chip {'warn' if in_dev(version('connect')) else 'ok'}"><span class="dot"></span>{rel_word('connect')}</span><span class="chip">Server and app {esc(version('connect'))}</span><span class="chip">Rust, on Plenty Core</span></div>
 <p class="intro">{inline(c['intro'])}</p>
 <div class="btns" style="margin-top:28px"><a class="btn main lg" href="#run-it">{ic('server')} Run it at home</a><a class="btn" href="#install-apps-plenty-connect" data-fdroid="{fdroid_link('apps')}">{FDROID} Get the phone app</a><a class="btn ghost" href="{GH}/plenty-connect">{ic('github')} GitHub</a></div>
 {trust_line(['Runs at home', 'Encrypted link and disk', 'Optional', 'Open source'])}</div>
 {hero_duo('connect', 'Plenty Connect', '#0F1F3A')}</div></div>
+<div class="wrap"><div class="trio stagger">{''.join('<section class="card reveal"><div class="icotile">%s</div><h2>%s</h2><p>%s</p></section>' % (ic(i_), esc(t_), esc(x_)) for t_, i_, x_ in C['CONNECT_TRIO'])}</div>
+<p class="small quiet trio-foot">{esc(state_words(version('connect')))} · <a href="#run-it">How to run it</a> · <a href="#/apps">The apps that use it</a></p></div>
 <div class="wrap section"><div class="head center"><span class="kicker">How a household works</span><h2>One server for the whole&nbsp;household</h2><p class="lede">One person sets up the server and becomes its first admin. Everyone else joins with one scan, and then every Plenty app on their phone joins with a&nbsp;tap.</p></div>
 <div class="grid g4 stagger">
 <div class="card reveal"><div class="icotile">{ic('phone')}</div><h3>Join once, from any&nbsp;app</h3><p class="quiet">Scan the QR code in any Plenty app and tick the others on the phone, and they all join together. An app you install later just says Welcome back.</p></div>
@@ -931,7 +995,8 @@ def connect_page():
 <div class="btns" style="margin-top:28px"><a class="btn main" href="#/docs/connect-guide">Read the guide</a><a class="btn" href="{GH}/plenty-connect/blob/main/docs/guide.md">The full guide on GitHub</a></div></div>
 <div><div class="card" style="padding:22px"><div class="term" style="border:0;padding:4px 6px"><div class="bar"><s></s><s></s><s></s></div><u>compose.yaml</u></div><pre aria-label="compose.yaml" style="border:0;background:none;padding:0 6px;margin:0"><code>{esc(compose)}</code></pre></div><p class="small quiet" style="margin-top:16px">Phones try the home address first, then an away address you give it: a Cloudflare Tunnel, your own reverse proxy, or Tailscale. Updates are a tap on the web page or in the app, with the small updater container.</p></div></div></div></div>
 <div class="wrap section tight" id="help"><div class="head"><span class="kicker">Help</span><h2>Questions about running&nbsp;it</h2></div>{qa_list(H['CONNECT_FAQ'])}</div>
-<div class="wrap section tight">{install_block('apps', 'plenty-connect', 'Get the Plenty Connect app')}</div>'''
+<div class="wrap section tight">{install_block('apps', 'plenty-connect', 'Get the Plenty Connect app')}</div>
+{prev_next('connect')}'''
     return section('/connect', 'Plenty Connect', body)
 
 def subnav(items, current, label):
