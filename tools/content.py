@@ -22,7 +22,8 @@ ROADMAP = [
     ('Then', 'Restock\'s rebuild', 'Restock is rebuilt on Plenty Core and syncs through Plenty Connect. Its own repo, its own section here and its Australian look stay.'),
     ('Later', 'Plenty Mail, Plenty Maps and Plenty Flow', 'Mail and Maps move to Rust. Plenty Flow, our Pilates app for iPhone and iPad, moves to Plenty Core once Core runs on iPhone. Until then it keeps going as it is.'),
     ('Soon', 'iPhone, iPad and Linux desktop', 'Versions for iPhone and iPad, and desktop apps for Linux, built from the same Rust code on Plenty Core. Android comes first for every new feature.'),
-    ('After that', 'Six new apps', 'Plenty Docs, Launcher, Keyboard, Tools, Pets and Garage are designed and in development. They follow once the rest of the family is up to date.'),
+    ('After that', 'Five new apps', 'Plenty Launcher, Keyboard, Tools, Pets and Garage are designed and in development. They follow once the rest of the family is up to date.'),
+    ('Around mid-2027', 'Plenty Office and Plenty Create', 'Work starts on two new suites, on Linux computers first: Plenty Office (Write, Sheets, Slides and PDF, in place of Plenty Docs) and Plenty Create (Photo Editor first), built on the Craft apps and saved to Plenty Connect.'),
     ('Last', 'Plenty Browser and Plenty Watch', 'Two more new apps, already designed: a privacy-minded browser on Firefox\'s engine, and a front end for your Jellyfin server, on phones, tablets and Android TV.'),
 ]
 
@@ -149,6 +150,7 @@ CONNECT_TRIO = [
 # Words are plain text, or a list of text and (app id, version, words once F-Droid serves that version, words until then),
 # so an item never says a release is out before F-Droid has it, and changes by itself when it arrives.
 NEWS = [
+    ('2027-01-02', 'office-create-planned', 'Plenty Office and Plenty Create are planned', 'Two new suites are planned, built on the Craft apps. Plenty Office has Write, Sheets, Slides and PDF, with one home that opens them, and takes the place of Plenty Docs. Plenty Create starts with Plenty Photo Editor, with more creative apps to come. Both save to your own Plenty Connect. Work starts around mid-2027, on Linux computers first, with phone apps later.', 'office', 'https://plentysoftware.org/office/'),
     ('2027-01-02', 'connect-0-36-6', 'Plenty Connect 0.36.5 and 0.36.6: server health, and I\'m OK asks first',
      ['Admins see the server\'s health on Home: the last backup, the last test restore, how much disk is free and whether it\'s up to date, with the fix as the main button when something\'s wrong. The I\'m OK check asks you 2 hours before your check-by time and again an hour before, and only then tells the people you chose. ',
       ('org.plentysoftware.connect', '0.36.6', 'The app is out now on F-Droid.', 'The app is on its way to F-Droid.')],
@@ -431,16 +433,6 @@ DEVELOPING = {
                   ('See and hear', 'A magnifier, a mirror, a colour finder, a tuner and a metronome.'),
                   ('Count and choose', 'Named counters, dice, a coin and Pick for me, plus Plenty Calculator\'s calculator and converter.'),
                   ('Greyed, never hidden', 'If your phone can\'t do something, the tool is greyed out and says why.')]),
-    'docs': dict(name='Plenty Docs', colour='#852F7A', group='Everyday tools', repo='plenty-docs',
-        tag='Documents, sheets and slides, with shared folders and a way back in time.',
-        built='Rust, on Plenty Core, with LibreOffice\'s engine inside',
-        intro='One app for documents, sheets, slides, drawings and PDFs. It opens and saves Word, Excel and PowerPoint files as well as OpenDocument, works with no server at all, and shares folders with your household through your own Plenty Connect. LibreOffice\'s engine does the hard work; every screen is drawn by Plenty Core.',
-        features=[('Documents, sheets and slides', 'Styles, tables, pictures, comments and suggestions in documents; every LibreOffice function, charts and filters in sheets; layouts, notes and presenting from your phone in slides.'),
-                  ('Ordinary files', 'Opens and saves .docx, .xlsx and .pptx, OpenDocument, .rtf, .csv and more, and reads PDFs. Your files stay files you can open anywhere.'),
-                  ('Shared folders, three levels', 'Share a folder or a single file with the household or chosen people: view only; view and edit; or view, edit and delete. View and edit is where it starts.'),
-                  ('A way back in time', 'Every save is kept as a version you can open side by side and bring back, and a whole folder can go back to a chosen day.'),
-                  ('Locked files', 'Lock a file with a password. It\'s sealed on your phone, so even your server can\'t open it.'),
-                  ('Search inside everything', 'Find a word in any of your files, searched on the phone itself.')]),
     'keyboard': dict(name='Plenty Keyboard', colour='#7C3AED', group='Everyday tools', repo='plenty-keyboard',
         tag='Swipe, tap and voice typing, with no way to go online.',
         built='C++ with a Rust core, on Plenty Core',
@@ -503,11 +495,51 @@ ALIASES = {
     'fuel': ['/refuel'], 'petrol': ['/refuel'], 'diesel': ['/refuel'], 'chargers': ['/refuel'], 'ev': ['/refuel'], 'car': ['/apps/garage', '/refuel'], 'vehicle': ['/apps/garage'], 'rego': ['/apps/garage'],
     'baby': ['/little-joey'], 'joey': ['/little-joey'], 'pilates': ['/flow'], 'reformer': ['/flow'], 'plenty-flow': ['/flow'], 'flowpilates': ['/flow'], 'iphone': ['/flow'], 'ipad': ['/flow'], 'jellyfin': ['/watch'], 'tv': ['/watch'], 'firefox': ['/apps/browser'], 'web': ['/apps/browser'],
     'rss': ['/news', '/apps/news'], 'feed': ['/news', '/apps/news'], 'atom': ['/news'], 'reader': ['/apps/news'],
-    'word': ['/apps/docs'], 'excel': ['/apps/docs'], 'office': ['/apps/docs'], 'libreoffice': ['/apps/docs'], 'spreadsheet': ['/apps/docs'], 'documents': ['/apps/docs', '/apps/scan'],
+    'word': ['/office'], 'excel': ['/office'], 'office': ['/office'], 'libreoffice': ['/office'], 'spreadsheet': ['/office'], 'documents': ['/office', '/apps/scan'],
+    'write': ['/office'], 'sheets': ['/office'], 'slides': ['/office'], 'pdf': ['/office', '/apps/files'], 'create': ['/create'], 'photo-editor': ['/create'], 'photos': ['/create', '/apps/gallery'], 'craft': ['/office', '/create'], 'plenty-docs': ['/office'],
     'home-screen': ['/apps/launcher'], 'typing': ['/apps/keyboard'], 'torch': ['/apps/tools'], 'flashlight': ['/apps/tools'], 'level': ['/apps/tools'], 'compass': ['/apps/tools'],
     'dog': ['/apps/pets'], 'cat': ['/apps/pets'], 'vet': ['/apps/pets'],
     'scam': ['/protect/help', '/protect'], 'scams': ['/protect/help', '/protect'], 'hacked': ['/protect/help'], 'breach': ['/protect/help', '/protect/guides'], 'passwords': ['/protect/start', '/protect/apps'], 'protect': ['/protect'],
     'changelog': ['/docs/core-changes', '/news'], 'releases': ['/docs/core-changes', '/news'], 'roadmap': ['/development'], 'standard': ['/docs/standard'], 'look-book': ['/docs/look-book'],
     'install': ['/download'], 'fdroid': ['/download'], 'f-droid': ['/download'], 'apk': ['/download'], 'google': ['/download'], 'verification': ['/download'],
     'contact': ['/help', '/about'], 'support': ['/help'], 'faq': ['/help'], 'credits': ['/apps/credits', '/about'], 'licence': ['/about'], 'license': ['/about'], 'security': ['/docs/core-security'], 'privacy-policy': ['/privacy'],
+}
+
+# Plenty Office and Plenty Create (Declan, 2 Jan 2027): two suites built on the Craft apps, planned, with work starting
+# around mid-2027, Linux desktop first and phone apps later. Facts come from the handover of 2 January 2027 (Plenty Office
+# handover pack, sections 2 to 5 and 9). No download buttons until they're out. The Craft names are text credit only:
+# none of their logos or marks. Don't name other companies' office or photo products. Pages: /office/ and /create/.
+CRAFT_GH = 'https://github.com/storytold/'
+SUITES = {
+    'office': dict(name='Plenty Office', colour='#852F7A', accent='#7CC8F8',
+        tag='Documents, spreadsheets, slides and PDFs, saved to your own Plenty Connect.',
+        intro='Plenty Office is four apps and one home that opens them. Write for documents, Sheets for spreadsheets, Slides for presentations and PDF for PDFs. Your files are saved to your own Plenty Connect server, so they\'re on your other computers and phones, and backed up at home.',
+        apps=[('write', 'Plenty Write', 'Documents: letters, reports and anything with pages.', 'wordcraft', 'WordCraft'),
+              ('sheets', 'Plenty Sheets', 'Spreadsheets: budgets, rosters and lists with sums.', 'gridcraft', 'GridCraft'),
+              ('slides', 'Plenty Slides', 'Presentations, to show on a screen or save as a PDF.', 'deckcraft', 'DeckCraft'),
+              ('pdf', 'Plenty PDF', 'Read PDFs, and put them in order, join them, split them and protect them.', 'pdfcraft', 'PdfCraft')],
+        home='Plenty Office has one home screen in the Plenty look: Home, Folders, Shared and Starred, your recent files, and a button for each app. Press Write, Sheets, Slides or PDF and that app opens.',
+        sketch=('office/home.svg', 600, 'A sketch of the planned Plenty Office home on a computer, with made-up files. It shows buttons for Write, Sheets, Slides and PDF, a list of recent files, and a Plenty Connect card.'),
+        how=[('One home for four apps', 'The home lists your recent, shared and starred files, and opens each one in the right app.'),
+             ('Saving comes back to the home', 'When you save, you pick a name, a folder and where to keep it. Plenty Connect is picked already. You can choose "This computer only" or "Export a copy" instead.'),
+             ('One person edits at a time', 'Someone opens a file, makes their changes and saves. There\'s no live editing by several people at once.'),
+             ('The apps stay as they are', 'On a computer, Write, Sheets, Slides and PDF look and work the same as the apps they\'re built on. Only the name and logo change.')],
+        later=[('Linux desktop first', 'Plenty Office starts on Linux computers.'),
+               ('Phone apps after that', 'In the Plenty look, with the basics: typing and formatting, editing cells, changing slides, reading, marking up and signing PDFs, and opening and saving to Plenty Connect.'),
+               ('Plenty Files, later', 'Files saved by Plenty Office will show in Plenty Files, in their own folders, sorted by kind.')],
+        mail='Plenty Mail will be rebuilt on MailCraft, from UCS Labs, in the same way. It stays in Plenty Apps, and <a href="#/apps/mail">its own page</a> will say more when that starts.'),
+    'create': dict(name='Plenty Create', colour='#1F2A44', accent='#FF7A45',
+        tag='Creative apps, saved to your own Plenty Connect.',
+        intro='Plenty Create is a home for creative apps. The first is Plenty Photo Editor, for editing photos and pictures in layers. More creative apps are to come. Your pictures and projects are saved to your own Plenty Connect server, so they\'re on your other computers and phones, and backed up at home.',
+        apps=[('photo-editor', 'Plenty Photo Editor', 'Edit photos and pictures in layers, and open and save layered .psd files as well as PNG, JPEG, WebP and TIFF.', 'photocraft', 'PhotoCraft')],
+        more='More creative apps are to come, and each one will be added to the Plenty Create home.',
+        home='Plenty Create has one home screen in the Plenty look: Home, Projects, Shared and Starred, your recent pictures, and buttons to edit a photo, start a new picture or import photos.',
+        sketch=('create/home.svg', 420, 'A sketch of the planned Plenty Create home on a computer, with made-up pictures. It shows buttons to edit a photo, start a new picture and import photos, a row of recent pictures, and a Plenty Connect card.'),
+        how=[('One home for your pictures', 'The home shows your recent, shared and starred pictures, and opens each one in Photo Editor.'),
+             ('Saving comes back to the home', 'When you save, you pick a name, a folder and where to keep it. Plenty Connect is picked already. You can choose "This computer only" or "Export a copy" instead.'),
+             ('The app stays as it is', 'On a computer, Photo Editor looks and works the same as the app it\'s built on. Only the name and logo change.')],
+        later=[('Linux desktop first', 'Plenty Create starts on Linux computers.'),
+               ('A phone app after that', 'In the Plenty look, with the basics: crop, adjust, draw, add words, bring pictures in and send them out, and open and save to Plenty Connect.'),
+               ('Plenty Files, later', 'Pictures saved by Plenty Create will show in Plenty Files, in their own folder.')],
+        mail=''),
 }

@@ -107,6 +107,11 @@ ICON = {
     'plants': '<path d="M12 21v-8M12 13c0-4 3-7 7.5-7 0 4.5-3 7-7.5 7zM12 15c0-3-2.5-5.5-6.5-5.5 0 3.5 2.5 5.5 6.5 5.5z"/>',
     'phone': '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
     'chev': '<path d="M9.5 6l6 6-6 6"/>',
+    'folder': '<path d="M3.5 7.5a2 2 0 012-2h4l2 2.5h7a2 2 0 012 2v7.5a2 2 0 01-2 2h-13a2 2 0 01-2-2z"/>',
+    'image': '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5.5-5.5 4 4 2.5-2.5 4 4"/>',
+    'download': '<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',
+    'edit': '<path d="M4.5 19.5l1-4.5L15.5 5a2.1 2.1 0 013 3l-10 10z"/><path d="M13.5 7l3 3"/>',
+    'sync': '<path d="M20 12a8 8 0 01-13.7 5.6M4 12a8 8 0 0113.7-5.6"/><path d="M18 3v4h-4M6 21v-4h4"/>',
     'turnr': '<path d="M7 21V12a4 4 0 014-4h8M15 4l4 4-4 4"/>',
 }
 
@@ -2804,6 +2809,124 @@ def watch_4():
     return s.svg("The movie library in Plenty Watch, with made-up titles. It's designed, and coming later.")
 
 
+# ------------------------------------------------------------------ Plenty Office and Plenty Create: sketches of the homes
+# On a computer (960 x 600, half the 1920 x 1200 design sketches 03 and 04 of 2 January 2027). Planned, not built: the
+# pages label them as sketches. Made-up files and people only.
+DW, DH = 960, 600
+
+
+def _dt(x, y, s, size=13, weight=400, fill='#FFFFFF', anchor='start', op=None):
+    return '<text x="%s" y="%s" font-size="%s" font-weight="%s" fill="%s" text-anchor="%s"%s>%s</text>' % (
+        x, y, size, weight, fill, anchor, ' opacity="%s"' % op if op else '', e(s))
+
+
+def _dicon(name, x, y, size, colour, width=1.9):
+    k = size / 24
+    return '<g transform="translate(%s %s) scale(%s)" fill="none" stroke="%s" stroke-width="%s" stroke-linecap="round" stroke-linejoin="round">%s</g>' % (
+        x, y, round(k, 4), colour, round(width / k, 3), ICON[name])
+
+
+def _kind(x, y, size, kind):
+    """A file's small tile: a page in the kind's colour, with its mark (lines, bars, a slide, a PDF band)."""
+    col = {'doc': '#2F6FD0', 'sheet': '#217C4F', 'slide': '#B85410', 'pdf': '#2A7886'}[kind]
+    k = size / 36
+    g = ['<rect x="0" y="0" width="36" height="36" rx="9" fill="%s"/>' % col, '<path d="M11 7h10l5 5v16a2 2 0 01-2 2H11a2 2 0 01-2-2V9a2 2 0 012-2z" fill="#FFFFFF"/>']
+    if kind == 'doc':
+        g.append('<path d="M12.5 16h10M12.5 20h10M12.5 24h6" stroke="%s" stroke-width="2" stroke-linecap="round"/>' % col)
+    elif kind == 'sheet':
+        g.append('<path d="M13 26v-4M17.5 26v-8M22 26v-6" stroke="%s" stroke-width="2.6" stroke-linecap="round"/>' % col)
+    elif kind == 'slide':
+        g.append('<circle cx="17.5" cy="20" r="3.6" fill="%s"/>' % col)
+    else:
+        g.append('<rect x="11.5" y="18" width="12" height="6" rx="1.5" fill="%s"/>' % col)
+    return '<g transform="translate(%s %s) scale(%s)">%s</g>' % (x, y, round(k, 4), ''.join(g))
+
+
+def _desk(bar, acc, label, items, search, nav, dh=DH):
+    """The shared frame: the coloured rail on the left, Home, the search box and the sync pill."""
+    p = ['<rect width="%d" height="%d" fill="#000000"/>' % (DW, dh),
+         '<path d="M0 0H56a16 16 0 0 1 16 16V%sa16 16 0 0 1-16 16H0z" fill="%s"/>' % (dh - 16, bar),
+         '<rect x="9" y="15" width="54" height="46" rx="12" fill="#FFFFFF2E"/>']
+    for i, (lab, icn) in enumerate(nav):
+        y = 22 + i * 50
+        p.append(_dicon(icn, 27, y, 18, '#FFFFFF'))
+        p.append(_dt(36, y + 31, lab, 9, 600, '#FFFFFF', 'middle'))
+    p.append(_dicon('gear', 27, dh - 44, 18, '#FFFFFF'))
+    p.append(_dt(96, 44, 'Home', 24, 700))
+    p.append('<rect x="526" y="16" width="240" height="34" rx="17" fill="#1C1D21"/>')
+    p.append(_dicon('search', 540, 24, 18, '#9AA0AA'))
+    p.append(_dt(566, 38, search, 12.5, 400, '#9AA0AA'))
+    p.append('<rect x="778" y="20" width="158" height="26" rx="13" fill="#1C1D21"/>')
+    p.append(_dicon('sync', 790, 26, 14, '#C9CDD4'))
+    p.append(_dt(810, 37, 'Synced 2 minutes ago', 10.5, 400, '#C9CDD4'))
+    p += items
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" role="img" aria-label="%s" font-family="%s">%s</svg>\n') % (
+        DW, dh, DW, dh, e(label), e(FONT), ''.join(p))
+
+
+def _connect_card(acc, count):
+    return ['<rect x="711" y="66" width="225" height="118" rx="16" fill="#16171B"/>',
+            _dicon('sync', 727, 80, 16, acc), _dt(749, 93, 'Plenty Connect', 13, 700),
+            _dt(727, 116, 'Synced 2 minutes ago · %s' % count, 10.5, 400, '#C9CDD4'),
+            _dt(727, 132, "This computer and Alex's phone", 10.5, 400, '#C9CDD4'),
+            '<rect x="727" y="146" width="194" height="5" rx="2.5" fill="#2A2C33"/>', '<rect x="727" y="146" width="31" height="5" rx="2.5" fill="%s"/>' % acc,
+            _dt(727, 168, '3.2 GB of 20 GB used', 10.5, 400, '#C9CDD4')]
+
+
+def office_home():
+    acc = '#7CC8F8'
+    it = [_dt(96, 76, 'START SOMETHING NEW', 10, 700, '#C9CDD4')]
+    for i, (name, sub, kind) in enumerate([('Write', 'A new document', 'doc'), ('Sheets', 'A new sheet', 'sheet'), ('Slides', 'New slides', 'slide'), ('PDF', 'Open or sign a PDF', 'pdf')]):
+        x = 96 + i * 152
+        it += ['<rect x="%s" y="88" width="142" height="84" rx="16" fill="#16171B"/>' % x, _kind(x + 12, 98, 30, kind),
+               _dt(x + 12, 146, name, 13, 700), _dt(x + 12, 162, sub, 9.5, 400, '#C9CDD4')]
+    it += [_dt(96, 200, 'RECENT', 10, 700, '#C9CDD4'), '<rect x="96" y="212" width="596" height="296" rx="16" fill="#16171B"/>']
+    files = [('Letter to the council.odt', 'Edited today, 3:12 pm', 'doc', True), ('Market stall budget 2027.xlsx', 'Edited today, 11:40 am · shared with Sam', 'sheet', True),
+             ('Spring menu.pptx', 'Edited yesterday', 'slide', False), ('Lease agreement, signed.pdf', 'Opened 30 December 2026', 'pdf', False),
+             ('Staff roster January.xlsx', 'Edited 29 December 2026 · shared with Jordan and Riley', 'sheet', False), ('Quote for the new awning.docx', 'Edited 28 December 2026', 'doc', False)]
+    for i, (n, sub, kind, star) in enumerate(files):
+        y = 222 + i * 47.5
+        it += [_kind(112, y + 6, 30, kind), _dt(154, y + 19, n, 11.5, 600), _dt(154, y + 34, sub, 10, 400, '#C9CDD4'),
+               _dicon('star', 660, y + 10, 18, acc if star else '#6B7080')]
+        if i:
+            it.append('<path d="M110 %sH678" stroke="#FFFFFF14"/>' % (y - 1))
+    it += _connect_card(acc, '214 files')
+    it += ['<rect x="711" y="196" width="225" height="134" rx="16" fill="#16171B"/>', _dt(727, 222, 'Shared with you', 13, 700),
+           _kind(727, 238, 26, 'sheet'), _dt(763, 249, 'Fete roster.xlsx', 11, 600), _dt(763, 263, 'From June · can edit', 9.5, 400, '#C9CDD4'),
+           '<path d="M727 277H921" stroke="#FFFFFF14"/>',
+           _kind(727, 287, 26, 'doc'), _dt(763, 298, 'Holiday plans.odt', 11, 600), _dt(763, 312, 'From Sam · view only', 9.5, 400, '#C9CDD4')]
+    return _desk('#852F7A', acc, 'A sketch of the planned Plenty Office home on a computer, with made-up files.', it, 'Search your files',
+                 [('Home', 'home'), ('Folders', 'folder'), ('Shared', 'people'), ('Starred', 'star')])
+
+
+def create_home():
+    acc = '#FF7A45'
+    it = [_dt(96, 76, 'START SOMETHING NEW', 10, 700, '#C9CDD4')]
+    for i, (name, sub, icn) in enumerate([('Edit a photo', 'Opens Photo Editor', 'image'), ('New picture', 'A blank canvas', 'plus'), ('Import photos', 'From this computer', 'download')]):
+        x = 96 + i * 152
+        it += ['<rect x="%s" y="88" width="142" height="84" rx="16" fill="#16171B"/>' % x, '<rect x="%s" y="98" width="30" height="30" rx="8" fill="%s"/>' % (x + 12, acc),
+               _dicon(icn, x + 19, 105, 16, '#1A0E08', 2.2), _dt(x + 12, 146, name, 13, 700), _dt(x + 12, 162, sub, 9.5, 400, '#C9CDD4')]
+    x = 96 + 3 * 152
+    it += ['<rect x="%s" y="88" width="142" height="84" rx="16" fill="#0E0F12"/>' % x, '<rect x="%s" y="98" width="30" height="30" rx="8" fill="#1C1D21"/>' % (x + 12),
+           _dicon('edit', x + 19, 105, 16, '#6B7080'), _dt(x + 12, 146, 'More apps', 13, 700, '#8A8F99'), _dt(x + 12, 162, 'Coming later', 9.5, 400, '#8A8F99')]
+    it.append(_dt(96, 200, 'RECENT', 10, 700, '#C9CDD4'))
+    pics = [('Market poster.psd', 'Edited today, 4:05 pm', ('#3B4E6B', '#F4C86A', '#2E4A3A')), ('Shop front.jpg', 'Edited yesterday', ('#7FA3BA', '#F5B82E', '#1E2A33')),
+            ('Menu cover.png', 'Edited 30 December 2026', ('#F3E0D2', '#B85410', '#1E2A33')), ('Logo draft.psd', 'Edited 28 December 2026', ('#2A7886', '#5EEAD4', '#1E2A33'))]
+    for i, (n, sub, (sky, sun, hill)) in enumerate(pics):
+        x = 96 + i * 152
+        it += ['<rect x="%s" y="212" width="142" height="150" rx="16" fill="#16171B"/>' % x,
+               '<clipPath id="cp%d"><rect x="%s" y="220" width="126" height="84" rx="10"/></clipPath>' % (i, x + 8),
+               '<g clip-path="url(#cp%d)"><rect x="%s" y="220" width="126" height="84" fill="%s"/><circle cx="%s" cy="240" r="15" fill="%s"/>'
+               '<path d="M%s 304l38-32 22 16 20-14 46 30z" fill="%s"/></g>' % (i, x + 8, sky, x + 104, sun, x + 8, hill),
+               _dt(x + 10, 324, n, 11.5, 600), _dt(x + 10, 340, sub, 9.5, 400, '#C9CDD4')]
+    it += _connect_card(acc, '86 pictures')
+    return _desk('#1F2A44', acc, 'A sketch of the planned Plenty Create home on a computer, with made-up pictures.', it, 'Search your pictures',
+                 [('Home', 'home'), ('Projects', 'folder'), ('Shared', 'people'), ('Starred', 'star')], 420)
+
+
+DESKTOP = {'office/home': office_home, 'create/home': create_home}
+
+
 # the app pages' pictures: public/img/drawn/<folder>/<n>.svg, one for each entry in tools/shots.json
 APP_SCREENS = {
     'talk': [talk_1, talk_2, talk_3, talk_4, talk_5],
@@ -2852,4 +2975,8 @@ if __name__ == '__main__':
         for i, fn in enumerate(fns, 1):
             open(os.path.join(OUT, slug, '%d.svg' % i), 'w', encoding='utf-8').write(fn())
             n += 1
+    for name, fn in DESKTOP.items():
+        os.makedirs(os.path.join(OUT, os.path.dirname(name)), exist_ok=True)
+        open(os.path.join(OUT, name + '.svg'), 'w', encoding='utf-8').write(fn())
+        n += 1
     print('drew', n, 'pictures into', os.path.normpath(OUT))

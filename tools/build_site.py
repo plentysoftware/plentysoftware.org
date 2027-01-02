@@ -124,10 +124,12 @@ JS = open(p('site.js')).read()
 # every logo is a file: /img/logo/<slug>.webp (168 px), or an SVG in /brand for the apps that are coming later
 ICON_CSS = []
 LOGO_SLUGS = [a['slug'] for a in APPS] + ['connect', 'restock', 'refuel', 'little-joey', 'software', 'plenty-apps']
-SVG_LOGOS = set(C['COMING']) | set(DEV) | {SC['slug'], 'flow'}  # these logos are SVGs in /brand, from their design pages
+SUITES = C['SUITES']
+SUITE_LOGOS = list(SUITES) + [a[0] for s_ in SUITES.values() for a in s_['apps']]  # Plenty Office and Plenty Create, and their apps
+SVG_LOGOS = set(C['COMING']) | set(DEV) | {SC['slug'], 'flow'} | set(SUITE_LOGOS)  # these logos are SVGs in /brand, from their design pages
 def logo_uri(slug):
     return '/brand/%s.svg' % slug if slug in SVG_LOGOS else '/img/logo/%s.webp' % slug
-for slug in LOGO_SLUGS + list(C['COMING']) + list(DEV) + ['flow']:
+for slug in LOGO_SLUGS + list(C['COMING']) + list(DEV) + ['flow'] + SUITE_LOGOS:
     if not os.path.exists(os.path.join(OUT, logo_uri(slug).lstrip('/'))):
         sys.exit('no logo for %s: add %s' % (slug, 'public' + logo_uri(slug)))
     ICON_CSS.append('.i-%s{background-image:url(%s)}' % (slug, logo_uri(slug)))
@@ -700,10 +702,13 @@ def apps_page():
 <div class="appgrid">%s%s</div></div>''' % (
         acard('/watch', 'watch', 'Plenty Watch', 'Your own Jellyfin, on every screen.', '#2A3F8F', 'Coming later', 'later'),
         acard('/flow', 'flow', FLOW['name'], 'A Pilates class planner, for iPhone and iPad.', FLOW['colour'], '%s · %s' % (FLOW['version'], rel_word('', FLOW['version']).lower())))
+    cats += '''<div class="cat" data-cat="s"><div class="cat-head"><div><h2>Plenty Office and Plenty&nbsp;Create</h2><p>Two suites for computers first, planned for around mid-2027. Each will have its own F-Droid repo.</p></div></div>
+<div class="appgrid">%s</div></div>''' % ''.join(acard('/' + s, s, c['name'], c['tag'], c['colour'], 'Coming · planned', 'later') for s, c in SUITES.items())
     body = '''<div class="hero"><div class="wrap one" style="padding-bottom:36px">
 <div>%s<span class="kicker">Plenty Apps</span><h1>Everyday apps that feel&nbsp;familiar.</h1>
 <p class="lede">%d apps for the things you do every day, with %d more in development. They look and work the same way, back up the same way, and can share one server at home. Every app is still in beta (version 0.x): it works, and we're still building and checking&nbsp;it.</p>
 <div class="btns" style="margin-top:28px"><a class="btn main" href="#install-apps-plenty-fdroid" data-fdroid="%s">%s Add the Plenty Apps repo</a><a class="btn ghost" href="#/download">How to install</a></div>
+<p class="quiet alsocoming">Also coming: <a href="#/office">Plenty Office</a> and <a href="#/create">Plenty Create</a>, for computers first.</p>
 </div></div></div>
 <div class="toolbar"><div class="wrap">%s<label class="search">%s<span class="sr">Find an app</span><input id="appsearch" type="search" placeholder="Find an app, like music" autocomplete="off"></label></div></div>
 <div class="wrap" style="padding-bottom:40px">%s<p class="none" id="appnone" hidden>No app matches that. Try a shorter word, like "music" or "texts".</p>
@@ -973,6 +978,48 @@ def flow_page():
     return section('/flow', name, body)
 
 # ================================================================== CONNECT
+# ------------------------------------------------------------------ Plenty Office and Plenty Create (content.py SUITES)
+def suite_page(slug):
+    """A planned suite built on the Craft apps: what's in it, a sketch of its home, how saving works, what comes when,
+    and the credit to the Craft apps it's built on. It isn't out, so there's nothing to download."""
+    c = SUITES[slug]
+    other = 'create' if slug == 'office' else 'office'
+    names = [a[4] for a in c['apps']]
+    craft = (', '.join(names[:-1]) + ' and ' + names[-1]) if len(names) > 1 else names[0]
+    apps = ''.join('<div class="suiteapp">%s<div><h3>%s</h3><p>%s</p><p class="small quiet">Built on %s.</p></div></div>' % (
+        ai(s, "m", n + " logo"), esc(n), esc(w), esc(cn)) for s, n, w, _r, cn in c['apps'])
+    if c.get('more'):
+        apps += '<div class="suiteapp tocome"><span class="plus" aria-hidden="true">+</span><div><h3>More to come</h3><p>%s</p></div></div>' % esc(c['more'])
+    how = ''.join('<div class="fcard"><h3>%s</h3><p>%s</p></div>' % (esc(t), esc(w)) for t, w in c['how'])
+    later = ''.join('<div class="fcard"><h3>%s</h3><p>%s</p></div>' % (esc(t), esc(w)) for t, w in c['later'])
+    later += '<div class="fcard"><h3>Its own F-Droid repo</h3><p>When %s is out, it comes from an F-Droid repo of its own, not the Plenty Apps one. It will be announced on the <a href="#/news">News page</a>.</p></div>' % esc(c['name'])
+    rows = ''.join(('<li><b><a href="{g}{r}" rel="noopener">{cn}</a></b><span>Becomes {n}</span><span>Licence: <a href="{g}{r}/blob/HEAD/LICENSE-MIT" rel="noopener">MIT</a> or '
+                    '<a href="{g}{r}/blob/HEAD/LICENSE-APACHE" rel="noopener">Apache-2.0</a></span></li>').format(g=C['CRAFT_GH'], r=r, cn=esc(cn), n=esc(n))
+                   for _s, n, _w, r, cn in c['apps'])
+    pic, high, alt = c['sketch']
+    mail = '<p class="quiet" style="margin-top:20px">%s</p>' % c['mail'] if c['mail'] else ''
+    body = f'''<div class="apphero suite" style="--c:{c['colour']}"><div class="wrap one"><div>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><span aria-hidden="true">›</span><span aria-current="page">{esc(c['name'].replace('Plenty ', ''))}</span></nav>
+<div class="apptitle">{ai(slug, 'xl', c['name'] + ' logo')}<div><h1>{esc(c['name'])}</h1></div></div>
+<p class="tag">{esc(c['tag'])}</p>
+<div class="chips" style="margin-bottom:20px"><span class="chip later"><span class="dot"></span>Coming</span><span class="chip">Planned: work starts around mid&#8209;2027</span><span class="chip">Linux desktop first</span></div>
+<p class="intro">{esc(c['intro'])}</p>
+<div class="infocard credit"><span class="i" aria-hidden="true">i</span><p><b>Built on the Craft apps. Thank you.</b> {esc(c['name'])} is built on {esc(craft)}, {'open-source apps' if len(names) > 1 else 'an open-source app'} from the ArtCraft project. {"They're essentially the same apps" if len(names) > 1 else "It's essentially the same app"}, one for one, with a Plenty name and logo. What Plenty adds is syncing and backups through Plenty Connect, and the Plenty home that opens them. <a href="#credit">Links and licences</a>.</p></div>
+<div class="btns" style="margin-top:24px"><a class="btn" href="#/development#roadmap">See the roadmap</a><a class="btn ghost" href="#/{other}">{esc(SUITES[other]['name'])}</a></div>
+</div></div></div>
+{glance(slug, c['tag'], syncs='Yes: your files, through your own Plenty Connect, and backed up at home. You can keep a file on the computer only instead.', state='Planned: work starts around mid-2027, Linux desktop first, phone apps later')}
+<div class="wrap section tight"><div class="head"><span class="kicker">What's in it</span><h2>{nb('The apps in %s' % c['name'])}</h2></div><div class="suiteapps">{apps}</div>{mail}</div>
+<div class="wrap section tight"><div class="head"><span class="kicker">The home</span><h2>One place to start</h2><p class="lede">{esc(c['home'])}</p></div>
+<figure class="sketch"><img src="/img/drawn/{pic}" alt="{esc(alt)}" width="960" height="{high}" loading="lazy" decoding="async"><figcaption>A sketch of what's planned, with made-up files. It isn't a screenshot, and it may change.</figcaption></figure></div>
+<div class="wrap section tight"><div class="head"><span class="kicker">How it works</span><h2>Opening and saving&nbsp;files</h2></div><div class="masonry">{how}</div></div>
+<div class="wrap section tight"><div class="head"><span class="kicker">What comes when</span><h2>Computers first, phones&nbsp;later</h2><p class="lede">Nothing is built yet. Work starts around mid-2027.</p></div><div class="masonry">{later}</div></div>
+<div class="wrap section tight" id="credit"><div class="head"><span class="kicker">Credit</span><h2>{nb('What %s is built on' % c['name'])}</h2>
+<p class="lede">Thank you to the people who make the Craft apps. {esc(c['name'])} wouldn't exist without their work.</p></div>
+<ul class="credits">{rows}</ul>
+<p class="small quiet" style="margin-top:16px">The names {esc(', '.join(['ArtCraft'] + names[:-1]) + ' and ' + names[-1])} belong to their owners. We use them here only to say where the code comes from. {esc(c['name'])} won't use their logos or marks, and it isn't made or endorsed by them. Every licence and notice file from their code is kept.</p></div>
+'''
+    return section('/' + slug, c['name'], body)
+
 def connect_page():
     c = CONNECT
     feats = feat_cards([(f[0], f[1][:420] + ('…' if len(f[1]) > 420 else '')) for f in c['features'] if isinstance(f, list) and f[0] not in ('The web page',)])
@@ -1556,6 +1603,8 @@ def page_meta():
          '/about': ('About Plenty Software', 'Free, open-source apps for everyday life, made in Australia, and the open-source projects they are built on.', 'plenty-software'),
          '/apps/credits': ('Credits · Plenty Apps', 'Every open-source project the Plenty apps are built on and with, and its licence.', 'apps'),
          '/404': ('Not found · Plenty Software', 'Sorry, we couldn\'t find what you\'re looking for. The page may have moved, or there may be a typo in the address.', 'plenty-software'),
+         '/office': ('Plenty Office: documents, spreadsheets, slides and PDFs', 'Write, Sheets, Slides and PDF, with one home that opens them, saved to your own Plenty Connect. Built on the Craft apps. Planned: work starts around mid-2027, Linux first.', 'plenty-software'),
+         '/create': ('Plenty Create: creative apps, starting with Photo Editor', 'Plenty Photo Editor first, with more creative apps to come, saved to your own Plenty Connect. Built on the Craft apps. Planned: work starts around mid-2027, Linux first.', 'plenty-software'),
          '/protect': ('Privacy Tools: stay safe online, in plain English', 'Privacy and security help for people in Australia: where to start, who to call, and the first steps after a scam, hack or data breach.', 'plenty-software')}
     for a in APPS:
         M['/apps/' + a['slug']] = ('%s: %s' % (a['name'], a['tagline'].rstrip('.')), first_sentence(a['intro'])[:200], 'apps/' + a['slug'])
@@ -1635,8 +1684,8 @@ def frame(route, ver):
     title, body = PAGES[route]
     top = route.split('/')[1] if route != '/' else ''
     top = TAB_OF.get(top, top)
-    # Six tabs. Core and Development share one; the docs live under Help. Every old page still exists and is linked from its tab's sub-nav.
-    links = [('/apps', 'Apps'), ('/connect', 'Connect'), ('/core', 'Core &amp; development'), ('/help', 'Help'), ('/about', 'About'), ('/news', 'News')]
+    # Eight tabs. Core and Development share one; the docs live under Help. Every old page still exists and is linked from its tab's sub-nav.
+    links = [('/apps', 'Apps'), ('/office', 'Office'), ('/create', 'Create'), ('/connect', 'Connect'), ('/core', 'Core &amp; development'), ('/help', 'Help'), ('/about', 'About'), ('/news', 'News')]
     nav = ''.join('<a class="navlink" href="#%s"%s>%s</a>' % (l[0], ' aria-current="page"' if l[0] == '/' + top else '', l[1]) for l in links)
     drawer = ''.join('<a href="#%s">%s</a>' % l for l in links + [('/development', 'Development'), ('/docs', 'Docs'), ('/download', 'Download'), ('/protect', 'Privacy Tools'), ('/privacy', 'Privacy')])
     drawer += '<a class="btn main" href="#/download">%s Get the apps</a>' % FDROID
@@ -1657,7 +1706,7 @@ def frame(route, ver):
     foot = '''<footer class="foot"><div class="wrap"><div class="cols">
 <div><a class="brand" href="#/"><img src="%s" alt="" width="40" height="40">Plenty Software</a><p class="quiet" style="margin-top:16px;max-width:22rem">Free, open-source apps that stay yours, with no accounts, no ads and no tracking. Made in Australia.</p>
 <div class="btns" style="margin-top:20px"><a class="btn main sm" href="#/download">%s Get the apps</a><a class="btn sm" href="%s">%s GitHub</a></div></div>
-<div><h4>Apps</h4><a href="#/apps">Plenty Apps</a><a href="#/connect">Plenty Connect</a><a href="#/restock">Restock</a><a href="#/little-joey">Little Joey</a><a href="#/refuel">Plenty Refuel</a><a href="#/watch">Plenty Watch</a><a href="#/flow">Plenty Flow</a></div>
+<div><h4>Apps</h4><a href="#/apps">Plenty Apps</a><a href="#/office">Plenty Office</a><a href="#/create">Plenty Create</a><a href="#/connect">Plenty Connect</a><a href="#/restock">Restock</a><a href="#/little-joey">Little Joey</a><a href="#/refuel">Plenty Refuel</a><a href="#/watch">Plenty Watch</a><a href="#/flow">Plenty Flow</a></div>
 <div><h4>Build</h4><a href="#/core">Plenty Core</a><a href="#/development">Development</a><a href="#/docs">Docs</a><a href="#/docs/standard">The Standard</a><a href="#/news">News</a><a href="#feed">News feed (RSS)</a></div>
 <div><h4>Help</h4><a href="#/help">Questions and answers</a><a href="#/download">Download</a><a href="#/protect">Privacy Tools</a><a href="mailto:support@plentysoftware.org">Contact</a></div>
 <div><h4>Trust</h4><a href="#/privacy">Privacy</a><a href="%s/.github/blob/main/SECURITY.md">Security</a><a href="#/about">About and credits</a><a href="#/development#signing">Signing key</a></div></div>
@@ -1693,7 +1742,7 @@ def frame(route, ver):
 # add its old address here (always a 301, so links and search engines follow it for good).
 MOVED = [('/apps/connect', '/connect/', 301), ('/apps/privacy', '/privacy/', 301), ('/apps/help', '/help/', 301), ('/standard', '/docs/standard/', 301),
          ('/price-tracker', '/apps/price-tracker/', 301), ('/apps/code-scanner', '/apps/scan/', 301),
-         ('/apps/flow', '/flow/', 301), ('/plenty-flow', '/flow/', 301)]
+         ('/apps/flow', '/flow/', 301), ('/plenty-flow', '/flow/', 301), ('/apps/docs', '/office/', 301)]
 MOVED += [('/protect/' + old, '/protect/%s/' % tab, 301) for old, tab in [
     ('scammed', 'guides'), ('data-breach', 'guides'), ('sim-swap', 'guides'), ('spot-a-scam', 'guides'), ('home-wifi', 'guides'), ('kids-online', 'guides'),
     ('older-family', 'guides'), ('your-rights', 'guides'), ('passwords', 'start'), ('two-factor', 'start'), ('updates', 'start'), ('less-online', 'start'),
@@ -1726,7 +1775,7 @@ def copy_old_files():
 
 def main():
     for d in ('apps', 'connect', 'core', 'development', 'docs', 'help', 'download', 'privacy', 'about', 'news', 'protect', 'restock',
-              'refuel', 'little-joey', 'watch', 'flow', 'standard', 'price-tracker'):
+              'refuel', 'little-joey', 'watch', 'flow', 'standard', 'price-tracker', 'office', 'create'):
         shutil.rmtree(os.path.join(OUT, d), ignore_errors=True)   # everything this script writes, so nothing stale is published
     home(); apps_page()
     for a in APPS: app_page(a)
@@ -1734,6 +1783,7 @@ def main():
     for s in DEV: developing_page(s)
     for s in C['BRANDS']: brand_page(s)
     flow_page()
+    for s in SUITES: suite_page(s)
     connect_page(); core_page(); dev_page(); docs_routes(); help_page(); download_page(); privacy_page(); about_page(); news_page(); protect_page()
     credits_page(); notfound()
     # the docs search reads one small file, only on the Docs page (a script file, because the policy allows no fetch)

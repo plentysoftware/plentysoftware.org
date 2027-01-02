@@ -6,6 +6,8 @@
 # Pages
 /
 /apps/
+/office/
+/create/
 /apps/talk/
 /apps/phone/
 /apps/messages/

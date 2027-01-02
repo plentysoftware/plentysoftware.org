@@ -871,8 +871,16 @@ html:not(.js) .ypanel+.ypanel{border-top:1px solid var(--line)}
 .pn-all{align-self:center;padding:10px 16px;border-radius:var(--r-pill);background:var(--surf-3);font-weight:600;font-size:.9rem;white-space:nowrap}
 @media (max-width:860px){.trio{grid-template-columns:1fr}}
 @media (max-width:560px){.pn{grid-template-columns:1fr 1fr}.pn-all{grid-column:1/-1;justify-self:center;order:3}}
-/* the narrowest phones (320 px): long words in headings and cards break with a hyphen instead of running out of their box */
-@media (max-width:400px){h1,h2,h3,.card,.fcard{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}.card .more{white-space:normal}}
+/* Plenty Office and Plenty Create (/office/, /create/): the apps in the suite, the credit near the top, and the sketch of the home */
+.apphero.suite .infocard.credit{margin-top:22px;max-width:46rem}
+.suiteapps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.suiteapp{display:flex;gap:18px;align-items:flex-start;background:var(--surf-1);border:1px solid var(--line);border-radius:var(--r-card);padding:22px 24px}
+.suiteapp h3{font-size:1.08rem;margin:2px 0 .35em}.suiteapp p{margin:0 0 .4em;color:var(--quiet);line-height:1.5}.suiteapp p.small{margin:0}
+.suiteapp.tocome{border-style:dashed;background:none}
+.suiteapp .plus{flex:none;width:64px;height:64px;border-radius:25%;display:grid;place-items:center;font:600 2rem/1 var(--font);color:var(--quiet);border:2px dashed var(--line-strong)}
+.sketch{margin:0}.sketch img{display:block;width:100%;height:auto;border-radius:var(--r-card);border:1px solid var(--line-strong);box-shadow:0 30px 70px -30px #000c;background:#000}
+.sketch figcaption{margin-top:12px;font-size:.9rem;color:var(--quiet)}
+.alsocoming{margin:18px 0 0}
 /* the kinds of screen on the home page: six tiles, one line drawing each, labels on one line */
 .looks.seven>div{flex-basis:calc((100% - 50px)/6);align-content:start}
 .looks.seven svg{display:block;width:48px;height:40px;margin:0 auto 12px;color:var(--text-accent)}
@@ -880,3 +888,8 @@ html:not(.js) .ypanel+.ypanel{border-top:1px solid var(--line)}
 .looks.seven .soon{margin-top:6px;font-size:.72rem;font-weight:600;line-height:1;padding:4px 9px;border-radius:999px;color:var(--quiet);background:color-mix(in srgb,var(--text) 8%,transparent)}
 @media (max-width:1020px){.looks.seven>div{flex-basis:calc((100% - 20px)/3)}}
 @media (max-width:560px){.looks.seven>div{flex-basis:calc((100% - 10px)/2)}}
+/* the narrowest phones (320 px): long words in headings and cards break with a hyphen instead of running out of their box */
+@media (max-width:400px){h1,h2,h3,.card,.fcard{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}.card .more{white-space:normal}}
+.credits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.credits li{background:var(--surf-1);border:1px solid var(--line);border-radius:var(--r-row);padding:16px 18px;display:grid;gap:4px}
+.credits b a{font-size:1.02rem}.credits span{color:var(--quiet);font-size:.9rem}
