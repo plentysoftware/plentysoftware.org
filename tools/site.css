@@ -835,3 +835,15 @@ html:not(.js) .ypanel{display:grid;grid-template-columns:1.1fr .9fr}html:not(.js
 .acard .chip.aus{align-self:flex-start}
 /* section labels as soft pills */
 .kicker{text-transform:none;letter-spacing:0;font-size:.9rem;padding:7px 14px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--accent) 13%,transparent)}
+/* a drawn text conversation (Your day, 9:38 am) */
+.mock.chat{background:#0B1220}
+.mock-top{display:flex;align-items:center;gap:9px;padding:34px 14px 12px;background:#13233F;font:700 14px/1.1 var(--font)}
+.mock-top em{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#13233F;font-style:normal;font-size:13px}
+.mock-msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;padding:14px 10px}
+.mock-msgs span{max-width:80%;padding:9px 12px;border-radius:16px;font:400 12px/1.35 var(--font)}
+.mock-msgs .in{align-self:flex-start;background:#E0719B;color:#13233F;border-bottom-left-radius:5px}
+.mock-msgs .out{align-self:flex-end;background:#263246;color:#fff;border-bottom-right-radius:5px}
+.mock-msgs small{align-self:center;color:#B4BCC8;font-size:10px}
+.mock-type{margin:0 10px 14px;padding:10px 14px;border-radius:999px;background:#1B2433;color:#B4BCC8;font-size:12px}
+/* the closer-look pairs of phones no longer run off the side between 861 and 1000 px */
+@media (min-width:861px) and (max-width:1000px){.spot-vis .dev{--w:190px}}

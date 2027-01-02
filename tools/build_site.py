@@ -254,6 +254,12 @@ def mock_phone(slug, colour, title, rows, cls='phone'):
     return ('<span class="dev"><span class="mock"><span class="mock-bar" style="background:%s">%s<span>%s</span></span>'
             '<span class="mock-body">%s</span></span></span>') % (colour, ai(slug, 's'), esc(title), r)
 
+def mock_chat(name, colour, lines, alt):
+    """A drawn phone showing a made-up text conversation: ('in' or 'out', words) for each bubble."""
+    bubbles = ''.join('<span class="%s">%s</span>' % (side, esc(words)) for side, words in lines)
+    return ('<span class="dev"><span class="mock chat" role="img" aria-label="%s"><span class="mock-top"><em style="background:%s">%s</em><b>%s</b></span>'
+            '<span class="mock-msgs"><small>Today 9:31 am</small>%s</span><span class="mock-type">Text message</span></span></span>') % (esc(alt), colour, esc(name[0]), esc(name), bubbles)
+
 def label_chips(label, ss):
     """Only an honest status is shown over the pictures: "Coming later" for apps that aren't out yet."""
     if 'later' in label.lower():
@@ -402,6 +408,9 @@ def your_day():
     def where(a): return '#/connect' if a == 'connect' else '#/apps/' + a
     def short(a): return 'Connect' if a == 'connect' else gname(a).replace('Plenty ', '')
     tabs = panels = ''
+    # 9:38 am is drawn, not a picture from the app, so the made-up person's name matches the heading
+    sarah = mock_chat('Sarah Hart', '#E0719B', [('in', 'Are we still on for lunch?'), ('out', 'Yes! 12 at the usual spot'), ('in', 'Running 10 min late, save me a seat'), ('out', 'Will do. I\u2019ll grab the corner table')],
+                      'A made-up text conversation with Sarah Hart, who is running ten minutes late.')
     for i, (h, p, title, text, app, n, apps) in enumerate(DAY):
         tabs += '<button type="button" class="ytab y%d" data-day="%d" aria-pressed="%s"><i aria-hidden="true"></i><b>%s<br>%s</b></button>' % (i + 1, i, 'true' if i == 0 else 'false', h, p)
         icons = ''.join('<a href="%s">%s%s</a>' % (where(a), ai(a, ''), esc(short(a))) for a in apps if a == 'connect' or a in BY)
@@ -410,7 +419,7 @@ def your_day():
                    '<div class="btns"><button class="btn" type="button" data-daystep="-1">Earlier</button><button class="btn main" type="button" data-daystep="1">Later</button>'
                    '<a class="more" href="%s">More about %s %s</a></div></div>'
                    '<div class="ysky"><i aria-hidden="true"></i>%s</div></article>') % (
-            i + 1, ' on' if i == 0 else '', i, h, p, esc(title), esc(text), icons, where(app), esc(short(app)), ic('arrow', 'arr'), dev(shot1(app, n)))
+            i + 1, ' on' if i == 0 else '', i, h, p, esc(title), esc(text), icons, where(app), esc(short(app)), ic('arrow', 'arr'), sarah if app == 'talk' else dev(shot1(app, n)))
     return ('<div class="band" id="your-day"><div class="wrap section"><div class="head center reveal"><span class="kicker">Your day</span>'
             '<h2>How Plenty fits your&nbsp;day</h2><p class="lede">Pick a time, and see what the apps do for one made-up family on one&nbsp;Saturday.</p></div>'
             '<div class="yday reveal"><div class="ystrip" role="group" aria-label="Pick a time of day">%s</div>%s</div></div></div>') % (tabs, panels)
