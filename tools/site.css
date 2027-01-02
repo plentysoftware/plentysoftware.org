@@ -750,6 +750,7 @@ a.iconbtn{text-decoration:none;color:inherit}
 .nav .iconbtn{border-radius:50%}
 .navlink{border-radius:var(--r-pill);padding:11px 14px}
 .hero,.apphero{margin-top:-75px}
+.subnav{position:relative;z-index:2}
 .hero{padding-top:75px}
 .apphero{padding-top:calc(clamp(28px,4vw,48px) + 75px)}
 html{scroll-padding-top:100px}
