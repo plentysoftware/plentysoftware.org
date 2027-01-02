@@ -917,7 +917,8 @@ html:not(.js) .ypanel+.ypanel{border-top:1px solid var(--line)}
 .credits li{background:var(--surf-1);border:1px solid var(--line);border-radius:var(--r-row);padding:16px 18px;display:grid;gap:4px}
 .credits b a{font-size:1.02rem}.credits span{color:var(--quiet);font-size:.9rem}
 /* Privacy Tools pages: the title sits in a hero, as on Help (round 3) */
-.ptitle{padding-bottom:clamp(28px,4vw,44px)}
+.hero>.wrap.ptitle{padding-bottom:clamp(24px,3vw,36px)}
+.hero+.wrap>.psec:first-child{margin-top:0}
 .ptitle h1{font-size:clamp(2.2rem,4.4vw,3.4rem)}
 .infocard.warn{background:color-mix(in srgb,var(--warn) 10%,var(--surf-1));border-color:color-mix(in srgb,var(--warn) 40%,transparent);margin-top:20px}
 .infocard.warn .i{background:var(--warn);color:#1A1204}
