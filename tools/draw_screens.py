@@ -4,7 +4,7 @@ True black page, the app's own bar and accent colours, 24 px cards, 28 px bar co
 They are drawn, not taken on a phone, so every name, time and word matches the words beside it on the page. Made-up people
 and places only (one made-up family on one Saturday, 9 January 2027). Run: python3 -I tools/draw_screens.py (from the repo),
 then commit public/img/drawn/. Each picture is 360 x 760, the screen inside the site's phone frame (.dev)."""
-import os
+import os, re
 from xml.sax.saxutils import escape
 
 W, H = 360, 760
@@ -49,6 +49,10 @@ APP = {  # bar, accent, words on the accent, accent as words (dark themes), acce
     'maps': ('#37653F', '#588157', '#000000', '#6B8F6A', '#537A52'),
     'browser': ('#0B5C7A', '#FF8F70', '#000000', '#FF8F70', '#A4492F'),  # the Browser design: petrol and coral
     'watch': ('#1B3278', '#F4B942', '#000000', '#F4B942', '#846424'),  # the Watch design: screen navy and gold
+    'office': ('#852F7A', '#7CC8F8', '#000000', '#7CC8F8', '#2C6E96'),  # Plenty Office (handover, 2 Jan 2027)
+    'create': ('#1F2A44', '#FF7A45', '#000000', '#FF7A45', '#B2552F'),  # Plenty Create, first pick
+    'grapheneos': ('#000000', '#8AB4F8', '#000000', '#8AB4F8', '#1A56C4'),  # a phone running GrapheneOS: plain black and white, as it starts
+    'photo-editor': ('#123B4A', '#5EEAD4', '#000000', '#5EEAD4', '#1F7A6E'),  # Plenty Photo Editor, first pick
 }
 LIGHT_TACC = {k: v[4] for k, v in APP.items()}
 
@@ -112,6 +116,13 @@ ICON = {
     'download': '<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',
     'edit': '<path d="M4.5 19.5l1-4.5L15.5 5a2.1 2.1 0 013 3l-10 10z"/><path d="M13.5 7l3 3"/>',
     'sync': '<path d="M20 12a8 8 0 01-13.7 5.6M4 12a8 8 0 0113.7-5.6"/><path d="M18 3v4h-4M6 21v-4h4"/>',
+    'cloud': '<path d="M7 18.5h10.5a4 4 0 00.6-8 6 6 0 00-11.5 1.6A3.3 3.3 0 007 18.5z"/>',
+    'crop': '<path d="M6 3v13.5a1.5 1.5 0 001.5 1.5H21M3 6h13.5A1.5 1.5 0 0118 7.5V21"/>',
+    'adjust': '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+    'text': '<path d="M5 6V4.5h14V6M12 4.5v15M9 19.5h6"/>',
+    'layers': '<path d="M12 4l8.5 4.5L12 13 3.5 8.5z"/><path d="M3.5 12.5L12 17l8.5-4.5M3.5 16.5L12 21l8.5-4.5"/>',
+    'note': '<rect x="5" y="4" width="14" height="16" rx="2.5"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/>',
+    'sign': '<path d="M3.5 17c2.5-6 4.5-9 6-9 2.5 0-1.5 8 1 8 1.5 0 2.5-3 4-3s1 3 2.5 3H21"/>',
     'turnr': '<path d="M7 21V12a4 4 0 014-4h8M15 4l4 4-4 4"/>',
 }
 
@@ -2924,7 +2935,302 @@ def create_home():
                  [('Home', 'home'), ('Projects', 'folder'), ('Shared', 'people'), ('Starred', 'star')], 420)
 
 
-DESKTOP = {'office/home': office_home, 'create/home': create_home}
+# ------------------------------------------------------------------ Plenty Office and Plenty Create on a phone, and saving on a computer
+# From the handover's sketches 05 and 08 to 15 (2 January 2027). Planned, not built: the pages label them as sketches.
+def _kindtile(s, x, y, size, kind):
+    s.add(_kind(x, y, size, kind))
+
+
+def _sheetbar(s, y, items, on=None):
+    """A row of small tool buttons near the bottom, as the sketches draw them."""
+    x = 16
+    for i, lab in enumerate(items):
+        w = 18 + len(lab) * 7.4
+        hi = lab == on
+        s.rect(x, y, w, 34, 10, s.acc if hi else SURF2)
+        s.text(x + w / 2, y + 22, lab, 12.5, 600, s.on_acc if hi else s.T, 'middle')
+        x += w + 8
+
+
+def office_phone_home():
+    s = S('office', '9:41')
+    s.top(104, title='Home', actions=('search', 'gear'))
+    for i, (n, k) in enumerate([('Write', 'doc'), ('Sheets', 'sheet'), ('Slides', 'slide'), ('PDF', 'pdf')]):
+        x = 16 + (i % 2) * 168; y = 120 + (i // 2) * 64
+        s.card(x, y, 160, 56, r=18)
+        _kindtile(s, x + 12, y + 12, 32, k)
+        s.text(x + 56, y + 34, n, 15.5, 600, s.T)
+    s.text(16, 272, 'RECENT', 12, 700, s.Q, ls='0.6')
+    files = [('Letter to the council.odt', 'Edited today, 3:12 pm', 'doc', True), ('Market stall budget.xlsx', 'Edited today, 11:40 am', 'sheet', True),
+             ('Spring menu.pptx', 'Edited yesterday', 'slide', False), ('Lease agreement.pdf', 'Opened 30 December 2026', 'pdf', False)]
+    s.card(16, 284, 328, 4 * 60 + 8)
+    for i, (n, sub, k, star) in enumerate(files):
+        cy = 288 + i * 60 + 30
+        if i: s.line(68, cy - 30, 328)
+        _kindtile(s, 28, cy - 16, 32, k)
+        s.text(72, cy - 3, n, 14.5, 500, s.T); s.text(72, cy + 15, sub, 12.5, 400, s.Q)
+        s.icon('star', 304, cy - 11, 22, s.acc if star else '#6B7080')
+    s.icon('sync', 16, 546, 16, s.Q); s.text(38, 559, 'Synced 2 minutes ago · 214 files', 12.5, 400, s.Q)
+    s.fab()
+    s.tabs([('Home', 'home'), ('Folders', 'folder'), ('Shared', 'people'), ('Starred', 'star')], 0)
+    return s.svg('A sketch of the planned Plenty Office home on a phone, with made-up files: Write, Sheets, Slides and PDF, and recent files.')
+
+
+def office_phone_write():
+    s = S('office', '9:42')
+    s.top(96, title='Council letter', back=True, actions=('restore', 'share'))
+    s.icon('sync', 16, 106, 15, s.Q); s.text(36, 118, 'Saved · synced with Plenty Connect', 12.5, 400, s.Q)
+    s.rect(16, 132, 328, 470, 6, '#FFFFFF')
+    s.text(32, 168, 'The footpath outside the shop', 17, 700, '#13233F')
+    para(s, 32, 198, ['Dear Council,'], 14, '#13233F')
+    s.rect(30, 261, 250, 21, 3, '#CFE0FA')
+    para(s, 32, 232, ['I am writing about the footpath', 'outside our shop, which has been', 'cracked and lifting since the storm', 'in November. Two customers have', 'tripped on it this month.'], 14, '#13233F', 22)
+    s.text(32, 362, 'What we are asking for', 15, 700, '#13233F')
+    para(s, 32, 390, ['Could the path be inspected before', 'the market weekend?'], 14, '#13233F', 22)
+    s.rect(176, 397, 2, 18, 1, '#2F6FD0')
+    _sheetbar(s, 624, ['B', 'I', 'U', '11', 'A+'])
+    _sheetbar(s, 670, ['Inter', 'Body text', 'List', 'Left'])
+    return s.svg('A sketch of planned Plenty Write on a phone: a made-up letter to the council, with the formatting buttons below.')
+
+
+def office_phone_sheets():
+    s = S('office', '9:43')
+    s.top(96, title='Stall budget', back=True, actions=('restore', 'share'))
+    s.rect(16, 108, 44, 36, 10, SURF2); s.text(38, 131, 'F9', 13, 700, s.T, 'middle')
+    s.rect(68, 108, 276, 36, 10, SURF2); s.text(80, 131, '=SUM(F3:F8)', 13.5, 500, s.T)
+    rows_ = [('Item', 'January', 'Total'), ('Stall fee', '180.00', '540.00'), ('Produce', '412.50', '1,265.70'), ('Packaging', '64.00', '193.50'),
+             ('Fuel', '92.30', '278.65'), ('Signage', '120.00', '120.00'), ('Card reader', '29.00', '87.00'), ('Total', '897.80', '2,484.85')]
+    y0 = 156
+    for i, (a, b, c) in enumerate(rows_):
+        y = y0 + i * 40
+        head = i == 0
+        s.rect(16, y, 328, 39, 0, '#217C4F' if head else SURF1)
+        s.text(24, y + 25, str(i + 2), 11, 400, s.Q)
+        w = 700 if head or a == 'Total' else 400
+        col = '#FFFFFF' if head else s.T
+        s.text(48, y + 25, a, 13.5, w, col)
+        s.text(246, y + 25, b, 13.5, w, col, 'end')
+        s.text(334, y + 25, c, 13.5, w, col, 'end')
+    s.rect(256, y0 + 7 * 40, 88, 39, 0, 'none', ' stroke="#5FD08F" stroke-width="2"')
+    chips(s, 492, ['Budget', 'Takings', 'Summary'])
+    _sheetbar(s, 670, ['Sum', '$', '%', 'B', 'Sort', '+ Row'])
+    return s.svg('A sketch of planned Plenty Sheets on a phone: a made-up market stall budget with a total.')
+
+
+def office_phone_slides():
+    s = S('office', '9:44')
+    s.top(96, title='Spring menu', back=True, actions=('restore', 'share'))
+    s.rect(16, 110, 328, 184, 14, '#FFFFFF')
+    s.text(34, 150, 'Spring menu', 24, 700, '#B85410')
+    s.text(34, 172, 'New dishes from 1 March', 12.5, 400, '#5B6678')
+    for i, t in enumerate(['Three new plates', 'Two come off the menu', 'Tasting night for staff']):
+        s.text(34, 204 + i * 22, '•  ' + t, 13.5, 400, '#13233F')
+    for i, t in enumerate(['Spring menu', 'In season', 'New plates']):
+        x = 16 + i * 86
+        s.rect(x, 310, 78, 46, 8, '#FFFFFF', ' stroke="%s" stroke-width="%s"' % ('#F08A3C' if i == 0 else '#FFFFFF', 2.5 if i == 0 else 0))
+        s.text(x + 8, 326, t, 8.5, 600, '#13233F')
+        s.text(x + 39, 374, str(i + 1), 11, 400, s.Q, 'middle')
+    s.card(16, 392, 328, 92, r=18)
+    s.text(32, 418, 'Notes', 12, 400, s.Q)
+    para(s, 32, 442, ['Start with the tasting night date,', 'then hand to Sam for prices.'], 13.5, s.T, 20)
+    _sheetbar(s, 624, ['Edit words', 'Picture', '+ Slide'])
+    s.rect(16, 670, 110, 34, 10, '#F08A3C'); s.icon('play', 28, 678, 18, '#000000'); s.text(80, 692, 'Present', 12.5, 600, '#000000', 'middle')
+    return s.svg('A sketch of planned Plenty Slides on a phone: a made-up spring menu, the slides in order, and notes.')
+
+
+def office_phone_pdf():
+    s = S('office', '9:45')
+    s.top(96, title='Lease agreement', back=True, actions=('search', 'share'))
+    s.text(16, 118, 'Page 1 of 3 · 1 highlight · 1 note', 12.5, 400, s.Q)
+    s.rect(16, 132, 328, 470, 6, '#FFFFFF')
+    s.text(32, 168, 'Lease agreement', 17, 700, '#13233F')
+    para(s, 32, 196, ['This agreement is made on', '30 December 2026 between the owner', 'of the premises and the tenant', 'named below, for the shop at', '12 Example Street, Canberra.'], 13.5, '#13233F', 21)
+    s.rect(30, 304, 300, 44, 3, '#FBE68A')
+    para(s, 32, 320, ['The term is two years from 1 February', '2027, with an option to renew.'], 13.5, '#13233F', 21)
+    para(s, 32, 378, ['The tenant keeps the premises clean', 'and in good repair.'], 13.5, '#13233F', 21)
+    s.rect(32, 430, 296, 52, 10, 'none', ' stroke="#2A7886" stroke-width="2" stroke-dasharray="6 5"')
+    s.text(180, 461, 'Tap to sign here', 14, 600, '#2A7886', 'middle')
+    _sheetbar(s, 624, ['Highlight', 'Note', 'Sign'])
+    _sheetbar(s, 670, ['Fill in', 'Edit the words', 'Pages'])
+    return s.svg('A sketch of planned Plenty PDF on a phone: a made-up lease with a highlight and a place to sign.')
+
+
+def office_phone_save():
+    s = S('office', '9:46')
+    s.top(96, title='Council letter', back=True, actions=('restore', 'share'))
+    s.rect(16, 132, 328, 300, 6, '#FFFFFF')
+    s.rect(0, 0, W, H, 0, '#000000A6')
+    s.add('<path d="M0 330a28 28 0 0 1 28-28H332a28 28 0 0 1 28 28V760H0z" fill="%s"/>' % SURF1)
+    s.rect(156, 314, 48, 5, 2.5, '#FFFFFF40')
+    s.text(20, 358, 'Save document', 22, 700, s.T)
+    s.text(20, 388, 'Name', 12.5, 400, s.Q)
+    s.rect(20, 398, 320, 44, 12, SURF2); s.text(34, 425, 'Letter to the council', 14.5, 400, s.T)
+    opts = [('Plenty Connect', 'Kept in Plenty Office and on your own server.', True), ('This phone only', 'Not synced and not backed up by Plenty.', False),
+            ('Export a copy', 'PDF, .docx or .odt, to send to someone.', False)]
+    for i, (t, sub, on) in enumerate(opts):
+        y = 458 + i * 70
+        s.rect(20, y, 320, 60, 14, s.tint(22) if on else SURF2)
+        s.add('<circle cx="42" cy="%s" r="8" fill="none" stroke="%s" stroke-width="2"/>' % (y + 30, s.acc if on else '#FFFFFF'))
+        if on: s.add('<circle cx="42" cy="%s" r="4" fill="%s"/>' % (y + 30, s.acc))
+        s.text(62, y + 26, t, 14.5, 600, s.T); s.text(62, y + 45, sub, 12, 400, s.Q)
+    s.rect(20, 678, 320, 50, 25, s.acc); s.text(180, 709, 'Save', 16, 700, s.on_acc, 'middle')
+    return s.svg('A sketch of planned saving on a phone: Plenty Connect is picked already, with "This phone only" and "Export a copy" as the other choices.')
+
+
+def create_phone_home():
+    s = S('create', '9:41')
+    s.top(104, title='Home', actions=('search', 'gear'))
+    for i, (n, ic_) in enumerate([('Edit a photo', 'image'), ('New picture', 'plus'), ('Import photos', 'download'), ('From Connect', 'cloud')]):
+        x = 16 + (i % 2) * 168; y = 120 + (i // 2) * 64
+        s.card(x, y, 160, 56, r=18)
+        s.rect(x + 12, y + 12, 32, 32, 9, s.acc); s.icon(ic_, x + 18, y + 18, 20, '#1A0E08', 2.2)
+        s.text(x + 54, y + 34, n, 14, 600, s.T)
+    s.text(16, 272, 'RECENT', 12, 700, s.Q, ls='0.6')
+    pics = [('Market poster.psd', ('#3B4E6B', '#F4C86A', '#2E4A3A')), ('Shop front.jpg', ('#7FA3BA', '#F5B82E', '#1E2A33')),
+            ('Menu cover.png', ('#F3E0D2', '#B85410', '#1E2A33')), ('Logo draft.psd', ('#2A7886', '#5EEAD4', '#1E2A33'))]
+    for i, (n, (sky, sun, hill)) in enumerate(pics):
+        x = 16 + (i % 2) * 168; y = 284 + (i // 2) * 134
+        s.card(x, y, 160, 126, r=18)
+        s.add('<clipPath id="pc%d"><rect x="%s" y="%s" width="144" height="84" rx="12"/></clipPath>' % (i, x + 8, y + 8))
+        s.add('<g clip-path="url(#pc%d)"><rect x="%s" y="%s" width="144" height="84" fill="%s"/><circle cx="%s" cy="%s" r="16" fill="%s"/><path d="M%s %sl44-34 24 18 22-16 54 32z" fill="%s"/></g>' % (
+            i, x + 8, y + 8, sky, x + 122, y + 32, sun, x + 8, y + 92, hill))
+        s.text(x + 12, y + 112, n, 13, 600, s.T)
+    s.icon('sync', 16, 560, 16, s.Q); s.text(38, 573, 'Synced 2 minutes ago · 86 pictures', 12.5, 400, s.Q)
+    s.fab()
+    s.tabs([('Home', 'home'), ('Projects', 'folder'), ('Shared', 'people'), ('Starred', 'star')], 0)
+    return s.svg('A sketch of the planned Plenty Create home on a phone, with made-up pictures.')
+
+
+def photo_editor_phone():
+    s = S('photo-editor', '9:47')
+    s.top(96, title='Market poster', actions=())
+    s.icon('restore', 214, 50, 24, '#FFFFFF')
+    s.rect(258, 50, 80, 34, 17, s.acc); s.text(298, 72, 'Save', 14, 700, s.on_acc, 'middle')
+    s.add('<clipPath id="pe"><rect x="16" y="112" width="328" height="300" rx="18"/></clipPath>')
+    s.add('<g clip-path="url(#pe)"><rect x="16" y="112" width="328" height="300" fill="#3B4E6B"/><rect x="16" y="112" width="328" height="150" fill="#E59A5C" opacity=".55"/>'
+          '<circle cx="290" cy="190" r="30" fill="#FBE3A6"/><path d="M16 330l90-80 60 44 60-50 118 86V412H16z" fill="#2E4A3A"/>'
+          '<rect x="40" y="300" width="70" height="56" fill="#C8662A"/><path d="M34 302l41-30 41 30z" fill="#E59A5C"/>'
+          '<rect x="140" y="292" width="84" height="64" fill="#2A7886"/><path d="M132 294l50-34 50 34z" fill="#5EEAD4"/>'
+          '<rect x="250" y="304" width="70" height="52" fill="#8E3F86"/><path d="M244 306l41-28 41 28z" fill="#E7A6DE"/></g>')
+    s.text(36, 396, 'Spring Market', 22, 700, '#FFFFFF')
+    chips(s, 432, ['Brightness', 'Contrast', 'Warmth'])
+    s.text(20, 508, 'Brightness', 13, 400, s.T); s.text(340, 508, '+12', 13, 400, s.Q, 'end')
+    s.rect(20, 520, 320, 5, 2.5, SURF3); s.rect(20, 520, 196, 5, 2.5, s.acc); s.add('<circle cx="216" cy="522.5" r="9" fill="#FFFFFF"/>')
+    s.icon('sync', 16, 556, 15, s.Q); s.text(36, 568, 'Kept on this phone · synced with Plenty Connect', 12, 400, s.Q)
+    s.tabs([('Crop', 'crop'), ('Adjust', 'adjust'), ('Draw', 'edit'), ('Text', 'text'), ('Layers', 'layers')], 1)
+    return s.svg('A sketch of planned Plenty Photo Editor on a phone: a made-up market poster, with brightness being adjusted.')
+
+
+def office_save_desktop():
+    """Saving on a computer (sketch 05): the home, dimmed, with the save window over it."""
+    svg = office_home()
+    box = ['<rect width="%d" height="%d" fill="#000000B8"/>' % (DW, DH),
+           '<rect x="220" y="70" width="520" height="420" rx="22" fill="#1C1D21"/>', _kind(244, 92, 30, 'doc'), _dt(286, 113, 'Save document', 17, 700),
+           _dt(244, 146, 'Name', 11, 400, '#C9CDD4'), '<rect x="244" y="154" width="472" height="34" rx="10" fill="#2A2C33"/>', _dt(256, 176, 'Letter to the council', 12.5)]
+    opts = [('Plenty Connect', 'Kept in Plenty Office and on your own server. Shows on your other devices.', True),
+            ('This computer only', 'You choose the folder. Not synced and not backed up by Plenty.', False),
+            ('Export a copy', 'PDF, .docx or .odt, to send to someone.', False)]
+    for i, (t, sub, on) in enumerate(opts):
+        y = 222 + i * 52
+        box += ['<rect x="244" y="%s" width="472" height="44" rx="12" fill="%s"/>' % (y, '#24384A' if on else '#2A2C33'),
+                '<circle cx="264" cy="%s" r="7" fill="none" stroke="%s" stroke-width="2"/>' % (y + 22, '#7CC8F8' if on else '#FFFFFF')]
+        if on: box.append('<circle cx="264" cy="%s" r="3.5" fill="#7CC8F8"/>' % (y + 22))
+        box += [_dt(282, y + 19, t, 12, 700), _dt(282, y + 34, sub, 10, 400, '#C9CDD4')]
+    box += [_dt(244, 396, 'Folder', 11, 400, '#C9CDD4'), '<rect x="244" y="404" width="230" height="32" rx="10" fill="#2A2C33"/>', _dt(256, 425, 'Plenty Office › Documents', 11.5),
+            _dt(486, 396, 'Kind of file', 11, 400, '#C9CDD4'), '<rect x="486" y="404" width="230" height="32" rx="10" fill="#2A2C33"/>', _dt(498, 425, 'OpenDocument (.odt)', 11.5),
+            '<rect x="568" y="448" width="70" height="30" rx="15" fill="#7CC8F8"/>', _dt(603, 468, 'Save', 12, 700, '#000000', 'middle'), _dt(676, 468, 'Cancel', 12, 600, '#FFFFFF', 'middle')]
+    svg = svg.replace('</svg>', ''.join(box) + '</svg>')
+    return re.sub(r'aria-label="[^"]*"', 'aria-label="%s"' % e('A sketch of planned saving on a computer: Plenty Connect is picked already, with "This computer only" and "Export a copy" as the other choices.'), svg, count=1)
+
+
+# ------------------------------------------------------------------ a phone running GrapheneOS (Privacy Tools, 2 January 2027)
+# Drawn from the settings as GrapheneOS shows them, in its plain black look, with made-up people. No GrapheneOS logo.
+def _g_head(s, title, back=True):
+    if back: s.icon('back', 16, 54, 24, '#FFFFFF')
+    s.text(56 if back else 20, 74, title, 22, 500, '#FFFFFF')
+
+
+def _g_row(s, y, title, sub=None, on=None, h=None):
+    h = h or (68 if sub else 52)
+    s.text(20, y + (26 if sub else 31), title, 15.5, 400, '#FFFFFF')
+    if sub: s.text(20, y + 48, sub, 12.5, 400, '#A8ADB4')
+    if on is not None:
+        s.rect(292, y + h / 2 - 14, 48, 28, 14, '#8AB4F8' if on else '#3A3D42')
+        s.add('<circle cx="%s" cy="%s" r="10" fill="%s"/>' % (326 if on else 306, y + h / 2, '#0B2A5C' if on else '#9A9EA5'))
+    return y + h
+
+
+def _g_radio(s, y, title, sub, on=False):
+    s.add('<circle cx="32" cy="%s" r="9" fill="none" stroke="%s" stroke-width="2"/>' % (y + 20, '#8AB4F8' if on else '#A8ADB4'))
+    if on: s.add('<circle cx="32" cy="%s" r="4.5" fill="#8AB4F8"/>' % (y + 20))
+    s.text(56, y + 25, title, 15, 400, '#FFFFFF')
+    yy = y + 46
+    for l in sub:
+        s.text(56, yy, l, 12.5, 400, '#A8ADB4'); yy += 18
+    return yy + 14
+
+
+def graphene_usb():
+    s = S('grapheneos', '10:24')
+    s.rect(0, 0, W, H, 0, '#000000'); s.status()
+    _g_head(s, 'USB-C port')
+    y = 112
+    for t, sub, on in [('Off', ['Turns off the USB-C port.'], False), ('Charging-only', ['Turns off everything but charging.'], False),
+                       ('Charging-only when locked', ['Only charges while the phone is locked,', 'and works as normal once it\'s unlocked.'], True),
+                       ('Charging-only when locked, except', ['before first unlock'], False), ('On', ['Adds no limits.'], False)]:
+        y = _g_radio(s, y, t, sub, on)
+    return s.svg('A drawing of the USB-C port setting on a phone running GrapheneOS, with "Charging-only when locked" picked.')
+
+
+def graphene_install():
+    s = S('grapheneos', '10:24')
+    s.rect(0, 0, W, H, 0, '#000000'); s.status()
+    s.rect(24, 250, 312, 236, 28, '#1F2124')
+    s.rect(160, 274, 40, 40, 12, '#F4B942'); s.icon('sun', 168, 282, 24, '#1A1204')
+    s.text(180, 340, 'Super Torch', 18, 600, '#FFFFFF', 'middle')
+    s.text(180, 366, 'Do you want to install this app?', 14, 400, '#C9CDD4', 'middle')
+    s.rect(44, 384, 20, 20, 4, 'none', ' stroke="#A8ADB4" stroke-width="2"')
+    s.text(76, 399, 'Allow Network permission', 14.5, 400, '#FFFFFF')
+    s.text(210, 458, 'Cancel', 14.5, 600, '#8AB4F8', 'middle'); s.text(290, 458, 'Install', 14.5, 600, '#8AB4F8', 'middle')
+    s.text(180, 540, 'Leave the box empty, and the app', 13.5, 400, '#A8ADB4', 'middle')
+    s.text(180, 560, 'can\'t use the internet at all.', 13.5, 400, '#A8ADB4', 'middle')
+    return s.svg('A drawing of installing a made-up torch app on GrapheneOS: the "Allow Network permission" box is left empty.')
+
+
+def graphene_scopes():
+    s = S('grapheneos', '10:24')
+    s.rect(0, 0, W, H, 0, '#000000'); s.status()
+    _g_head(s, 'Contact Scopes')
+    s.rect(16, 104, 328, 64, 18, '#1F2124')
+    s.text(32, 130, 'Chatterbox', 15.5, 600, '#FFFFFF'); s.text(32, 152, 'Thinks it can see all your contacts', 12.5, 400, '#A8ADB4')
+    s.text(20, 204, 'It can see', 13, 600, '#8AB4F8')
+    y = 216
+    for n, sub in [('Mum', 'One contact'), ('Netball team', 'A label · 12 contacts')]:
+        s.add('<circle cx="40" cy="%s" r="18" fill="#3A3D42"/>' % (y + 26)); s.text(40, y + 31, n[0], 14, 600, '#FFFFFF', 'middle')
+        s.text(72, y + 22, n, 15.5, 400, '#FFFFFF'); s.text(72, y + 42, sub, 12.5, 400, '#A8ADB4'); y += 64
+    s.rect(20, y + 10, 120, 40, 20, 'none', ' stroke="#8AB4F8" stroke-width="1.5"'); s.icon('plus', 34, y + 18, 22, '#8AB4F8'); s.text(92, y + 35, 'Add', 14, 600, '#8AB4F8', 'middle')
+    s.text(20, y + 96, 'Everyone else stays hidden. The app', 13.5, 400, '#A8ADB4')
+    s.text(20, y + 116, 'just sees a short contacts list.', 13.5, 400, '#A8ADB4')
+    return s.svg('A drawing of Contact Scopes on GrapheneOS: a made-up chat app can see only Mum and the netball team.')
+
+
+def graphene_duress():
+    s = S('grapheneos', '10:24')
+    s.rect(0, 0, W, H, 0, '#000000'); s.status()
+    _g_head(s, 'Duress password')
+    s.rect(16, 112, 328, 56, 18, '#1F2124'); s.icon('plus', 32, 128, 24, '#8AB4F8'); s.text(68, 146, 'Add duress PIN and password', 15, 500, '#FFFFFF')
+    para(s, 20, 210, ['A duress PIN can be typed instead of', 'your real PIN, anywhere it asks for it.'], 14, '#C9CDD4', 22)
+    para(s, 20, 272, ['Typing it wipes the phone at once:', 'everything on it is gone for good,', 'and eSIMs are deleted too.'], 14, '#C9CDD4', 22)
+    s.rect(16, 360, 328, 86, 18, '#3A1F1F')
+    para(s, 32, 390, ['It can\'t be undone. Know the law', 'where you are before you use it.'], 13.5, '#FFD7D2', 20)
+    return s.svg('A drawing of the duress PIN setting on GrapheneOS, with a warning that it wipes the phone for good.')
+
+
+DESKTOP = {'office/home': office_home, 'create/home': create_home, 'office/save': office_save_desktop}
+PHONE_SKETCHES = {'office/phone-home': office_phone_home, 'office/phone-write': office_phone_write, 'office/phone-sheets': office_phone_sheets,
+                  'office/phone-slides': office_phone_slides, 'office/phone-pdf': office_phone_pdf, 'office/phone-save': office_phone_save,
+                  'create/phone-home': create_phone_home, 'create/phone-photo-editor': photo_editor_phone,
+                  'grapheneos/usb': graphene_usb, 'grapheneos/install': graphene_install, 'grapheneos/scopes': graphene_scopes, 'grapheneos/duress': graphene_duress}
 
 
 # the app pages' pictures: public/img/drawn/<folder>/<n>.svg, one for each entry in tools/shots.json
@@ -2975,7 +3281,7 @@ if __name__ == '__main__':
         for i, fn in enumerate(fns, 1):
             open(os.path.join(OUT, slug, '%d.svg' % i), 'w', encoding='utf-8').write(fn())
             n += 1
-    for name, fn in DESKTOP.items():
+    for name, fn in list(DESKTOP.items()) + list(PHONE_SKETCHES.items()):
         os.makedirs(os.path.join(OUT, os.path.dirname(name)), exist_ok=True)
         open(os.path.join(OUT, name + '.svg'), 'w', encoding='utf-8').write(fn())
         n += 1

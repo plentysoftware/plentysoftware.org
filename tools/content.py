@@ -150,6 +150,7 @@ CONNECT_TRIO = [
 # Words are plain text, or a list of text and (app id, version, words once F-Droid serves that version, words until then),
 # so an item never says a release is out before F-Droid has it, and changes by itself when it arrives.
 NEWS = [
+    ('2027-01-02', 'grapheneos', 'We recommend GrapheneOS', 'Privacy Tools has a new page on GrapheneOS, the free, open-source phone system for Google Pixels, and the one we recommend for the most private phone. Every Plenty app works fully on it, with no Google account: we build and test the apps on a Pixel running GrapheneOS. The page covers what it is, what it changes, what to check before you switch, and where to find its own install guide.', 'software', 'https://plentysoftware.org/protect/grapheneos/'),
     ('2027-01-02', 'office-create-planned', 'Plenty Office and Plenty Create are planned', 'Two new suites are planned, built on the Craft apps. Plenty Office has Write, Sheets, Slides and PDF, with one home that opens them, and takes the place of Plenty Docs. Plenty Create starts with Plenty Photo Editor, with more creative apps to come. Both save to your own Plenty Connect. Work starts around mid-2027, on Linux computers first, with phone apps later.', 'office', 'https://plentysoftware.org/office/'),
     ('2027-01-02', 'connect-0-36-6', 'Plenty Connect 0.36.5 and 0.36.6: server health, and I\'m OK asks first',
      ['Admins see the server\'s health on Home: the last backup, the last test restore, how much disk is free and whether it\'s up to date, with the fix as the main button when something\'s wrong. The I\'m OK check asks you 2 hours before your check-by time and again an hour before, and only then tells the people you chose. ',
@@ -519,6 +520,8 @@ SUITES = {
               ('slides', 'Plenty Slides', 'Presentations, to show on a screen or save as a PDF.', 'deckcraft', 'DeckCraft'),
               ('pdf', 'Plenty PDF', 'Read PDFs, and put them in order, join them, split them and protect them.', 'pdfcraft', 'PdfCraft')],
         home='Plenty Office has one home screen in the Plenty look: Home, Folders, Shared and Starred, your recent files, and a button for each app. Press Write, Sheets, Slides or PDF and that app opens.',
+        phones=[('phone-home', 'Home on a phone'), ('phone-write', 'Write'), ('phone-sheets', 'Sheets'), ('phone-slides', 'Slides'), ('phone-pdf', 'PDF'), ('phone-save', 'Saving on a phone')],
+        desk=[('office/save.svg', 600, 'Saving on a computer', 'A sketch of planned saving on a computer: the save window over the home, with Plenty Connect picked already.')],
         sketch=('office/home.svg', 600, 'A sketch of the planned Plenty Office home on a computer, with made-up files. It shows buttons for Write, Sheets, Slides and PDF, a list of recent files, and a Plenty Connect card.'),
         how=[('One home for four apps', 'The home lists your recent, shared and starred files, and opens each one in the right app.'),
              ('Saving comes back to the home', 'When you save, you pick a name, a folder and where to keep it. Plenty Connect is picked already. You can choose "This computer only" or "Export a copy" instead.'),
@@ -534,6 +537,8 @@ SUITES = {
         apps=[('photo-editor', 'Plenty Photo Editor', 'Edit photos and pictures in layers, and open and save layered .psd files as well as PNG, JPEG, WebP and TIFF.', 'photocraft', 'PhotoCraft')],
         more='More creative apps are to come, and each one will be added to the Plenty Create home.',
         home='Plenty Create has one home screen in the Plenty look: Home, Projects, Shared and Starred, your recent pictures, and buttons to edit a photo, start a new picture or import photos.',
+        phones=[('phone-home', 'Home on a phone'), ('phone-photo-editor', 'Photo Editor on a phone')],
+        desk=[],
         sketch=('create/home.svg', 420, 'A sketch of the planned Plenty Create home on a computer, with made-up pictures. It shows buttons to edit a photo, start a new picture and import photos, a row of recent pictures, and a Plenty Connect card.'),
         how=[('One home for your pictures', 'The home shows your recent, shared and starred pictures, and opens each one in Photo Editor.'),
              ('Saving comes back to the home', 'When you save, you pick a name, a folder and where to keep it. Plenty Connect is picked already. You can choose "This computer only" or "Export a copy" instead.'),

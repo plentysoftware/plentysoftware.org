@@ -273,7 +273,8 @@ def hero_duo(slug, name, colour):
     if not ss:
         rows = [('Pictures to come', 'Once the app is built'), ('Made-up data only', 'Never anyone real')] if slug in DEV else [('Pictures coming', 'From the next screen check'), ('Made-up data only', 'Never anyone real')]
         return '<div class="duo single">%s</div>' % mock_phone(slug, colour, name, rows)
-    return '<div class="duo%s">%s</div>' % (' single' if len(ss) == 1 else '', ''.join(dev(s, eager=True) for s in ss[:2]))
+    # two phones overlap on purpose (data-layer tells the overlap check)
+    return '<div class="duo%s">%s</div>' % (' single' if len(ss) == 1 else '" data-layer="phones', ''.join(dev(s, eager=True) for s in ss[:2]))
 
 def gallery(slug, name, colour, heading=True):
     label, ss = shots(slug)
@@ -349,6 +350,9 @@ def section(route, title, body, cls=''):
         h = HERO_RE.match(rest)
         if h:
             body = rest[:h.end()] + m.group(1) + rest[h.end():]
+    if not HERO_RE.search(body):
+        # No hero: the page still runs up behind the floating menu on the same background as the hero pages, with no band.
+        body = '<div class="plainpage">%s</div>' % body
     PAGES[route] = (title, body)
     return ''
 
@@ -471,7 +475,7 @@ def your_day():
     tabs = panels = ''
     for i, (t, head, words, pic, slug, apps) in enumerate(C['YOUR_DAY']):
         k = 'y%d' % (i + 1)
-        tabs += '<button type="button" class="ytab %s" data-day="%d" aria-pressed="%s" aria-label="%s"><i aria-hidden="true"></i><b>%s</b></button>' % (
+        tabs += '<button type="button" class="ytab %s" data-day="%d" aria-pressed="%s" aria-label="%s"><i data-layer="dot" aria-hidden="true"></i><b>%s</b></button>' % (
             k, i, 'true' if i == 0 else 'false', esc(t + ': ' + head), t.replace(' ', '<br>'))
         href = '#/connect' if slug == 'connect' else '#/apps/%s' % slug
         name = 'Connect' if slug == 'connect' else gname(slug).replace('Plenty ', '')
@@ -480,7 +484,7 @@ def your_day():
         panels += ('<article class="ypanel %s%s" data-daypanel="%d"><div class="ytext"><p class="ytime">%s</p><h3>%s</h3><p class="lede">%s</p>'
                    '<p class="ylab">Apps for this time of day</p><div class="iconrow">%s</div><div class="btns"><button class="btn" type="button" data-daystep="-1">Earlier</button>'
                    '<button class="btn main" type="button" data-daystep="1">Later</button><a class="more" href="%s">More about %s %s</a></div></div>'
-                   '<div class="ysky"><i aria-hidden="true"></i>%s</div></article>') % (
+                   '<div class="ysky" data-layer="phone over its sky"><i aria-hidden="true"></i>%s</div></article>') % (
             k, ' on' if i == 0 else '', i, t.replace(' ', '&nbsp;'), nb(head), esc(words), row, href, esc(name), ic('arrow'), drawn(pic))
     return ('<div class="band" id="your-day"><div class="wrap section"><div class="head center reveal"><span class="kicker">Your day</span><h2>How Plenty fits your&nbsp;day</h2>'
             '<p class="lede">Pick a time, and see what the apps do for one made-up family on one&nbsp;Saturday.</p></div>'
@@ -508,7 +512,7 @@ def home():
         groups += '<div class="group reveal"><h3>%s</h3><p>%s</p><div class="iconrow">%s</div></div>' % (nb(title), esc(sub), icons)
     def spot(slug, picks, head, text, ticks, flip=False):
         a = BY[slug]
-        return '''<div class="spot%s reveal"><div class="spot-vis" style="--c:%s">%s</div>
+        return '''<div class="spot%s reveal"><div class="spot-vis" data-layer="phones" style="--c:%s">%s</div>
 <div><span class="name">%s %s</span><h3>%s</h3><p class="lede">%s</p><ul class="ticks">%s</ul>
 <a class="btn" href="#/apps/%s">More about %s %s</a></div></div>''' % (
             ' flip' if flip else '', a['colour'], ''.join(drawn(n) for n in picks), ai(slug, 's'), esc(a['name']), nb(head), text,
@@ -549,7 +553,7 @@ def home():
   <div class="btns"><a class="btn main lg" href="#/download">{FDROID} Get it on F-Droid</a><a class="btn ghost lg" href="#/apps">Browse Plenty Apps {ic('arrow', 'arr')}</a></div>
   <div class="promise-line"><span>{ic('check')} No account</span><span>{ic('check')} No ads</span><span>{ic('check')} No tracking</span><span>{ic('check')} No Google services needed</span></div>
  </div></div>
- <div class="fan">{fan}</div>
+ <div class="fan" data-layer="phones">{fan}</div>
  <p class="fancap">Plenty Music, Talk, Messages, Calendar and Recipes, with made-up&nbsp;data.</p>
  {marquee}
 </div>
@@ -931,7 +935,7 @@ def flow_page():
     feats = feat_cards(f['features'])
     def walk(n, picks, kicker, head, text, ticks, flip=False):
         vis = ''.join(dev(by[k]) for k in picks if k in by)
-        return '''<div class="spot%s reveal"><div class="spot-vis" style="--c:%s">%s</div>
+        return '''<div class="spot%s reveal"><div class="spot-vis" data-layer="phones" style="--c:%s">%s</div>
 <div><span class="name">%d · %s</span><h3>%s</h3><p class="lede">%s</p><ul class="ticks">%s</ul></div></div>''' % (
             ' flip' if flip else '', colour, vis, n, esc(kicker), nb(head), esc(text), ''.join('<li><div>%s</div></li>' % inline(t) for t in ticks))
     walks = ''.join(walk(i + 1, *w, flip=bool(i % 2)) for i, w in enumerate(f['walk']))
@@ -997,6 +1001,8 @@ def suite_page(slug):
                     '<a href="{g}{r}/blob/HEAD/LICENSE-APACHE" rel="noopener">Apache-2.0</a></span></li>').format(g=C['CRAFT_GH'], r=r, cn=esc(cn), n=esc(n))
                    for _s, n, _w, r, cn in c['apps'])
     pic, high, alt = c['sketch']
+    desk = ''.join('<figure class="sketch deskmore"><img src="/img/drawn/%s" alt="%s" width="960" height="%d" loading="lazy" decoding="async"><figcaption>%s. A sketch, not a screenshot.</figcaption></figure>' % (f, esc(al), h, esc(cap)) for f, h, cap, al in c['desk'])
+    phones = ''.join('<figure>%s<figcaption>%s</figcaption></figure>' % (drawn('%s/%s' % (slug, f)), esc(cap)) for f, cap in c['phones'])
     mail = '<p class="quiet" style="margin-top:20px">%s</p>' % c['mail'] if c['mail'] else ''
     body = f'''<div class="apphero suite" style="--c:{c['colour']}"><div class="wrap one"><div>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><span aria-hidden="true">›</span><span aria-current="page">{esc(c['name'].replace('Plenty ', ''))}</span></nav>
@@ -1004,13 +1010,15 @@ def suite_page(slug):
 <p class="tag">{esc(c['tag'])}</p>
 <div class="chips" style="margin-bottom:20px"><span class="chip later"><span class="dot"></span>Coming</span><span class="chip">Planned: work starts around mid&#8209;2027</span><span class="chip">Linux desktop first</span></div>
 <p class="intro">{esc(c['intro'])}</p>
-<div class="infocard credit"><span class="i" aria-hidden="true">i</span><p><b>Built on the Craft apps. Thank you.</b> {esc(c['name'])} is built on {esc(craft)}, {'open-source apps' if len(names) > 1 else 'an open-source app'} from the ArtCraft project. {"They're essentially the same apps" if len(names) > 1 else "It's essentially the same app"}, one for one, with a Plenty name and logo. What Plenty adds is syncing and backups through Plenty Connect, and the Plenty home that opens them. <a href="#credit">Links and licences</a>.</p></div>
+<div class="infocard credit"><span class="i" aria-hidden="true">i</span><p><b>Built on the Craft apps. Thank you.</b> {esc(c['name'])} is built on {esc(craft)}, {'open-source apps' if len(names) > 1 else 'an open-source app'} from the ArtCraft project. <a href="#credit">Links and licences</a></p></div>
 <div class="btns" style="margin-top:24px"><a class="btn" href="#/development#roadmap">See the roadmap</a><a class="btn ghost" href="#/{other}">{esc(SUITES[other]['name'])}</a></div>
 </div></div></div>
 {glance(slug, c['tag'], syncs='Yes: your files, through your own Plenty Connect, and backed up at home. You can keep a file on the computer only instead.', state='Planned: work starts around mid-2027, Linux desktop first, phone apps later')}
 <div class="wrap section tight"><div class="head"><span class="kicker">What's in it</span><h2>{nb('The apps in %s' % c['name'])}</h2></div><div class="suiteapps">{apps}</div>{mail}</div>
 <div class="wrap section tight"><div class="head"><span class="kicker">The home</span><h2>One place to start</h2><p class="lede">{esc(c['home'])}</p></div>
 <figure class="sketch"><img src="/img/drawn/{pic}" alt="{esc(alt)}" width="960" height="{high}" loading="lazy" decoding="async"><figcaption>A sketch of what's planned, with made-up files. It isn't a screenshot, and it may change.</figcaption></figure></div>
+<div class="wrap section tight"><div class="head"><span class="kicker">Sketches</span><h2>{nb('How %s is planned to look' % c['name'])}</h2><p class="lede">Drawn from the plans, with made-up files and names. Nothing here is built yet, and it may change. On a computer, each app keeps the screens of the Craft app it's built on.</p></div>
+{desk}<div class="shots sketchphones">{phones}</div></div>
 <div class="wrap section tight"><div class="head"><span class="kicker">How it works</span><h2>Opening and saving&nbsp;files</h2></div><div class="masonry">{how}</div></div>
 <div class="wrap section tight"><div class="head"><span class="kicker">What comes when</span><h2>Computers first, phones&nbsp;later</h2><p class="lede">Nothing is built yet. Work starts around mid-2027.</p></div><div class="masonry">{later}</div></div>
 <div class="wrap section tight" id="credit"><div class="head"><span class="kicker">Credit</span><h2>{nb('What %s is built on' % c['name'])}</h2>
@@ -1297,8 +1305,11 @@ def help_page():
     HELPNAV = subnav(HELP_TABS, '/help', 'Help')
     groups = ''; nav = ''
     for i, (g, items) in enumerate(H['COMMON']):
+        if i == 0:
+            items = list(items) + [('Do the apps work on GrapheneOS?', 'Yes, fully, with no Google account needed. We build and test the apps on GrapheneOS: our test phone is a Pixel running it. If you want the most private phone, it\'s the one we recommend. See GrapheneOS in Privacy Tools for what it is and what to check first.')]
         groups += '<div class="qa-group" id="help-g%d"><h2>%s</h2>%s</div>' % (i, nb(g), qa_list(items))
         nav += '<a href="#help-g%d">%s</a>' % (i, esc(g))
+    groups = groups.replace('See GrapheneOS in Privacy Tools', 'See <a href="#/protect/grapheneos">GrapheneOS in Privacy Tools</a>')
     rcs = next(a for q, a in H['FAQ']['talk'] if 'RCS' in q)
     doccards = ''.join('<a href="#%s"><span class="icotile">%s</span><b>%s</b><span>%s</span></a>' % (r, ic(DOC_ICON.get(g, 'book')), esc(t), esc(g)) for r, g, t, *_ in DOCS)
     body = HELPNAV + '''<div class="hero"><div class="wrap one" style="padding-bottom:36px"><div><span class="kicker">Help and docs</span><h1>Questions and&nbsp;answers</h1>
@@ -1313,7 +1324,7 @@ def help_page():
 <div class="qa-group" id="help-docs"><h2>The&nbsp;docs</h2><p class="quiet">How Plenty works, in the open, in plain words. <a href="#/docs">Open the docs hub</a> to search them all.</p><div class="doccards" style="margin-top:20px">%s</div></div>
 <div class="qa-group" id="help-stuck"><h2>Still&nbsp;stuck?</h2><p class="quiet">Open an issue on the app's GitHub page: say what you did, what you expected and what happened, with the app and Android versions. Or email <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a>.</p></div></div></div></div>''' % (
         ic('search'), ic('book'), ic('download'), ic('server'), nav, groups, doccards)
-    rcsbody = subnav(HELP_TABS, '/help/rcs', 'Help') + '''<div class="wrap section" style="max-width:820px"><nav class="crumbs"><a href="#/help">Help</a><span aria-hidden="true">›</span><span>Plenty Talk</span></nav><span class="kicker">Plenty Talk</span><h1 style="font-size:clamp(2rem,4vw,3rem)">Why doesn't Plenty Talk use&nbsp;RCS?</h1>
+    rcsbody = subnav(HELP_TABS, '/help/rcs', 'Help') + '''<div class="wrap section reading"><nav class="crumbs"><a href="#/help">Help</a><span aria-hidden="true">›</span><span>Plenty Talk</span></nav><span class="kicker">Plenty Talk</span><h1 style="font-size:clamp(2rem,4vw,3rem)">Why doesn't Plenty Talk use&nbsp;RCS?</h1>
 <div class="prose">%s</div><div class="infocard" style="margin-top:28px"><span class="i" aria-hidden="true">i</span><p>If RCS opens up to apps like Talk, we'll add it straight away. Until then, Plenty chat is planned: Plenty users texting each other through their own Plenty Connect server, with read receipts, reactions and full-quality photos, falling back to ordinary texts for everyone else.</p></div>
 <div class="btns" style="margin-top:28px"><a class="btn" href="#/apps/talk">About Plenty Talk</a><a class="btn ghost" href="#/help">All questions</a></div></div>''' % ''.join('<p>%s</p>' % inline(x) for x in rcs.split('\n\n'))
     return section('/help', 'Help', body) + section('/help/rcs', 'Why no RCS?', rcsbody)
@@ -1352,13 +1363,14 @@ def download_page():
 <div class="grid g2" style="margin-top:20px">
 <div class="card"><h3>Price Tracker has&nbsp;moved</h3><p class="quiet">From 0.21.0 Price Tracker is in the Plenty Apps repo. Had it from its own repo? Add the Plenty Apps repo and it updates from there, keeping everything. Then remove the old repo.</p><a class="more" href="#/apps/price-tracker">See Price Tracker %s</a></div>
 <div class="card"><h3>Rather install by&nbsp;hand?</h3><p class="quiet">Every release is on GitHub too, with one APK per phone processor (most phones want arm64). The files are exactly the same and signed with the same key, so you can switch any time.</p><a class="more" href="%s">Plenty Software on GitHub %s</a></div></div>
+<div class="card" style="margin-top:20px"><h3>Works on&nbsp;GrapheneOS</h3><p class="quiet">Every Plenty app works fully on GrapheneOS, the private phone system for Google Pixels, with no Google account. We build and test them on it, and it's the phone system we recommend.</p><a class="more" href="#/protect/grapheneos">About GrapheneOS %s</a></div>
 <div class="card" style="margin-top:20px"><h3>We don't make every&nbsp;app</h3><p class="quiet">Looking for privacy-friendly apps for the things we don't make? See the apps we recommend for passwords, email, browsing and more.</p><a class="more" href="#/protect">Apps we recommend %s</a></div>
 %s</div>''' % (
         ic('download'), beta_note(), FDROID, install_block('apps', 'plenty-fdroid', 'Plenty Apps: %d apps and Plenty Connect' % len(APPS), 'install-download'),
         ''.join('<div class="card"><div style="display:flex;gap:16px;align-items:center">%s<div><h3 style="margin:0">%s</h3><p class="quiet small" style="margin:2px 0 0">%s</p></div></div><div style="display:flex;gap:18px;align-items:center;margin-top:20px;flex-wrap:wrap"><div class="qr" style="width:120px;padding:10px;border-radius:16px;justify-self:start"><img src="%s" alt="QR code for the %s repo"></div><a class="btn main sm" href="#/%s" data-fdroid="%s">%s Add to F-Droid</a></div><details class="tech"><summary>Repo link</summary><div class="fp">%s?fingerprint=%s</div></details></div>' % (
             ai(s, 'm'), n, d, QR[k], n, s, fdroid_link(k), FDROID, C['REPO'][k][0], C['REPO'][k][1])
             for s, n, d, k in [('restock', 'Restock', 'Groceries. Watches Coles, Woolworths and Aldi.', 'restock'), ('little-joey', 'Little Joey', 'Baby tracker, shared live between parents.', 'littlejoey'), ('refuel', 'Plenty Refuel', 'Fuel and chargers across Australia.', 'refuel')]),
-        ic('arrow'), GH, ic('arrow'), ic('arrow'), google_section())
+        ic('arrow'), GH, ic('arrow'), ic('arrow'), ic('arrow'), google_section())
     return section('/download', 'Download', body)
 
 def privacy_page():
@@ -1499,7 +1511,12 @@ def news_page():
 
 PROTECT = json.load(open(p('protect.json')))  # Privacy Tools: the fact-checked words, with the date they were checked
 def protect_tabs(current):
-    return subnav([('/protect', 'Start here')] + [('/protect/' + t['slug'], t['title']) for t in PROTECT['tabs']], current, 'Privacy Tools')
+    tabs = [('/protect', 'Start here')]
+    for t in PROTECT['tabs']:
+        tabs.append(('/protect/' + t['slug'], t['title']))
+        if t['slug'] == 'apps':
+            tabs.append(('/protect/grapheneos', 'GrapheneOS'))
+    return subnav(tabs, current, 'Privacy Tools')
 def protect_item(it):
     tel = ''
     if it.get('phone'):
@@ -1527,12 +1544,52 @@ def protect_page():
         protect_tabs('/protect'), urgent, ic('arrow'), PROTECT_LOGO, cards, esc(chk)))
     for t in P['tabs']:
         secs = ''.join('<div class="psec"><h2>%s</h2><div class="pgrid">%s</div></div>' % (nb(sec['heading']), ''.join(protect_item(it) for it in sec['items'])) for sec in t['sections'])
-        out += section('/protect/' + t['slug'], t['title'], '''%s<div class="wrap section tight" style="padding-top:clamp(36px,5vw,64px)"><nav class="crumbs" aria-label="Breadcrumb"><a href="#/protect">Privacy Tools</a><span aria-hidden="true">›</span><span>%s</span></nav>
-<span class="kicker">For people in Australia</span><h1 style="font-size:clamp(2.2rem,4.4vw,3.4rem)">%s</h1><p class="lede">%s</p>
-<div class="chips" style="margin-top:18px"><span class="chip ok"><span class="dot"></span>Checked on %s</span><span class="chip">Australia</span></div>%s
+        if t['slug'] == 'apps':
+            secs = GRAPHENE_CARD + secs
+        out += section('/protect/' + t['slug'], t['title'], '''%s<div class="hero"><div class="wrap one ptitle"><div><nav class="crumbs" aria-label="Breadcrumb"><a href="#/protect">Privacy Tools</a><span aria-hidden="true">›</span><span>%s</span></nav>
+<span class="kicker">For people in Australia</span><h1>%s</h1><p class="lede">%s</p>
+<div class="chips" style="margin-top:18px"><span class="chip ok"><span class="dot"></span>Checked on %s</span><span class="chip">Australia</span></div></div></div></div>
+<div class="wrap section tight" style="padding-top:8px">%s
 <p class="small quiet" style="margin-top:28px">Checked on %s against each organisation's own website. Numbers and opening hours can change: the organisation's own page is always right. General information, not legal or financial advice.</p></div>''' % (
             protect_tabs('/protect/' + t['slug']), esc(t['title']), nb(t['title']), esc(t['intro']), esc(chk), secs, esc(chk)))
-    return out
+    return out + graphene_page()
+
+GRAPHENE = 'https://grapheneos.org/'
+GRAPHENE_CARD = ('<div class="psec"><h2>Phone&nbsp;system</h2><div class="pgrid"><div class="card flat pitem"><h3>GrapheneOS</h3><p class="quiet">Our pick for the most private phone. '
+                 'It replaces the system on a Google Pixel, with no Google apps unless you add them. Every Plenty app works fully on it.</p>'
+                 '<p class="plinks"><a href="#/protect/grapheneos">About GrapheneOS, and what to check first %s</a></p></div></div></div>') % ic('arrow')
+
+def graphene_page():
+    """GrapheneOS, the phone system we recommend (2 January 2027). Facts from Declan's GrapheneOS page and grapheneos.org; the
+    pictures are our own drawings of its settings, with made-up people. GrapheneOS is named in words only, with no logo."""
+    feats = [
+        ('install', 'Installing an app', 'Every app asks for the internet as it installs. Leave the box empty and the app can\'t use the internet, so it can\'t send your details anywhere.'),
+        ('scopes', 'Sharing contacts', 'An app wants your contacts? Show it one person, a group, or nobody. It just sees a short list, and doesn\'t know the difference. Storage Scopes does the same for your files.'),
+        ('usb', 'Guarding the charging port', 'While the phone is locked, anything new plugged into it only gets to charge it. That makes it much harder to break in with a cable.'),
+        ('duress', 'The PIN that wipes it', 'Set a second PIN. Type it instead of your real one and everything on the phone is gone for good. It can\'t be undone, and wiping a phone during a police or border search could get you charged, so know the law where you are.')]
+    shots = ''.join('<figure>%s<figcaption><b>%s</b><span>%s</span></figcaption></figure>' % (drawn('grapheneos/' + f), esc(t), esc(d)) for f, t, d in feats)
+    body = protect_tabs('/protect/grapheneos') + '''<div class="hero"><div class="wrap one ptitle"><div><nav class="crumbs" aria-label="Breadcrumb"><a href="#/protect">Privacy Tools</a><span aria-hidden="true">›</span><span>GrapheneOS</span></nav>
+<span class="kicker">Phone system</span><h1>GrapheneOS: the most private phone we&nbsp;know</h1>
+<p class="lede">Not iPhone, not the usual Android: a third choice. GrapheneOS is a free, open-source phone system made by a non-profit. It looks and works like a normal phone, and you decide what apps, companies and thieves can get at.</p>
+<div class="chips" style="margin-top:18px"><span class="chip ok"><span class="dot"></span>Every Plenty app works on it</span><span class="chip">Google Pixel phones</span><span class="chip">No Google account needed</span></div></div></div></div>
+<div class="wrap section tight" style="padding-top:8px">
+<div class="infocard"><span class="i" aria-hidden="true">i</span><p><b>Plenty's apps work fully on GrapheneOS, with no Google account.</b> We build and test them on it: our test phone is a Pixel running GrapheneOS. Get F-Droid, add our repo, and everything works as it does anywhere else. <a href="#/download">Getting the apps</a></p></div>
+<div class="head" style="margin-top:56px"><h2>A phone is two things: the body and the&nbsp;brain</h2><p class="lede">The body is what you hold. The brain is the system that runs it, and it decides what every app is allowed to know about you.</p></div>
+<div class="grid g3">
+<div class="card flat"><h3>iPhone</h3><p class="quiet">Apple makes the brain (iOS) and the body. One company makes both, and you can't swap either.</p></div>
+<div class="card flat"><h3>Android</h3><p class="quiet">Google's Android, plus whatever the phone maker adds, on phones from Samsung, Oppo, Motorola, Google and more. Google's services are built in, often with apps you can't delete.</p></div>
+<div class="card flat"><h3>GrapheneOS</h3><p class="quiet">Android's public code, toughened up by a non-profit, with no Google apps built in. You buy a normal Google Pixel and replace its brain.</p></div></div>
+<div class="head" style="margin-top:56px"><h2>What's missing, on&nbsp;purpose</h2><p class="lede">It starts black, white and quiet, with a small set of plain apps, no adverts and nothing from your phone company. It collects no data about how you use the phone. Google's services are an optional download, and if you add them they run as ordinary apps with no special access.</p></div>
+<div class="head" style="margin-top:56px"><h2>Apps are nosy. Here you choose what they&nbsp;get</h2><p class="lede">Drawings of a few of its settings, with made-up people. The real screens may differ a little.</p></div>
+<div class="shots gshots">%s</div>
+<div class="grid g2" style="margin-top:48px">
+<div class="card flat"><h3>Carries on as&nbsp;normal</h3><ul class="plainlist"><li>Calls, texts, photos, music, alarms and web browsing</li><li>Most Android apps, the same ones other Android phones use</li><li>The Google Play Store, if you choose to add it</li><li>Every Plenty app, with no Google account</li></ul></div>
+<div class="card flat"><h3>Check before you&nbsp;switch</h3><ul class="plainlist"><li><b>Your bank's app.</b> Many work, some refuse.</li><li><b>Paying with your phone.</b> Google blocks Google Wallet's tap to pay on it. Some other payment apps work, but keep a card on you.</li><li><b>Coming from an iPhone.</b> iMessage and AirDrop belong to Apple and don't come with you.</li></ul></div></div>
+<div class="head" style="margin-top:56px"><h2>You need a Google&nbsp;Pixel</h2><p class="lede">It sounds odd to buy a Google phone to get away from Google, but Pixels let you replace the system and still lock the phone up tight, and few others do. Newer is better, because each phone gets updates for a set number of years. Check the current list on GrapheneOS's own site before you buy.</p></div>
+<div class="infocard warn"><span class="i" aria-hidden="true">!</span><p><b>Installing it wipes the phone.</b> It replaces the phone's system, and everything on the phone is erased. Save your photos and other things first, and check your bank's app and anything else you rely on. Then follow <a href="https://grapheneos.org/install/" rel="noopener">GrapheneOS's own install guide</a>: it takes you through each step.</p></div>
+<div class="btns" style="margin-top:28px"><a class="btn main" href="https://grapheneos.org/install/" rel="noopener">Install guide on grapheneos.org</a><a class="btn" href="https://grapheneos.org/faq#device-support" rel="noopener">Which phones it supports</a><a class="btn ghost" href="#/download">Get the Plenty apps</a></div>
+<p class="small quiet" style="margin-top:28px">GrapheneOS is made by its own non-profit project, not by Plenty Software, and the name is theirs. We recommend it because we use it. Nobody pays us to.</p></div>''' % shots
+    return section('/protect/grapheneos', 'GrapheneOS', body)
 
 MAIN_SECTIONS = [('/apps', 'Plenty Apps', 'Every app, in one place'), ('/connect', 'Plenty Connect', 'The household server'), ('/core', 'Plenty Core', 'How the apps are built'),
                  ('/help', 'Help', 'Questions and answers'), ('/news', 'News', 'The big milestones'), ('/download', 'Download', 'Getting the apps on F-Droid'),
@@ -1618,6 +1675,7 @@ def page_meta():
     if PROTECT:
         for t in PROTECT['tabs']:
             M['/protect/' + t['slug']] = ('%s · Privacy Tools, for Australia' % t['title'], t['intro'][:200], 'plenty-software')
+        M['/protect/grapheneos'] = ('GrapheneOS: the phone system we recommend · Privacy Tools', 'GrapheneOS, the private phone system for Google Pixels: what it is, what to check first, and how every Plenty app works on it with no Google account.', 'plenty-software')
     return M
 META = page_meta()
 def text_of(h):

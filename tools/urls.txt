@@ -65,6 +65,7 @@
 /protect/start/
 /protect/guides/
 /protect/apps/
+/protect/grapheneos/
 /protect/contacts/
 /protect/learn/
 /apps/credits/
