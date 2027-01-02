@@ -58,6 +58,36 @@ MUST_DO = [
     ('Passes the seven looks', 'Every screen walked and every button pressed on seven kinds of screen, with nothing cut off or overlapping.'),
 ]
 
+
+# Your day on the home page: one made-up family on one Saturday (9 January 2027). Each picture is drawn by
+# tools/draw_screens.py, and its time, names and words match these words exactly: change both together.
+# (time, title, words, picture in public/img/drawn, the app it's about, the apps for this time of day)
+YOUR_DAY = [
+    ('7:00 am', 'Hot already, and a storm on the way', 'Plenty Weather shows the forecast and any warnings before you leave the house.',
+     'weather-today', 'weather', ['weather', 'clock', 'calendar', 'news', 'health']),
+    ('9:38 am', 'Sarah\'s running late. Save her a seat', 'Plenty Talk keeps your calls and texts together, and warns you about likely scams.',
+     'talk-sarah', 'talk', ['talk', 'phone', 'messages', 'contacts', 'mail']),
+    ('12:40 pm', 'Boarding at gate 12, signal or not', 'Plenty Wallet keeps your tickets and cards on your phone, so they open without the internet.',
+     'wallet-boarding', 'wallet', ['wallet', 'maps', 'camera', 'find', 'files']),
+    ('3:30 pm', 'Whoever gets to the shops first ticks it off', 'Share a shopping list in Plenty To Do, and everyone sees what still needs buying.',
+     'to-do-shopping', 'to-do', ['to-do', 'budget', 'price-tracker', 'warranty', 'calculator']),
+    ('6:00 pm', 'Lamb shawarma, one step at a time', 'Plenty Recipes walks you through dinner, and rings like an alarm when something\'s ready.',
+     'recipes-cook', 'recipes', ['recipes', 'plants', 'notes', 'gallery']),
+    ('10:00 pm', 'One more album, then lights out', 'Plenty Music plays the music you own, and stops by itself when the sleep timer runs out.',
+     'music-sleep', 'music', ['music', 'bookmarks', 'voice-recorder', 'scan']),
+    ('3:00 am', 'Everyone\'s asleep, and it\'s all backed up', 'If you use Plenty Connect at home, it saves a copy of everyone\'s things while you sleep.',
+     'connect-home', 'connect', ['connect']),
+]
+
+# Find your way: the questions people arrive with, under the home page's first screen (title, words, link, icon)
+WAYS = [
+    ('What is Plenty?', 'Free, open-source everyday apps with no accounts, ads or tracking. Who makes them, and why.', '/about', 'heart'),
+    ('Which apps are there?', 'Every app by what it does, each with its pictures, features and questions.', '/apps', 'phone'),
+    ('Do I need Plenty Connect?', 'No. Every app works on its own. Connect is the optional server that keeps a household in step.', '/connect', 'server'),
+    ('How do I get them?', 'Through F-Droid, the free app store for open-source apps, in three steps.', '/download', 'download'),
+    ('Questions and help', 'Answers to common questions, and how to tell us when something\'s wrong.', '/help', 'book'),
+]
+
 # News: big milestones only (major releases, new apps, big developments, things worth knowing), newest first. Not every update.
 # The page, the RSS feed (/news/feed.xml) and the Atom feed (/news/atom.xml) are all written from this list.
 # (date YYYY-MM-DD, id for the link, title, words, icon, a link to read more)

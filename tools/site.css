@@ -739,3 +739,62 @@ a.iconbtn{text-decoration:none;color:inherit}
 .nf-main a{flex:0 0 calc((100% - 36px)/4);min-width:0}
 @media (max-width:900px){.nf-main a{flex-basis:calc((100% - 12px)/2)}}
 @media (max-width:480px){.nf-main a{flex-basis:100%}}
+
+/* Your day: seven times of one Saturday, each with its own sky (home page) */
+.yday{border-radius:var(--r-big);overflow:hidden;background:var(--surf-1);border:1px solid var(--line);box-shadow:var(--shadow)}
+.ystrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:clamp(104px,12vw,150px)}
+.ytab{position:relative;overflow:hidden;border:0;padding:0 0 10px;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;background:var(--sky);color:var(--ink);font:inherit}
+.ytab i,.ysky i{position:absolute;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0,var(--sun) 62%);box-shadow:0 0 0 var(--halo,.5em) color-mix(in srgb,var(--sun) 30%,transparent),0 0 2.6em .4em color-mix(in srgb,var(--sun) 65%,transparent)}
+.ytab i::before,.ysky i::before{content:"";position:absolute;inset:-62%;border-radius:50%;opacity:var(--rays,1);
+  background:repeating-conic-gradient(from 0deg,var(--sun) 0 5deg,transparent 5deg 30deg);
+  -webkit-mask:radial-gradient(circle,transparent 31%,#000 32%,#000 40%,transparent var(--reach,58%));mask:radial-gradient(circle,transparent 31%,#000 32%,#000 40%,transparent var(--reach,58%))}
+.ytab i{left:50%;top:var(--rise);width:var(--sw,30%);font-size:clamp(5px,.75vw,10px);transform:translateX(-50%);transition:transform .25s var(--ease)}
+.ytab:hover i{transform:translateX(-50%) scale(1.08)}
+.ytab b{position:relative;font:700 clamp(.8rem,1.5vw,1.25rem)/1.1 var(--display);padding:5px clamp(3px,.9vw,14px);border-radius:12px}
+.ytab[aria-pressed=true] b{background:var(--ink);color:var(--flat)}
+.ytab:focus-visible{outline-offset:-5px}
+/* first light, climbing, high noon, easing down, sunset, then the moon */
+.y1{--sky:linear-gradient(180deg,#8FBDEB 0%,#FFD7AE 58%,#FF9F7C 100%);--flat:#FFD7AE;--sun:#FFD98A;--ink:#13233F;--rise:30%;--rays:.45;--reach:50%;--sx:-6%;--sy:58%;--ss:56%}
+.y2{--sky:linear-gradient(180deg,#6DB6F0 0%,#C9E7FB 100%);--flat:#C9E7FB;--sun:#FFE59A;--ink:#13233F;--rise:26%;--rays:.75;--reach:54%;--sx:2%;--sy:22%;--ss:44%}
+.y3{--sky:linear-gradient(180deg,#1F7FD9 0%,#74C0F3 100%);--flat:#BFE2FA;--sun:#FFF0A6;--ink:#13233F;--rise:12%;--rays:1;--reach:60%;--sx:30%;--sy:5%;--ss:42%}
+.y4{--sky:linear-gradient(180deg,#4FA9EC 0%,#FFE49A 100%);--flat:#FFE49A;--sun:#FFE07A;--ink:#13233F;--rise:24%;--rays:.8;--reach:55%;--sx:56%;--sy:18%;--ss:44%}
+.y5{--sky:linear-gradient(180deg,#4B3F8F 0%,#C9578F 38%,#FF8A52 74%,#FFC46B 100%);--flat:#FFC46B;--sun:#FFCB6B;--ink:#13233F;--rise:30%;--rays:0;--halo:.9em;--sx:34%;--sy:60%;--ss:60%}
+.y6{--sky:radial-gradient(1.5px 1.5px at 18% 22%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 74% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 42% 36%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 86% 44%,#fff 50%,transparent 51%),linear-gradient(180deg,#171C52 0%,#34418A 100%);--flat:#34418A;--sun:#E9EEFA;--ink:#FFFFFF;--rise:18%;--sw:20%;--rays:0;--halo:.25em;--sx:66%;--sy:7%;--ss:22%}
+.y7{--sky:radial-gradient(1.5px 1.5px at 24% 14%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 66% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 84% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 12% 42%,#fff 50%,transparent 51%),linear-gradient(180deg,#040916 0%,#0F1F3A 100%);--flat:#0F1F3A;--sun:#E9EEFA;--ink:#FFFFFF;--rise:22%;--sw:20%;--rays:0;--halo:.25em;--sx:10%;--sy:8%;--ss:22%}
+.y6 i,.y7 i{background:var(--sun);overflow:hidden}
+.y6 i::after,.y7 i::after{content:"";position:absolute;inset:-12% -12% 22% 34%;border-radius:50%;background:var(--flat)}
+.ytab.y6[aria-pressed=true] b,.ytab.y7[aria-pressed=true] b{color:#13233F}
+.ypanel{display:grid;grid-template-columns:1.1fr .9fr}
+.js .ypanel:not(.on){display:none}
+html:not(.js) .ystrip,html:not(.js) .ytext button{display:none}
+html:not(.js) .ypanel+.ypanel{border-top:1px solid var(--line)}
+.ytext{padding:clamp(24px,4vw,52px);display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.ytime{font:700 clamp(3rem,6vw,5.2rem)/1 var(--display);letter-spacing:-.04em;margin:0 0 .25em}
+.ytext h3{font:700 clamp(1.5rem,2.4vw,2.1rem)/1.15 var(--display);letter-spacing:-.02em;margin-bottom:.4em}
+.ytext .lede{margin-bottom:1.3em}
+.ylab{font-weight:600;margin:0 0 4px}
+.ytext .iconrow{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 auto -8px}
+.ytext .iconrow a{width:78px}
+.ytext .btns{margin-top:28px}
+.ytext .more{margin:0 0 0 8px;padding:12px 0}
+.ysky{position:relative;overflow:hidden;background:var(--sky);height:560px;display:flex;justify-content:center;align-items:flex-start;padding-top:48px}
+.ysky i{left:var(--sx);top:var(--sy);width:var(--ss,62%);font-size:26px}
+.ysky .dev{--w:270px;position:relative}
+@media (max-width:860px){.ypanel{grid-template-columns:1fr}.ysky{height:430px;padding-top:36px}.ysky .dev{--w:230px}.ytext .more{margin-left:0;flex-basis:100%}}
+
+.yfoot{margin:18px auto 0;max-width:40rem}
+@media (max-width:560px){.ysky .dev{--w:210px}.ysky{height:400px}}
+
+/* Find your way: five plain questions under the first screen */
+.ways{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.way{display:flex;flex-direction:column;gap:8px;padding:22px 20px;border-radius:var(--r-card);background:var(--surf-1);border:1px solid var(--line);color:var(--text);text-decoration:none;transition:background .15s,transform .2s var(--ease)}
+.way:hover{background:var(--surf-2);transform:translateY(-3px)}
+.way b{font:700 1.1rem/1.25 var(--display)}
+.way>span:last-child{color:var(--quiet);font-size:.92rem;line-height:1.45}
+@media (max-width:1100px){.ways{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:720px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.ways{grid-template-columns:1fr}}
+
+/* a plain "for Australia" chip */
+.chip.aus{background:var(--gold);color:#13233F;font-weight:700}
+.chips .chip.aus{margin:0}

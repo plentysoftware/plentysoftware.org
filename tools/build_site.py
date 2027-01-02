@@ -380,8 +380,43 @@ def tile(slug):
     return acard('/apps/' + slug, slug, a['name'], a['tagline'], a['colour'], '%s · %s%s' % (version(slug), rel_word(slug).lower(), ' · older code' if old else ''), 'old' if old else 'ok')
 
 # ================================================================== HOME
+def drawn(name, eager=False):
+    """A drawn phone picture (public/img/drawn, made by tools/draw_screens.py) in the phone mock-up. The alt text is the
+    picture's own label, so the words and the picture can't drift apart."""
+    svg = open(os.path.join(OUT, 'img', 'drawn', name + '.svg'), encoding='utf-8').read()
+    alt = html.unescape(re.search(r'aria-label="([^"]*)"', svg).group(1))
+    return '<span class="dev"><img class="shot" src="/img/drawn/%s.svg" width="360" height="760" alt="%s"%s decoding="async"></span>' % (
+        name, esc(alt), '' if eager else ' loading="lazy"')
+
+def your_day():
+    """Your day: seven times of one made-up Saturday, each with its app and a picture that matches its words."""
+    tabs = panels = ''
+    for i, (t, head, words, pic, slug, apps) in enumerate(C['YOUR_DAY']):
+        k = 'y%d' % (i + 1)
+        tabs += '<button type="button" class="ytab %s" data-day="%d" aria-pressed="%s" aria-label="%s"><i aria-hidden="true"></i><b>%s</b></button>' % (
+            k, i, 'true' if i == 0 else 'false', esc(t + ': ' + head), t.replace(' ', '<br>'))
+        href = '#/connect' if slug == 'connect' else '#/apps/%s' % slug
+        name = 'Connect' if slug == 'connect' else gname(slug).replace('Plenty ', '')
+        row = ''.join('<a href="%s">%s%s</a>' % ('#/connect' if s == 'connect' else '#/apps/%s' % s, ai(s, ''), esc('Connect' if s == 'connect' else gname(s).replace('Plenty ', '')))
+                      for s in apps if s == 'connect' or s in BY or s in DEV)
+        panels += ('<article class="ypanel %s%s" data-daypanel="%d"><div class="ytext"><p class="ytime">%s</p><h3>%s</h3><p class="lede">%s</p>'
+                   '<p class="ylab">Apps for this time of day</p><div class="iconrow">%s</div><div class="btns"><button class="btn" type="button" data-daystep="-1">Earlier</button>'
+                   '<button class="btn main" type="button" data-daystep="1">Later</button><a class="more" href="%s">More about %s %s</a></div></div>'
+                   '<div class="ysky"><i aria-hidden="true"></i>%s</div></article>') % (
+            k, ' on' if i == 0 else '', i, t.replace(' ', '&nbsp;'), nb(head), esc(words), row, href, esc(name), ic('arrow'), drawn(pic))
+    return ('<div class="band" id="your-day"><div class="wrap section"><div class="head center reveal"><span class="kicker">Your day</span><h2>How Plenty fits your&nbsp;day</h2>'
+            '<p class="lede">Pick a time, and see what the apps do for one made-up family on one&nbsp;Saturday.</p></div>'
+            '<div class="yday reveal"><div class="ystrip" role="group" aria-label="Pick a time of day">%s</div>%s</div>'
+            '<p class="small quiet center yfoot">The pictures are drawn to show how each app looks, with made-up people and&nbsp;places.</p></div></div>') % (tabs, panels)
+
+def ways():
+    """Find your way: five plain questions, each going to the page that answers it."""
+    cards = ''.join('<a class="way reveal" href="#%s"><span class="icotile">%s</span><b>%s</b><span>%s</span></a>' % (r, ic(i_), nb(t), esc(x)) for t, x, r, i_ in C['WAYS'])
+    return ('<div class="wrap section tight" id="find-your-way"><div class="head center reveal"><span class="kicker">Find your way</span><h2>Start with a&nbsp;question</h2></div>'
+            '<div class="ways stagger">%s</div></div>') % cards
+
 def home():
-    fan = ''.join(dev(shot1(s, n), eager=True) for s, n in [('music', 2), ('talk', 1), ('messages', 1), ('calendar', 1), ('recipes', 1)])
+    fan = ''.join(drawn(n, eager=True) for n in ['music-sleep', 'talk-calls', 'messages-inbox', 'calendar-month', 'recipes-tonight'])
     n_apps = len(APPS); n_all = len(APPS) + len(DEV)
     all_slugs = [s for g in GROUPS for s in g[2] if s in BY]
     half = len(all_slugs) // 2
@@ -398,18 +433,18 @@ def home():
         return '''<div class="spot%s reveal"><div class="spot-vis" style="--c:%s">%s</div>
 <div><span class="name">%s %s</span><h3>%s</h3><p class="lede">%s</p><ul class="ticks">%s</ul>
 <a class="btn" href="#/apps/%s">More about %s %s</a></div></div>''' % (
-            ' flip' if flip else '', a['colour'], ''.join(dev(shot1(s, n)) for s, n in picks), ai(slug, 's'), esc(a['name']), nb(head), text,
+            ' flip' if flip else '', a['colour'], ''.join(drawn(n) for n in picks), ai(slug, 's'), esc(a['name']), nb(head), text,
             ''.join('<li><div>%s</div></li>' % t for t in ticks), slug, esc(a['name'].replace('Plenty ', '')), ic('arrow', 'arr'))
-    spots = (spot('talk', [('talk', 1), ('talk', 4)], 'Calls, texts and contacts, in one app',
+    spots = (spot('talk', ['talk-calls', 'talk-sarah'], 'Calls, texts and contacts, in one app',
                   'Your phone, texting and contacts app in one, with no ads and nothing locked in.',
                   ['<b>Scam checks</b> on every call and text, done on your phone.', '<b>Pinned people and Needs you</b> at the top: the calls and texts you haven\'t got back to.', '<b>Voicemail in words,</b> written down on the phone itself.']) +
-             spot('calendar', [('calendar', 1), ('calendar', 2)], 'Your week and the family\'s, side by side',
+             spot('calendar', ['calendar-month', 'calendar-event'], 'Your week and the family\'s, side by side',
                   'Every calendar you have in one place, each in its own colour.',
                   ['<b>Share a calendar</b> with the household, or just some people.', '<b>School terms and public holidays</b> from a link, with no extra app.', '<b>Standard .ics files</b> in and out, so you\'re never locked in.'], flip=True) +
-             spot('recipes', [('recipes', 1), ('recipes', 3)], 'What\'s for dinner, and what to buy',
+             spot('recipes', ['recipes-tonight', 'recipes-cook'], 'What\'s for dinner, and what to buy',
                   'The family\'s recipes together: saved from a link, scanned from a cookbook or written yourself.',
                   ['<b>Find by what\'s in the fridge,</b> the time you have, or the effort you feel like.', '<b>Cook step by step,</b> with timers that ring like an alarm.', '<b>Plan the week</b> and add up the shopping list.']) +
-             spot('to-do', [('to-do', 2), ('to-do', 1)], 'Lists for the day, and for the shops',
+             spot('to-do', ['to-do-shopping', 'to-do-today'], 'Lists for the day, and for the shops',
                   'To-do and shopping lists that stay on your phone, work offline, and can be shared at home.',
                   ['<b>Share a list</b> with the household or just some people: each can tick it, or only see it.', '<b>Shopping lists</b> get their own tab, with ticked items sliding to the bottom.', '<b>Due dates and reminders,</b> with a Done button right on the notification.'], flip=True))
     looks = ''.join('<div><i style="width:%dpx;height:%dpx"></i><b>%s</b></div>' % (w, h, t) for (t, _), (w, h) in zip(C['LOOKS'], [(26, 48), (26, 48), (22, 40), (22, 40), (56, 42), (48, 26), (26, 48)]))
@@ -427,6 +462,8 @@ def home():
  <p class="fancap">Plenty Music, Talk, Messages, Calendar and Recipes, with made-up&nbsp;data.</p>
  {marquee}
 </div>
+{ways()}
+{your_day()}
 
 <div class="wrap section"><div class="head center reveal"><span class="kicker">What you can count on</span><h2>Private by&nbsp;design</h2>
 <p class="lede">Every Plenty app keeps these promises. If one ever doesn't, that's a bug, and we'd like to hear about&nbsp;it.</p></div>
@@ -474,7 +511,7 @@ def home():
  {acard('/little-joey', 'little-joey', 'Little Joey', 'A baby tracker that stays with your family. Feeds, sleeps and nappies in a tap, made for 3am.', '#B4532F', rel_word('little-joey', C['BRANDS']['little-joey']['version']))}
  {acard('/refuel', 'refuel', 'Plenty Refuel', "The cheapest fuel and the nearest chargers across Australia, from each state's own price scheme.", '#17538A', rel_word('refuel', C['BRANDS']['refuel']['version']) + ' · Australia')}
 </div>
-<a class="card reveal" href="#/protect" style="margin-top:20px;display:flex;gap:24px;align-items:center;flex-wrap:wrap"><img src="{PROTECT_LOGO}" alt="" width="56" height="56" style="border-radius:16px"><span style="flex:1;min-width:240px"><h3>Privacy Tools: stay safe&nbsp;online</h3><span class="quiet">Privacy and security help in plain English, for people in Australia: where to start, who to call, and what to do first after a data breach, a scam or a hack.</span></span><span class="more" style="margin:0">Learn more {ic('arrow')}</span></a>
+<a class="card reveal" href="#/protect" style="margin-top:20px;display:flex;gap:24px;align-items:center;flex-wrap:wrap"><img src="{PROTECT_LOGO}" alt="" width="56" height="56" style="border-radius:16px"><span style="flex:1;min-width:240px"><span class="chips"><span class="chip info">A free guide, not an app</span><span class="chip aus">For people in Australia</span></span><h3>Privacy Tools: stay safe&nbsp;online</h3><span class="quiet">Privacy and security help in plain English, for people in Australia: where to start, who to call, and what to do first after a data breach, a scam or a hack.</span></span><span class="more" style="margin:0">Learn more {ic('arrow')}</span></a>
 <div class="head center reveal" style="margin-top:clamp(56px,7vw,96px)"><h2>Other apps built by Plenty&nbsp;Software</h2>
 <p class="lede">Two more apps of ours, each with its own repo and its own&nbsp;look.</p></div>
 <div class="appgrid stagger">

@@ -98,6 +98,15 @@ if(nfall&&nfl){
     a.append(b,sp);li.append(a);nfl.append(li)});
   if(scored.length)d.getElementById("nfsugg").hidden=false;
 }
+/* Your day on the home page: pick a time, or step Earlier and Later */
+function day(i){var w=d.querySelector(".yday");if(!w)return;var n=w.querySelectorAll("[data-daypanel]").length;i=(i+n)%n;
+  w.querySelectorAll("[data-daypanel]").forEach(function(p){p.classList.toggle("on",+p.dataset.daypanel===i)});
+  w.querySelectorAll("[data-day]").forEach(function(b){b.setAttribute("aria-pressed",String(+b.dataset.day===i))})}
+d.addEventListener("click",function(e){
+  var t=e.target.closest("[data-day]");if(t)day(+t.dataset.day);
+  var s=e.target.closest("[data-daystep]");if(s){var on=s.closest("[data-daypanel]");day(+on.dataset.daypanel+(+s.dataset.daystep));
+    var nb=d.querySelector(".ypanel.on [data-daystep='"+s.dataset.daystep+"']");if(nb)nb.focus({preventScroll:true})}
+});
 /* pieces slide in as they come into view, unless motion is reduced */
 var io=("IntersectionObserver" in window)&&!root.classList.contains("static")?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"}):null;
 d.querySelectorAll(".reveal").forEach(function(r){if(io)io.observe(r);else r.classList.add("in")});
