@@ -14,6 +14,8 @@ Rules, for every link, button, folded answer's opener and form field that can be
   (9) too small to press: smaller than 24 by 24 px (WCAG 2.2, 2.5.8), unless it's a link inside a line of words;
  (10) buttons on top of each other: two buttons, chips or tabs that overlap;
  (11) a link to a place on the page (#name) with nothing of that name on the page;
+ (13) a drawn phone (.dev) cut off: part of it is past the edge of a box above it that hides what overflows (a
+      sideways-scrolling strip may hide it to the side, never at the top or bottom);
  (12) a sub-menu (.subnav) outside the page's hero, where a strip of the hero would show above it and the hero could be
       drawn over it. Its links are checked by (6) at every width, like every other link.
 Exit code 1 if anything is found, or if a page couldn't be checked.
@@ -94,6 +96,14 @@ d.querySelectorAll(".subnav").forEach(function(sn){var hero=d.querySelector("mai
   if(hero&&!hero.contains(sn))add(route,"sub-menu outside the hero",sn,sn.textContent);
   if(!sn.querySelectorAll("a[href]").length)add(route,"sub-menu with no links",sn,"")});
 check(route,d.body);
+/* (13) */
+d.querySelectorAll("main .dev").forEach(function(dv){if(!shown(dv)&&!dv.closest(".track,.marquee"))return;if(dv.closest(".track,.marquee"))return;
+  var r=dv.getBoundingClientRect(),a=dv.parentElement;
+  while(a&&a!==d.body){var c=gcs(a),ox=c.overflowX,oy=c.overflowY,b=a.getBoundingClientRect();
+    var cutY=oy!=="visible"&&oy!=="auto"&&oy!=="scroll"?Math.max(b.top-r.top,r.bottom-b.bottom):0;
+    var cutX=ox!=="visible"&&ox!=="auto"&&ox!=="scroll"?Math.max(b.left-r.left,r.right-b.right):0;
+    if(cutY>1||cutX>1){add(route,"phone cut off",dv,(dv.querySelector("img")||{}).alt||"",Math.round(Math.max(cutX,cutY))+"px by "+path(a));break}
+    a=a.parentElement}});
 d.querySelectorAll("dialog.fdlg").forEach(function(g){g.showModal();check(route+" (pop-up)",g);g.close()});
 if(first){["drawer","lookpanel"].forEach(function(id){var p=d.getElementById(id);if(!p)return;p.classList.add("open");check(route+" ("+id+")",p);p.classList.remove("open")})}
 return {found:out,width:root.clientWidth,theme:root.dataset.theme};

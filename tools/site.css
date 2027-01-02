@@ -198,7 +198,7 @@ button.dev:hover{transform:translateY(-8px)}
 .fancap{text-align:center;color:var(--quiet);font-size:.88rem;margin:26px auto 0;max-width:40rem;padding:0 20px}
 @media (max-width:1100px){.fan .dev:nth-child(3){--w:240px}.fan .dev:nth-child(2),.fan .dev:nth-child(4){--w:208px;margin-top:44px}.fan .dev:nth-child(1),.fan .dev:nth-child(5){--w:178px;margin-top:100px}}
 @media (max-width:820px){.fan .dev:nth-child(1),.fan .dev:nth-child(5){display:none}}
-@media (max-width:560px){.fan .dev:nth-child(3){--w:204px}.fan .dev:nth-child(2),.fan .dev:nth-child(4){--w:172px;margin-top:40px}.fan .dev{margin:0 -22px}}
+@media (max-width:560px){.fan .dev:nth-child(3){--w:min(204px,46vw)}.fan .dev:nth-child(2),.fan .dev:nth-child(4){--w:min(172px,36vw);margin-top:40px}.fan .dev{margin:0 max(-22px,-8vw)}}
 
 /* icon marquee */
 .marquee{overflow:hidden;padding:44px 0 8px;display:grid;gap:16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
@@ -319,9 +319,9 @@ button.dev:hover{transform:translateY(-8px)}
 .duo .dev{--w:236px}
 .duo .dev:first-child{z-index:2;transform:rotate(-4deg);margin-right:-34px}
 .duo .dev:nth-child(2){transform:rotate(5deg) translateY(52px)}
-.duo.single .dev{--w:270px;transform:rotate(-3deg);margin:0}
+.duo.single .dev{--w:min(270px,72vw);transform:rotate(-3deg);margin:0}
 @media (max-width:920px){.duo{padding-bottom:64px}}
-@media (max-width:520px){.duo .dev{--w:178px}.duo .dev:first-child{margin-right:-24px}.apptitle{gap:16px}.ai.xl{width:84px;height:84px}}
+@media (max-width:520px){.duo .dev{--w:min(178px,42vw)}.duo .dev:first-child{margin-right:-24px}.apptitle{gap:16px}.ai.xl{width:84px;height:84px}}
 .facts{display:grid;grid-template-columns:repeat(6,auto);gap:1px;background:var(--line);border-radius:var(--r-card);overflow:hidden;border:1px solid var(--line);margin:0;box-shadow:var(--shadow)}
 .facts.four{grid-template-columns:repeat(4,auto)}
 @media (max-width:1020px){.facts,.facts.four{grid-template-columns:repeat(3,auto)}}
@@ -826,13 +826,14 @@ html:not(.js) .ypanel+.ypanel{border-top:1px solid var(--line)}
 .ytext .iconrow a{width:78px}
 .ytext .btns{margin-top:28px}
 .ytext .more{margin:0 0 0 8px;padding:12px 0}
-.ysky{position:relative;overflow:hidden;background:var(--sky);height:560px;display:flex;justify-content:center;align-items:flex-start;padding-top:48px}
+/* the panel is as tall as the whole phone plus its margin, never shorter, so the phone and its bottom bar always show */
+.ysky{position:relative;overflow:hidden;background:var(--sky);display:flex;justify-content:center;align-items:center;padding:44px 24px}
 .ysky i{left:var(--sx);top:var(--sy);width:var(--ss,62%);font-size:26px}
-.ysky .dev{--w:270px;position:relative}
-@media (max-width:860px){.ypanel{grid-template-columns:1fr}.ysky{height:430px;padding-top:36px}.ysky .dev{--w:230px}.ytext .more{margin-left:0;flex-basis:100%}}
+.ysky .dev{--w:256px;position:relative}
+@media (max-width:860px){.ypanel{grid-template-columns:minmax(0,1fr)}.ysky{padding:36px 20px}.ysky .dev{--w:230px}.ytext .more{margin-left:0;flex-basis:100%}}
 
 .yfoot{margin:18px auto 0;max-width:40rem}
-@media (max-width:560px){.ysky .dev{--w:210px}.ysky{height:400px}}
+@media (max-width:560px){.ysky .dev{--w:min(210px,62vw)}.ysky{padding:32px 16px}}
 
 /* Find your way: five plain questions under the first screen */
 .ways{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}

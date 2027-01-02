@@ -88,6 +88,6 @@ jobs:
         run: |
           firefox --version
           python3 tools/overflow_check.py public
-      - name: Links and buttons that can't be pressed (covered, switched off, faded or too small), sub-menus inside their hero, at 1440, 1024, 768, 390 and 320 px, dark and light (tools/click_check.py)
+      - name: Links and buttons that can't be pressed (covered, switched off, faded or too small), sub-menus inside their hero, drawn phones not cut off, at 1440, 1024, 768, 390 and 320 px, dark and light (tools/click_check.py)
         if: ${{ !cancelled() }}
         run: python3 tools/click_check.py public
