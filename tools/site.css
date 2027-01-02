@@ -647,12 +647,13 @@ mark{background:color-mix(in srgb,var(--gold) 45%,transparent);color:inherit;bor
 .looks.seven b{font-size:.86rem}
 @media (max-width:860px){.sevenhead{grid-template-columns:1fr}.plats{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}
 /* sub-nav: the pages that share one menu tab */
-.subnav{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--surf-1) 50%,var(--page))}
-.subnav nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 0}
-.subnav nav::-webkit-scrollbar{display:none}
-.subnav a{flex:none;padding:9px 14px;border-radius:999px;color:var(--text);text-decoration:none;font:600 .92rem/1.2 var(--font);opacity:.82;white-space:nowrap}
-.subnav a:hover{background:var(--surf-1);opacity:1}
-.subnav a[aria-current=page]{opacity:1;background:var(--text);color:var(--page)}
+/* It sits inside the hero (build_site.py section() puts it there), on the hero's own background: no band and no line.
+   Its pills start on the page's content column, with clear space under the floating menu, and wrap onto more lines on a phone. */
+.subnav nav{display:flex;flex-wrap:wrap;gap:8px;padding:18px 0 0}
+.subnav a{flex:none;padding:9px 16px;border-radius:999px;color:var(--text);text-decoration:none;font:600 .92rem/1.2 var(--font);white-space:nowrap;
+  background:color-mix(in srgb,var(--surf-1) 72%,transparent);border:1px solid var(--line-strong);transition:background .15s,border-color .15s}
+.subnav a:hover{background:var(--surf-2);border-color:var(--text-accent)}
+.subnav a[aria-current=page]{background:var(--text);border-color:var(--text);color:var(--page)}
 /* standout features and the "find out more" pop-up */
 .standouts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .standouts li{display:flex;gap:16px;align-items:flex-start;padding:22px 24px;border-radius:var(--r-card);background:var(--surf-1);border:1px solid var(--line)}
@@ -750,7 +751,6 @@ a.iconbtn{text-decoration:none;color:inherit}
 .nav .iconbtn{border-radius:50%}
 .navlink{border-radius:var(--r-pill);padding:11px 14px}
 .hero,.apphero{margin-top:-75px}
-.subnav{position:relative;z-index:2}
 .hero{padding-top:75px}
 .apphero{padding-top:calc(clamp(28px,4vw,48px) + 75px)}
 html{scroll-padding-top:100px}

@@ -335,8 +335,18 @@ FAMILY_STRIP = [('Plenty Connect', 'Sync and back up with your household server,
                 ('Send feedback', 'Email Plenty Software (no account needed) or report it on GitHub, from Settings.')]
 
 PAGES = {}  # route: (title, body), in the order they are made
+SUBNAV_RE = re.compile(r'(<div class="subnav">.*?</nav></div></div>)', re.S)
+HERO_RE = re.compile(r'<div class="(?:hero|apphero)\b[^"]*"[^>]*>')
 def section(route, title, body, cls=''):
-    """One page. (The one-file preview kept every page as a section; the name stayed.)"""
+    """One page. (The one-file preview kept every page as a section; the name stayed.)
+    A page's sub-menu goes inside its hero, as the hero's first child, so one background runs behind the floating menu,
+    the sub-menu and the heading, however many lines the sub-menu takes. A page with no hero keeps it on the plain page."""
+    m = SUBNAV_RE.match(body)
+    if m:
+        rest = body[m.end():]
+        h = HERO_RE.match(rest)
+        if h:
+            body = rest[:h.end()] + m.group(1) + rest[h.end():]
     PAGES[route] = (title, body)
     return ''
 
