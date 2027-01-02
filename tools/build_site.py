@@ -1028,6 +1028,14 @@ def suite_page(slug):
 '''
     return section('/' + slug, c['name'], body)
 
+def connect_faq():
+    """The Connect questions, with "What do I need" kept in step with the What you need section on this page (round 3)."""
+    need = ('Any computer that can run Docker and stays on: an old laptop, a mini PC running Proxmox, a NAS running TrueNAS or Unraid, '
+            'or a Raspberry Pi 4 or 5. It\'s light: about 10 MB of memory idle and under 50 MB at its busiest, with 1 GB for the whole '
+            'machine at the least and 2 GB recommended. Storage is 1 to 2 GB for the app plus about 1 GB per person for each year of data. '
+            'See What you need, above, for the table and a storage calculator.')
+    return [(q, need if q.startswith('What do I need to run') else a) for q, a in H['CONNECT_FAQ']]
+
 def connect_page():
     c = CONNECT
     feats = feat_cards([(f[0], f[1][:420] + ('…' if len(f[1]) > 420 else '')) for f in c['features'] if isinstance(f, list) and f[0] not in ('The web page',)])
@@ -1063,11 +1071,30 @@ def connect_page():
 <div class="wrap section tight" style="padding-top:clamp(48px,6vw,80px)">{gallery('connect', 'the Plenty Connect app', '#0F1F3A')}</div>
 <div class="wrap section tight"><div class="head"><span class="kicker">Features</span><h2>What it does</h2></div><div class="masonry">{feats}</div></div>
 <div class="band"><div class="wrap section" id="run-it"><div class="split" style="align-items:start"><div><span class="kicker">{ic('server')} Self-hosting</span><h2>Run it at&nbsp;home</h2>
-<p class="lede">Any computer that can run Docker and stays on: a NAS (TrueNAS, Unraid, Synology, QNAP), a mini PC, a Raspberry Pi 4 or 5, or an old laptop. It's light: about 32 MB of memory.</p>
+<p class="lede">Any computer that can run Docker and stays on: an old laptop, a mini PC running Proxmox, a NAS running TrueNAS or Unraid, or a Raspberry Pi 4 or 5. It's light: about 10 MB of memory when it's idle. <a href="#need">What you need</a></p>
 <ol class="steps" style="margin-top:24px"><li><div><b>Start the container</b> with Dockge, Portainer or a compose.yaml.</div></li><li><div><b>Open the web page</b> on port 8787, enter the set-up code from the container's log, name your household and set your passphrase. You're the first admin.</div></li><li><div><b>Add people and phones.</b> Each new phone scans a QR code in the Plenty Connect app.</div></li><li><div><b>Keep data/keys.json safe,</b> somewhere off the server: without it, the data and backups can't be read.</div></li></ol>
 <div class="btns" style="margin-top:28px"><a class="btn main" href="#/docs/connect-guide">Read the guide</a><a class="btn" href="{GH}/plenty-connect/blob/main/docs/guide.md">The full guide on GitHub</a></div></div>
 <div><div class="card" style="padding:22px"><div class="term" style="border:0;padding:4px 6px"><div class="bar"><s></s><s></s><s></s></div><u>compose.yaml</u></div><pre aria-label="compose.yaml" style="border:0;background:none;padding:0 6px;margin:0"><code>{esc(compose)}</code></pre></div><p class="small quiet" style="margin-top:16px">Phones try the home address first, then an away address you give it: a Cloudflare Tunnel, your own reverse proxy, or Tailscale. Updates are a tap on the web page or in the app, with the small updater container.</p></div></div></div></div>
-<div class="wrap section tight" id="help"><div class="head"><span class="kicker">Help</span><h2>Questions about running&nbsp;it</h2></div>{qa_list(H['CONNECT_FAQ'])}</div>
+<div class="wrap section" id="need"><div class="head"><span class="kicker">{ic('server')} Requirements</span><h2>What you&nbsp;need</h2>
+<p class="lede">Plenty Connect is very light. The server itself uses about 10 MB of memory when it's idle, and under 50 MB at its busiest, however big the household and however many apps you use. Most of what a machine needs is for its own system around it.</p></div>
+<div class="grid g3">
+<div class="card flat"><h3>Where it&nbsp;runs</h3><p class="quiet">An old laptop, a mini PC running Proxmox, or a NAS running TrueNAS or Unraid, each with the Docker container for now. Dedicated installs for Proxmox, Unraid, TrueNAS and more are coming.</p></div>
+<div class="card flat"><h3>Memory</h3><p class="quiet">1 GB for the whole machine at the least, 2 GB recommended. That's for the system and Docker: Plenty Connect itself stays under 50&nbsp;MB.</p></div>
+<div class="card flat"><h3>Processor</h3><p class="quiet">Any 64-bit computer from the last ten years, Intel, AMD or ARM, with 2 cores recommended. Everyday syncing takes a fraction of a second. On old hardware, setting up many phones at once is slower.</p></div></div>
+<div class="needtable" style="margin-top:32px"><table class="table"><caption class="sr">What Plenty Connect needs, by household size</caption><thead><tr><th scope="col">Household</th><th scope="col">Plenty Connect's memory</th><th scope="col">Whole machine</th><th scope="col">Storage, first year</th><th scope="col">Each year after</th></tr></thead><tbody>
+<tr><th scope="row">1 to 2 people</th><td data-label="Plenty Connect's memory">about 10 MB idle, under 50 MB busy</td><td data-label="Whole machine">1 GB, 2 GB recommended</td><td data-label="Storage, first year">2 to 4 GB</td><td data-label="Each year after">about 1 to 2 GB</td></tr>
+<tr><th scope="row">2 to 4 people</th><td data-label="Plenty Connect's memory">about 10 MB idle, under 50 MB busy</td><td data-label="Whole machine">1 GB, 2 GB recommended</td><td data-label="Storage, first year">3 to 6 GB</td><td data-label="Each year after">about 2 to 4 GB</td></tr>
+<tr><th scope="row">4 to 8 people</th><td data-label="Plenty Connect's memory">about 10 MB idle, under 50 MB busy</td><td data-label="Whole machine">1 GB, 2 GB recommended</td><td data-label="Storage, first year">5 to 10 GB</td><td data-label="Each year after">about 4 to 8 GB</td></tr></tbody></table></div>
+<p class="small quiet" style="margin-top:14px">Storage is 1 to 2 GB for the app, plus about 1 GB per person for each year of data, with the default 3 months of nightly backups kept. The number of apps barely changes the memory. Storage grows mainly with Plenty Talk's texts (about half of it) and with the backups.</p>
+<div class="card calc" id="storage-calc" hidden><h3>Work out your storage</h3>
+<div class="calcrow"><label>People<input type="number" id="calc-people" min="1" max="50" value="4" inputmode="numeric"></label>
+<label>Years of data<input type="number" id="calc-years" min="1" max="30" value="3" inputmode="numeric"></label>
+<label>Months of backups kept<input type="number" id="calc-months" min="1" max="36" value="3" inputmode="numeric"></label></div>
+<p class="calcout" aria-live="polite">About <b id="calc-result">11 GB</b> of storage.</p>
+<p class="small quiet">1 GB for the app, plus people × years × 8.6 MB of data, and one nightly backup copy of it for every day kept.</p></div>
+<div class="infocard" style="margin-top:24px"><span class="i" aria-hidden="true">i</span><p><b>Files and Photos, coming later,</b> will need about the size of everyone's photos and videos on top of this, often tens to hundreds of GB each. Backups won't copy them again each night.</p></div>
+<p class="small quiet" style="margin-top:16px">Measured in January 2027 on a test server with made-up households of 2, 4 and 8 people, each with a busy year of data. Old hardware will be slower.</p></div>
+<div class="wrap section tight" id="help"><div class="head"><span class="kicker">Help</span><h2>Questions about running&nbsp;it</h2></div>{qa_list(connect_faq())}</div>
 <div class="wrap section tight">{install_block('apps', 'plenty-connect', 'Get the Plenty Connect app')}</div>
 {prev_next('connect')}'''
     return section('/connect', 'Plenty Connect', body)

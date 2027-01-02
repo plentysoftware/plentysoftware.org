@@ -932,3 +932,16 @@ html:not(.js) .ypanel+.ypanel{border-top:1px solid var(--line)}
 .gshots figcaption span{color:var(--quiet);font-size:.9rem;line-height:1.45}
 @media (max-width:560px){.gshots figure{max-width:min(236px,44vw)}.gshots .dev{--w:min(200px,42vw)}.shots.gshots{gap:28px 14px}}
 @media (max-width:360px){.meet>svg{display:none}}  /* the whole card is the link; on the smallest phones the arrow gives its room to the words */
+/* Plenty Connect: what you need (round 3) */
+/* the requirements table: on a phone each household becomes its own block, so nothing runs off */
+@media (max-width:700px){.needtable thead{display:none}.needtable table,.needtable tbody,.needtable tr,.needtable th,.needtable td{display:block}
+  .needtable tr{border-bottom:1px solid var(--line);padding:6px 0}.needtable tbody th{padding:12px 16px 4px;border:0}
+  .needtable td{border:0;padding:3px 16px;white-space:normal}.needtable td::before{content:attr(data-label) ": ";color:var(--text);font-weight:600}}
+.table tbody th{font-size:inherit;letter-spacing:0;text-transform:none;color:var(--text);background:none;font-weight:600}
+.calc[hidden]{display:none}
+.calc{margin-top:28px}
+.calcrow{display:flex;flex-wrap:wrap;gap:16px;margin:14px 0}
+.calcrow label{display:grid;gap:6px;font-weight:600;font-size:.92rem;flex:1 1 160px}
+.calcrow input{height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--line-strong);background:var(--surf-2);color:var(--text);font:inherit;font-weight:400}
+.calcout{font-size:1.15rem;margin:6px 0 8px}
+.calcout b{font:700 1.5rem/1.2 var(--display);color:var(--text-accent)}

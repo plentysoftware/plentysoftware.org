@@ -53,6 +53,10 @@ d.addEventListener("change",function(e){var c=e.target.closest("[data-toggle]");
 d.addEventListener("keydown",function(e){if(lb&&lb.open&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){lbshow((lbi+(e.key==="ArrowLeft"?-1:1)+lbset.length)%lbset.length)}
   if(e.key==="Escape"){d.querySelectorAll(".panel.open,.drawer.open").forEach(function(p){p.classList.remove("open");d.querySelectorAll("[data-open='"+p.id+"'][aria-expanded]").forEach(function(x){x.setAttribute("aria-expanded","false")})})}});
 /* F-Droid: Android phones get the link that opens F-Droid */
+/* Plenty Connect's storage calculator: without JavaScript the table above it is all there is */
+var sc=d.getElementById("storage-calc");if(sc){sc.hidden=false;var calc=function(){var n=function(id,lo,hi,def){var v=parseInt(d.getElementById(id).value,10);return isNaN(v)?def:Math.min(hi,Math.max(lo,v))};
+  var gb=1+n("calc-people",1,50,4)*n("calc-years",1,30,3)*8.6*(1+31*n("calc-months",1,36,3))/1000;gb=gb<10?Math.ceil(gb*2)/2:Math.ceil(gb);
+  d.getElementById("calc-result").textContent=gb+" GB"};sc.addEventListener("input",calc);calc()}
 if(/Android/i.test(navigator.userAgent))d.querySelectorAll("a[data-fdroid]").forEach(function(a){a.href=a.dataset.fdroid});
 /* app search */
 var q=d.getElementById("appsearch");
